@@ -64,7 +64,7 @@ Which languages can be *spoken and heard* depends on the phone and browser. If r
 ### How to add a language
 
 1. Copy `shared/lang/en-IN/` to `shared/lang/<code>/` and translate `strings`, `concepts` and `samples`.
-2. Fill `rules`: words for each term key (`terms`), negators and where their scope lies (`negators`, `attached`), yes/no words, distress phrases. Use `match: 'stem'` for suffix-heavy languages.
+2. Fill `rules`: words for each term key (`terms`), negators and where their scope lies (`negators`, `attached`), how a yes/no question is asked (`question`), yes/no words, distress phrases and harm words (`safety`). Use `match: 'stem'` for suffix-heavy languages.
 3. Add one line in `shared/lang/index.js`, and the font in `client/src/fonts.js` if it needs a new one.
 4. `npm test` fails until nothing is missing.
 
@@ -89,12 +89,13 @@ No component or checker logic changes.
 
 ## Two checker modes
 
-- **Built-in (default).** Rules in `shared/checker/` with word lists from the language pack. It judges meaning only, handles negation ("without sunlight plants cannot make food" is correct; "plants make food without sunlight" is not), and is built to prefer a missed star to a false one. It is a word-list checker: it can still be fooled.
+- **Built-in (default).** Rules in `shared/checker/` with word lists from the language pack. It judges meaning only, handles negation ("without sunlight plants cannot make food" is correct; "plants make food without sunlight" is not), and is built to prefer a missed star to a false one. Yes/no questions earn nothing, and neither do claims that people or roots make the food or that sunlight is bad for it. It is a word-list checker: it can still be fooled.
+- **Safety.** In every shipped language, distress phrases and rules about being hit, hurt, touched or scared of someone stop the lesson, award nothing and show a trusted-adult message with the 1098 helpline. Science talk about touching surfaces or a hit coin is meant to pass.
 - **AI mode.** Set `LLM_API_KEY`, `LLM_BASE_URL` and `LLM_MODEL` (see `.env.example`), for example `LLM_API_KEY=... LLM_BASE_URL=... LLM_MODEL=... docker compose up`. The server asks for strict JSON, accepts "present" only if the quote is in the child's words, lets the local negation check veto a star, times out after 8 s, retries once, and falls back to the built-in checker with an "Offline checker" label. Tested with a simulated endpoint only, not with a real provider.
 
 ## How accurate is it?
 
-See [docs/EVAL.md](docs/EVAL.md) (`npm run eval`). On a held-out set of 45 AI-written sentences, scored once and not tuned against: 43 fully correct (95.6%), **0 false stars**, 2 of 37 stars missed. These are typed sentences, **not children's speech**. Beta-language numbers in that report are measured on the same sentences used to tune them, so they are optimistic.
+See [docs/EVAL.md](docs/EVAL.md) (`npm run eval`). On a held-out set of 45 AI-written sentences, the **first blind score** was 43 fully correct (95.6%), 0 false stars on those sentences, 2 of 37 stars missed. The current checker, after fixes from later reviews, also scores 43 of 45; that second figure is no longer blind and is reported separately. Reviews did find false stars outside this set. These are typed sentences, **not children's speech**. Beta-language numbers in that report are measured on the same sentences used to tune them, so they are optimistic.
 
 ## Tests
 
@@ -120,7 +121,8 @@ npm run e2e:llm                        # AI mode against a simulated model endpo
 - Beta packs miss some sentence shapes (for example conditional double negatives).
 - Lesson content has not been reviewed by a teacher.
 - The built-in checker knows only the words in its lists; unusual phrasing can be missed, and some wrong sentences may still slip through.
-- The distress phrase list is small and is not a safeguarding system.
+- Safety detection is a small set of phrases and word rules. It will miss some disclosures and may sometimes stop a harmless sentence. It is not a safeguarding system, and no child-protection expert has reviewed it.
+- A sentence the recogniser punctuates as a question earns nothing, even if the child meant it as a statement.
 - Needs a phone or computer with Chrome and, for recognition, internet.
 
 ## Built and planned

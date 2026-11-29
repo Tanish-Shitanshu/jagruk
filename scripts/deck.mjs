@@ -17,7 +17,6 @@ const link = (url, label) => `${label ? `${label}: ` : ''}<a href="${url}">${url
 const golden = summarise(json('tests/golden.json').map(scoreItem));
 const held = json('tests/heldout-first-score.json').all;
 const heldNow = summarise(json('tests/heldout.json').map(scoreItem));
-const heldSame = heldNow.correct === held.correct && heldNow.falseStars === held.falseStars;
 const betaScore = PACKS.filter((p) => p.status === 'beta').length
   ? summarise(PACKS.filter((p) => p.status === 'beta').flatMap((p) => json(`tests/beta/${p.code}.json`)).map(scoreItem))
   : null;
@@ -97,14 +96,14 @@ const pages = [
    ${ul([
      '<b>Evidence per star:</b> the idea and the child\'s quoted words. Nothing is a black box.',
      '<b>Overrule button:</b> "I didn\'t say that" discards that answer, asks again and recalculates. Rejected read-backs are never scored.',
-     '<b>A false star is worse than a missed one:</b> the checker is built to give nothing for a negated claim ("plants do not need sunlight"). A hostile AI review found false stars outside our test sets (moonlight, "that is false"); those are fixed and tested. Others will exist.',
-     '<b>Safety:</b> a small list of distress phrases stops the lesson, awards nothing and shows a trusted-adult message with the 1098 helpline. It is not a safeguarding system.',
+     '<b>A false star is worse than a missed one:</b> the checker is built to give nothing for a negated claim ("plants do not need sunlight") or a yes/no question. Two AI reviews found false stars outside our test sets (moonlight, "that is false", "humans make food using sunlight"); those are fixed and tested. Others will exist.',
+     '<b>Safety:</b> distress phrases, and rules for being hit, hurt, touched or scared of someone, stop the lesson, award nothing and show a trusted-adult message with the 1098 helpline. They can miss or misfire; this is not a safeguarding system.',
      '<b>No loops:</b> after two unclear tries Rohan moves on kindly.',
    ])}
    ${table(['Measured checker results (no AI key)', 'Sentences', 'Fully correct', 'False stars', 'Missed stars'], [
      ['Golden set (used for tuning)', golden.sentences, pct(golden.accuracy), pct(golden.falseStarRate), pct(golden.missedRate)],
-     [`Held-out set, first blind score, not tuned against${heldSame ? ' (same after later fixes)' : ''}`, held.sentences, pct(held.accuracy), pct(held.falseStarRate), pct(held.missedRate)],
-     ...(heldSame ? [] : [['Held-out set, current checker', heldNow.sentences, pct(heldNow.accuracy), pct(heldNow.falseStarRate), pct(heldNow.missedRate)]]),
+     ['Held-out set, first blind score', held.sentences, pct(held.accuracy), pct(held.falseStarRate), pct(held.missedRate)],
+     ['Held-out set, current checker after review fixes (not blind)', heldNow.sentences, pct(heldNow.accuracy), pct(heldNow.falseStarRate), pct(heldNow.missedRate)],
      ...(betaScore ? [['Beta languages (sentences used for tuning, so optimistic)', betaScore.sentences, pct(betaScore.accuracy), pct(betaScore.falseStarRate), pct(betaScore.missedRate)]] : []),
    ])}
    <p class="src">All sentences are text written by AI, not children's speech. It does not measure speech-recognition errors. Full report: docs/EVAL.md.</p>`,

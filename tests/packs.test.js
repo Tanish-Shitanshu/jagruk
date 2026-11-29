@@ -40,6 +40,8 @@ for (const pack of ALL_PACKS) {
   test(`${pack.code}: needed rules exist`, () => {
     for (const key of ['terms', 'negators', 'yes', 'no', 'distress', 'fillers']) assert.ok(pack.rules[key], key);
     assert.ok(pack.rules.distress.length >= 5);
+    for (const key of ['victimAnywhere', 'actors', 'hit', 'touch', 'fear', 'objects']) assert.ok(pack.rules.safety[key].length, `safety.${key}`);
+    assert.ok(pack.rules.question, 'question rules');
   });
 
   if (SCRIPTS[pack.code]) {

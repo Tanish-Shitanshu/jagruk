@@ -20,7 +20,10 @@ errors, real accents, noise or how real children phrase things.
 | hi-IN | 42 | 42 (100.0%) | 0/70 (0.0%) | 0/40 (0.0%) |
 | **All** | 92 | 92 (100.0%) | 0/164 (0.0%) | 0/78 (0.0%) |
 
-## Held-out set (written before tuning, not tuned against)
+## Held-out set: first blind score
+
+Recorded once, on 2026-11-29T18:18:01.593Z, before any later checker change. The sentences were written
+before the checker was tuned.
 
 | Language | Sentences | Fully correct | False-star rate | Missed-star rate |
 |---|---|---|---|---|
@@ -28,7 +31,16 @@ errors, real accents, noise or how real children phrase things.
 | en-IN | 20 | 19 (95.0%) | 0/36 (0.0%) | 1/14 (7.1%) |
 | **All** | 45 | 43 (95.6%) | 0/74 (0.0%) | 2/37 (5.4%) |
 
-First and only blind score (2026-11-29T18:18:01.593Z): 43/45 fully correct (95.6%), false-star rate 0.0%, missed-star rate 5.4%.
+## Held-out set: current checker (reported separately, no longer a blind result)
+
+The same sentences scored with today's rules. Later fixes came from outside reviews; these
+sentences and their misses were not used to tune them.
+
+| Language | Sentences | Fully correct | False-star rate | Missed-star rate |
+|---|---|---|---|---|
+| hi-IN | 25 | 24 (96.0%) | 0/38 (0.0%) | 1/23 (4.3%) |
+| en-IN | 20 | 19 (95.0%) | 0/36 (0.0%) | 1/14 (7.1%) |
+| **All** | 45 | 43 (95.6%) | 0/74 (0.0%) | 2/37 (5.4%) |
 
 ## Beta languages (measured on sentences used for tuning)
 

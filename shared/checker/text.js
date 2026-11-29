@@ -27,26 +27,57 @@ export function toClauses(text, pack) {
   const breakers = wordSet(pack, 'clauseBreakers');
   const clauses = [];
   let current = [];
+  let sentence = { words: [], clauses: [] };
   let previousEnd = 0;
   const flush = () => {
-    if (current.length) clauses.push({ tokens: current, source });
+    if (current.length) {
+      const clause = { tokens: current, source, question: false };
+      clauses.push(clause);
+      sentence.clauses.push(clause);
+    }
     current = [];
+  };
+  const endSentence = (mark) => {
+    flush();
+    const asked = isQuestion(sentence.words, mark, pack);
+    sentence.clauses.forEach((c) => (c.question = asked));
+    sentence = { words: [], clauses: [] };
   };
   for (const found of source.matchAll(WORD)) {
     const norm = normalizeWord(found[0], pack);
     if (!norm) continue;
     const gap = source.slice(previousEnd, found.index);
-    if (SENTENCE_END.test(gap)) flush();
+    if (SENTENCE_END.test(gap)) endSentence(gap);
     if (/,/.test(gap) && current.length) current[current.length - 1].comma = true;
     previousEnd = found.index + found[0].length;
+    sentence.words.push(norm);
     if (breakers.has(norm)) {
       flush();
       continue;
     }
     current.push({ norm, start: found.index, end: previousEnd });
   }
-  flush();
+  endSentence(source.slice(previousEnd));
   return clauses;
+}
+
+/**
+ * A yes/no question asks; it does not teach. The pack says how its language asks:
+ * opening word ("क्या ..."), closing word ("... का"), a particle ("কি"), or an
+ * English auxiliary before its subject ("can leaves ...").
+ */
+export function isQuestion(words, mark, pack) {
+  const rules = pack.rules.question;
+  if (!rules || !words.length) return false;
+  const has = (name, word) => Boolean(word) && (rules[name] || []).some((w) => normalizeWord(w, pack) === word);
+  const last = words[words.length - 1];
+  if (/[?？]/.test(mark) && !wordSet(pack, 'tags').has(last)) return true;
+  let i = 0;
+  while (i < words.length - 1 && has('particles', words[i])) i += 1;
+  if (has('opens', words[i])) return true;
+  if (words.length > 1 && has('closes', last)) return true;
+  if (has('auxiliaries', words[i]) && has('auxSubjects', words[i + 1])) return true;
+  return words.some((w) => has('anywhere', w));
 }
 
 export function quoteOf(clause) {

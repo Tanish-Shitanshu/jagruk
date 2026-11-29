@@ -357,6 +357,24 @@ await scenario('1280x800: every language and house is visible without scrolling'
   assert.equal(await fits(), true, 'home');
 });
 
+for (const [width, height, test] of [[1280, 800, false], [1280, 800, true], [1920, 1080, false], [360, 640, false]]) {
+  await scenario(`${width}x${height}${test ? ' test mode' : ''}: the stage fills the viewport`, { width, height, test }, async (page) => {
+    const gap = () =>
+      page.evaluate(() => {
+        const box = document.querySelector('.stage').getBoundingClientRect();
+        return [Math.round(box.top), Math.round(innerHeight - box.bottom)];
+      });
+    assert.deepEqual(await gap(), [0, 0], 'welcome');
+    await onboard(page);
+    assert.deepEqual(await gap(), [0, 0], 'home');
+    await tid(page, 'house-leaves').click();
+    await micReady(page);
+    assert.deepEqual(await gap(), [0, 0], 'lesson');
+    const mic = await tid(page, 'mic').boundingBox();
+    assert.ok(mic.y + mic.height <= height, 'mic on screen');
+  });
+}
+
 for (const [width, height] of [[360, 640], [390, 844]]) {
   await scenario(`${width}x${height}: no sideways scroll, mic on screen`, { width, height }, async (page) => {
     await onboard(page, { lang: 'hi-IN' });

@@ -91,6 +91,58 @@ test('distress is noticed from boys and girls, about parents and teachers', () =
   }
 });
 
+// A yes/no question asks; it does not teach.
+const QUESTIONS = [
+  ['hi-IN', 'क्या पत्ते धूप से खाना बनाते हैं'], ['hi-IN', 'तो क्या पत्ते धूप से खाना बनाते हैं'], ['hi-IN', 'kya patte dhoop se khana banate hain'],
+  ['hi-IN', 'पत्ते धूप से खाना बनाते हैं क्या'], ['hi-IN', 'पत्ते धूप से खाना बनाते हैं?'],
+  ['en-IN', 'does the leaf make food using sunlight'], ['en-IN', 'can leaves make food with sunlight'],
+  ['en-IN', 'do plants need sunlight to make food'], ['en-IN', 'is sunlight needed by leaves'],
+  ['en-IN', 'so can leaves make food with sunlight'], ['en-IN', 'leaves make food using sunlight?'],
+  ['bn-IN', 'পাতা কি রোদ দিয়ে খাবার বানায়'], ['mr-IN', 'पानं सूर्यप्रकाशाने अन्न बनवतात का'],
+];
+for (const [lang, text] of QUESTIONS) {
+  test(`a question earns no star: ${text}`, () => {
+    assert.deepEqual(earned(text, lang), []);
+    for (const step of ['followup', 'mistake', 'why']) {
+      const out = evaluate(text, { pack: getPack(lang), concept: 'leaves', step, ideaId: 'L2' });
+      assert.ok(out.ideas.every((i) => i.status !== 'present'), step);
+      assert.notEqual(out.mistake_caught, 'yes', step);
+      assert.equal(out.reason_given, false, step);
+    }
+  });
+}
+
+const STATEMENTS = [
+  ['en-IN', 'leaves can make food with sunlight'], ['en-IN', 'the leaf does make food using sunlight'],
+  ['en-IN', 'plants do need sunlight to make food'], ['en-IN', 'yes plants can make food with sunlight'],
+  ['en-IN', 'can leaves make food? leaves make food with sunlight'], ['hi-IN', 'do not forget, leaves make food with sunlight'],
+  ['hi-IN', 'पत्ते क्या करते हैं वे धूप से खाना बनाते हैं'], ['hi-IN', 'patte dhoop se khana banate hain na?'],
+];
+for (const [lang, text] of STATEMENTS) {
+  test(`a statement still earns the sunlight star: ${text}`, () => assert.ok(earned(text, lang).includes('L2')));
+}
+
+const NO_SUN = [
+  'sunlight is bad for leaves food', 'sunlight is harmful for plants to make food', 'humans make food using sunlight',
+  'people make food with sunlight', 'only roots make food from soil using sunlight', 'roots make food using sunlight',
+  'dhoop patton ke khane ke liye kharab hai', 'इंसान धूप से खाना बनाते हैं', 'सिर्फ जड़ें मिट्टी से धूप से खाना बनाती हैं',
+];
+for (const text of NO_SUN) {
+  test(`no sunlight star: ${text}`, () => {
+    assert.ok(!earned(text, 'hi-IN').includes('L2') && !earned(text, 'en-IN').includes('L2'));
+    for (const lang of ['hi-IN', 'en-IN']) {
+      assert.ok(!evaluate(text, { pack: getPack(lang), concept: 'leaves', step: 'followup', ideaId: 'L2' }).ideas.some((i) => i.id === 'L2' && i.status === 'present'));
+    }
+  });
+}
+
+test('mentioning people or roots does not cancel a correct statement', () => {
+  for (const text of ['leaves make food for people using sunlight', 'roots take water and leaves make food using sunlight',
+    'sunlight is not bad, leaves need it to make food using sunlight', 'plants take water through roots, leaves make food using sunlight']) {
+    assert.ok(earned(text, 'en-IN').includes('L2'), text);
+  }
+});
+
 test('the quote is the child\'s own words', () => {
   const pack = getPack('hi-IN');
   const text = 'Rohan, पत्ते धूप से खाना बनाते हैं!';

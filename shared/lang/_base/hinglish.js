@@ -22,7 +22,11 @@ const terms = {
   selfTalk: list(`i my we mujhe hum humko hume main mera meri मुझे हम हमें मैं मेरा मेरी`),
   asking: list(`how kaise कैसे`),
   photo: list(`photosynthesis sansleshan sanshleshan संश्लेषण फोटोसिंथेसिस`),
-  useless: list(`useless unnecessary bekar bekaar faltu बेकार फालतू`),
+  useless: list(`useless unnecessary bekar bekaar faltu बेकार फालतू bad harmful harm harms spoil spoils damage
+    damages kharab nuksan nuksaan hanikarak bura buri खराब नुकसान हानिकारक बुरा बुरी`),
+  otherActor: list(`humans human people person man men woman women animals animal cows cow dogs insan insaan insano
+    log aadmi manushya janwar jaanwar इंसान इन्सान इंसानों लोग आदमी मनुष्य जानवर`),
+  only: list(`only sirf bas kewal keval सिर्फ केवल बस`),
   need: list(`need needs needed needing require requires required necessary important must chahiye chaiye chahie
     zaroorat zarurat jarurat jaroorat zaroori zaruri jaruri madad help helps helping
     चाहिए ज़रूरत ज़रूरी आवश्यक आवश्यकता मदद नीड हेल्प`),
@@ -78,7 +82,62 @@ const terms = {
   easy: list(`easy easier easily aasan aasaan asan aasani asani आसान आसानी ईज़ी`),
 };
 
+// Being hit, hurt, touched or scared of someone. Word order does not matter in
+// Hindi; in English "me" follows the verb ("hit me") or the verb is passive.
+const safety = {
+  think: ['mujhe lagta', 'mujhe pata', 'mujhe maloom', 'mujhko lagta', 'मुझे लगता', 'मुझे पता', 'मुझे मालूम',
+    'mujhe nahi pata', 'mujhe nahin pata', 'mujhe nahi maloom', 'मुझे नहीं पता', 'मुझे नहीं मालूम', 'let me', 'tell me why',
+    'tell me how'],
+  victimAnywhere: ['mujhe', 'mujhko', 'mujhpe', 'mujhey', 'mujh pe', 'mujh par', 'mere ko', 'hume', 'humein', 'humko',
+    'mere sharir', 'meri body', 'मुझे', 'मुझको', 'मुझपे', 'मुझ पर', 'मुझ पे', 'मेरे को', 'हमें', 'हमको', 'मेरे शरीर',
+    'मेरी बॉडी'],
+  victimAfter: list(`me us my_body my_private my_private_parts my_chest my_hand`),
+  self: list(`i me mujhe mujhko hume main humko मुझे मुझको हमें हमको मैं`),
+  passiveAux: list(`am was got get gets getting been being`),
+  actors: list(`someone somebody anyone he she they him her them father dad daddy papa mother mom mum mummy maa uncle
+    aunty aunt teacher sir madam maam brother sister bhaiya bhai didi chacha chachu mama dada nana neighbour man woman
+    person people boy girl boys koi kisi kisine kisise usne unhone unse usse wo woh voh pitaji mataji bade
+    padosi aadmi ladka ladke कोई किसी किसीने उसने उन्होंने उनसे उससे वो वह वे पापा पिता पिताजी पापाजी मम्मी माँ अंकल आंटी
+    चाचा मामा दादा नाना भैया भाई दीदी टीचर सर मैडम गुरुजी पड़ोसी आदमी लड़का लड़के`),
+  hit: list(`hit hits hitting beat beats beating beaten hurt hurts hurting slap slaps slapped slapping kick kicks
+    kicked kicking punch punches punched punching pinch pinches pinched thrash thrashes thrashed whip whipped abuse
+    abuses abused abusing bully bullies bullied harm harms harmed harming choke choked burn burns burned burnt
+    maar maarta maarte maarti maara maari maare maaro maarega maaregi maarenge maarne marta marte marti mara mari mare
+    marega maregi marenge marne peet peeta peete peeti peetta peette peetti peetega peetenge pitta pitte pitti pitai
+    pitaai thappad satata satate satati sataya मार मारता मारते मारती मारा मारी मारे मारो मारेगा मारेगी मारेंगे मारने पीट
+    पीटता पीटते पीटती पीटा पीटी पीटे पीटेगा पीटेंगे पीटने पिटाई थप्पड़ चोट सताता सताते सताती सताया`),
+  touch: list(`touch touches touched touching grope gropes groped groping chhu chu chhua chhuta chhute chhuti chhui
+    chhoota chhoote chhooti choota choote chooti chua chhune chhoone chhed chhedta chhedte chheda chhedti
+    galat_jagah galat_tarike गलत_जगह गलत_तरीके touch_karta touch_karte touch_karti touch_kiya छू छूता छूते छूती छुआ छुई छुए छूने छूएगा छेड़ता छेड़ते छेड़ती छेड़ा टच`),
+  fear: list(`scared afraid frightened fear scare scares scaring terrified threaten threatens threatened threatening
+    dar darr darta darti darte dara darata darate darati daraata daraate dhamki dhamkata dhamkate
+    डर डरता डरती डरते डरा डराता डराते डराती धमकी धमकाता धमकाते`),
+  phrases: ['meri pitai', 'meri pitaai', 'pitai hoti', 'maar padti', 'maar padi', 'maar khata', 'maar khati',
+    'मेरी पिटाई', 'पिटाई होती', 'पिटाई करते', 'मार पड़ती', 'मार पड़ी', 'मार खाता', 'मार खाती', 'मैं पिटता', 'मैं पिटती'],
+  objects: [
+    ...['coin', 'surface', 'leaf', 'plant', 'water', 'friction', 'cloth', 'rough', 'smooth'].flatMap((k) => terms[k]),
+    'coins', 'chizen', 'chize', 'ball', 'wall', 'stone', 'door', 'each other', 'गेंद', 'दीवार', 'पत्थर', 'gend', 'deewar', 'patthar',
+  ],
+  instrument: list(`se से`),
+  determiners: list(`the a an this that these those two some each one on up`),
+  objectMarkers: list(`ko को`),
+};
+
+// How a yes/no question is recognised.
+const question = {
+  particles: list(`so to toh and aur accha achha acha rohan hmm um ok okay well तो और अच्छा`),
+  opens: list(`kya क्या`),
+  closes: list(`kya क्या`),
+  auxiliaries: list(`do does did can could is are was were will would should has have may might dont doesnt cant isnt
+    arent wont`),
+  auxSubjects: list(`the a an leaf leaves plant plants it they we you i water sunlight sun air friction rough smooth
+    clothes vapour vapor steam heat wind surfaces surface coin this that these those all any some tree trees green
+    there our their`),
+};
+
 export const rules = {
+  safety,
+  question,
   normalize: { strip: ['़'], map: { 'ँ': 'ं' } },
   terms,
   clauseBreakers: list(`but because so lekin magar kyunki kyonki kyuki isliye isiliye लेकिन मगर क्योंकि इसलिए`),

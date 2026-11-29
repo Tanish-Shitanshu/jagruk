@@ -16,7 +16,7 @@ const beta = fs.existsSync(betaDir)
   : [];
 const sets = [
   ['Golden set (used for tuning)', load('tests/golden.json')],
-  ['Held-out set (written before tuning, not tuned against)', load('tests/heldout.json')],
+  ['heldout', load('tests/heldout.json')],
   ['Beta languages (measured on sentences used for tuning)', beta],
 ];
 
@@ -24,23 +24,28 @@ const row = (name, s) =>
   `| ${name} | ${s.sentences} | ${s.correct} (${pct(s.accuracy)}) | ${s.falseStars}/${s.negatives} (${pct(s.falseStarRate)}) | ${s.missed}/${s.positives} (${pct(s.missedRate)}) |`;
 const head = '| Language | Sentences | Fully correct | False-star rate | Missed-star rate |\n|---|---|---|---|---|';
 
+const tableFor = (byLanguage, all) =>
+  [head, ...Object.entries(byLanguage).map(([l, s]) => row(l, s)), row('**All**', all)].join('\n');
+
 let body = '';
 const firstFile = path.join(root, 'tests/heldout-first-score.json');
 for (const [title, items] of sets) {
   const scores = items.filter((i) => known.has(i.lang)).map(scoreItem);
   if (!scores.length) continue;
   const langs = [...new Set(scores.map((s) => s.item.lang))];
-  const rows = langs.map((l) => row(l, summarise(scores.filter((s) => s.item.lang === l))));
-  rows.push(row('**All**', summarise(scores)));
-  body += `\n## ${title}\n\n${head}\n${rows.join('\n')}\n`;
-  if (title.startsWith('Held-out')) {
-    if (!fs.existsSync(firstFile)) {
-      const first = { date: new Date().toISOString(), byLanguage: Object.fromEntries(langs.map((l) => [l, summarise(scores.filter((s) => s.item.lang === l))])), all: summarise(scores) };
-      fs.writeFileSync(firstFile, `${JSON.stringify(first, null, 2)}\n`);
-    }
-    const first = JSON.parse(fs.readFileSync(firstFile, 'utf8'));
-    body += `\nFirst and only blind score (${first.date}): ${first.all.correct}/${first.all.sentences} fully correct (${pct(first.all.accuracy)}), false-star rate ${pct(first.all.falseStarRate)}, missed-star rate ${pct(first.all.missedRate)}.\n`;
+  const byLanguage = Object.fromEntries(langs.map((l) => [l, summarise(scores.filter((s) => s.item.lang === l))]));
+  const all = summarise(scores);
+  if (title !== 'heldout') {
+    body += `\n## ${title}\n\n${tableFor(byLanguage, all)}\n`;
+    continue;
   }
+  // The blind score is written once and never overwritten.
+  if (!fs.existsSync(firstFile)) {
+    fs.writeFileSync(firstFile, `${JSON.stringify({ date: new Date().toISOString(), byLanguage, all }, null, 2)}\n`);
+  }
+  const first = JSON.parse(fs.readFileSync(firstFile, 'utf8'));
+  body += `\n## Held-out set: first blind score\n\nRecorded once, on ${first.date}, before any later checker change. The sentences were written\nbefore the checker was tuned.\n\n${tableFor(first.byLanguage, first.all)}\n`;
+  body += `\n## Held-out set: current checker (reported separately, no longer a blind result)\n\nThe same sentences scored with today's rules. Later fixes came from outside reviews; these\nsentences and their misses were not used to tune them.\n\n${tableFor(byLanguage, all)}\n`;
 }
 
 const md = `# Checker evaluation (local mode, no AI key)

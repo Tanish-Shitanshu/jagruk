@@ -283,8 +283,9 @@ blockquote { font-size: 23px; font-weight: 700; color: #134a8e; background: #e6f
   .house-name { font-size: 22px; }
 }
 @media (min-width: 900px) and (min-height: 740px) {
-  .stage { zoom: 1.12; height: 89.28%; }
-  .testing .stage { height: 89.28%; }
+  /* Percentage heights already account for zoom, so the stage stays 100% tall. */
+  .stage { zoom: 1.12; height: 100%; }
+  .testing .stage { height: 100%; }
 }
 
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } }

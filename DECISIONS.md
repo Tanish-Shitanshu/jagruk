@@ -18,3 +18,9 @@
 - "into" alone no longer implies "turns into vapour".
 - Wispr's "developer API is not open to new partners" could not be confirmed on the cited page, so no document claims it.
 - Deck writes every source URL as text, because only the deck's text is read.
+- Outside review: safety now uses word rules (who, what harm, to whom) in all four languages, not only fixed phrases. When a sentence is unclear between harm and science, a harm verb aimed at the child wins; a verb aimed at a thing ("hit the coin") is science.
+- A negated harm sentence ("nobody hits me") still stops the lesson; stopping wrongly costs less than missing a child who needs help.
+- Yes/no questions earn nothing, including when only punctuation shows it is a question (a final "?" that is not a closing "na?").
+- Wrong maker (people, animals, roots as the subject) and "sunlight is bad or harmful" earn no star.
+- Desktop stage height is 100% under CSS zoom; a browser test checks it fills the viewport.
+- The held-out first blind score is kept as recorded; the current score is shown in a separate table. Feature work stopped (no Tamil or Telugu).

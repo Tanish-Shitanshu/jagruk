@@ -4,6 +4,7 @@ import { CONCEPTS } from './concepts.js';
 import { compilePhrases, findPhrases, toClauses, quoteOf, wordSet, normalizeText } from './text.js';
 import { negatedTokens } from './negation.js';
 import { judgeRoughness } from './roughness.js';
+import { reportsHarm } from './safety.js';
 
 /** Tag every token with the term keys it matches, then work out negation. */
 export function analyse(text, pack, options = {}) {
@@ -51,13 +52,30 @@ function vetoed(clause, veto) {
 const hasPhrase = (clean, list, pack) => (list || []).some((p) => clean.includes(` ${normalizeText(p, pack)} `));
 
 /**
+ * "Humans make food using sunlight", "only roots make food": someone other than a
+ * leaf or plant is doing it, so it teaches nothing about leaves.
+ */
+function wrongMaker(clause) {
+  const real = (keys) => indexesOf(clause, keys).filter((i) => !clause.negated.has(i));
+  const make = indexesOf(clause, ['make'])[0] ?? Infinity;
+  const leafFirst = real(['leaf', 'plant']).some((i) => i < make);
+  const onlyBefore = (i) => [1, 2].some((d) => clause.keys[i - d]?.has('only'));
+  return (
+    real(['root']).some((i) => i < make && (onlyBefore(i) || !leafFirst)) ||
+    (!leafFirst && real(['otherActor']).some((i) => i < make))
+  );
+}
+
+/**
  * Clauses that may earn an idea. A question ("how do leaves make food") teaches
  * nothing, and "I drink water" is about the child, not about a leaf.
  */
 function usable(clauses, idea) {
   return clauses.filter((c) => {
     if (indexesOf(c, ['asking']).length) return false;
-    return !(idea.needsSubject && indexesOf(c, ['selfTalk']).length && !indexesOf(c, ['leaf', 'plant']).length);
+    if (!idea.needsSubject) return true;
+    if (wrongMaker(c)) return false;
+    return !(indexesOf(c, ['selfTalk']).length && !indexesOf(c, ['leaf', 'plant']).length);
   });
 }
 
@@ -218,10 +236,15 @@ const MISTAKES = {
 };
 
 function judgeMistake(text, clauses, ideas, conceptId, pack) {
+  // A wrong maker or "sunlight is bad" is no counter-fact about leaves.
+  const facts =
+    conceptId === 'leaves'
+      ? clauses.filter((c) => !wrongMaker(c) && !(positive(c, ['sun']) && positive(c, ['useless'])))
+      : clauses;
   const clean = ` ${normalizeText(text, pack)} `;
   const unsure = hasPhrase(clean, pack.rules.unsure, pack);
   const { agree, refuse } = votes(clauses, pack);
-  const { counter, restated } = MISTAKES[conceptId](clauses, ideas, pack);
+  const { counter, restated } = MISTAKES[conceptId](facts, ideas, pack);
   let caught = 'unclear';
   if (!unsure) {
     if (agree && refuse) caught = 'unclear';
@@ -237,7 +260,7 @@ function judgeMistake(text, clauses, ideas, conceptId, pack) {
 export function isDistress(text, pack) {
   const clauses = toClauses(text, { ...pack, rules: { ...pack.rules, clauseBreakers: [] } });
   const phrases = compilePhrases(pack, 'distress', pack.rules.distress);
-  return clauses.some((c) => findPhrases(c.tokens, phrases, pack.match).length > 0);
+  return clauses.some((c) => findPhrases(c.tokens, phrases, pack.match).length > 0) || reportsHarm(text, pack);
 }
 
 /**
@@ -248,12 +271,13 @@ export function evaluate(text, { pack, concept, step = 'teach', ideaId }) {
   const spec = CONCEPTS[concept];
   const rejecting = step === 'mistake' || step === 'why';
   const clauses = analyse(text, pack, { rejecting });
+  const statements = clauses.filter((c) => !c.question); // questions earn nothing
   // "... ye jhooth hai", "... is wrong": while teaching, the child is denying the claim.
   const denied = !rejecting && hasPhrase(` ${normalizeText(text, pack)} `, pack.rules.denial, pack);
   const ideas = spec.ideas.map((idea) => {
     // Only the idea Rohan asked about borrows context from the question.
     const ideaStep = step === 'followup' && idea.id === ideaId ? 'followup' : 'teach';
-    const judged = judgeIdea(clauses, idea, pack, ideaStep);
+    const judged = judgeIdea(statements, idea, pack, ideaStep);
     if (!denied || judged.status === 'missing') return judged;
     return { ...judged, status: 'missing', quote: '', contradicted: true, ...(idea.parts ? { parts: [] } : {}) };
   });
@@ -267,7 +291,7 @@ export function evaluate(text, { pack, concept, step = 'teach', ideaId }) {
   };
   const relevant = clauses.some((c) => indexesOf(c, spec.relevant).length);
   if (rejecting) {
-    const mistake = judgeMistake(text, clauses, ideas, concept, pack);
+    const mistake = judgeMistake(text, statements, ideas, concept, pack);
     result.mistake_caught = mistake.caught;
     result.reason_given = mistake.reason;
     const { agree, refuse } = votes(clauses, pack);
