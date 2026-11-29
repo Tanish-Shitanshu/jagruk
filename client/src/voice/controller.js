@@ -83,7 +83,8 @@ export class VoiceController {
       if (mine !== this.ticket) return false;
       this.set({ noVoice: !outcome.voice });
     }
-    this.set({ phase: restAt });
+    // A new question starts with a clean slate.
+    this.set({ phase: restAt, ...(restAt === 'idle' ? { interim: '' } : {}) });
     return true;
   }
 
@@ -94,8 +95,9 @@ export class VoiceController {
       this.session?.stop();
       return;
     }
-    if (phase === 'processing' || phase === 'feedback' || !this.task) return;
-    stopSpeaking(); // Rohan must not hear himself
+    // The mic opens only after Rohan has finished speaking.
+    if (!['idle', 'confirming'].includes(phase) || !this.task) return;
+    stopSpeaking();
     this.closeMic();
     const mine = (this.ticket += 1);
     sfx('listen', this.muted);
@@ -114,6 +116,15 @@ export class VoiceController {
     if (this.state.phase === 'listening') this.session = session;
   }
 
+  /** "Try again": silence Rohan and open the mic. */
+  retry() {
+    if (['processing', 'feedback', 'listening'].includes(this.state.phase)) return;
+    this.ticket += 1;
+    stopSpeaking();
+    this.set({ phase: this.state.pending ? 'confirming' : 'idle', problem: null });
+    this.tapMic();
+  }
+
   fail(code) {
     this.closeMic();
     this.ticket += 1;
@@ -127,7 +138,7 @@ export class VoiceController {
   }
 
   /** An answer from speech, the dictation box or the test panel. */
-  async submit(text, confidence = null) {
+  async submit(text, confidence = null, { readBack = false } = {}) {
     const task = this.task;
     const clean = String(text).trim().slice(0, 600);
     if (!task || !clean) return;
@@ -139,7 +150,7 @@ export class VoiceController {
     const result = await task.check(clean);
     if (mine !== this.ticket) return;
     const shaky = confidence > 0 && confidence < 0.6;
-    if (!result.unsafe && (shaky || this.pack.status === 'beta' || task.mustConfirm(result))) {
+    if (!result.unsafe && (readBack || shaky || this.pack.status === 'beta' || task.mustConfirm(result))) {
       this.set({ pending: { text: clean, result } });
       const s = this.pack.strings;
       this.say([s.readBack.replace('{text}', clean)], { restAt: 'confirming' });

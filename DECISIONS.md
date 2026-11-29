@@ -7,3 +7,5 @@
 - "plants need water to make food" counts for L1 (it states that plants make food); golden label set accordingly.
 - Beta languages are added one at a time after M2 (Bengali, then Marathi; Telugu and Tamil only if all else is done), to stay within usage limits.
 - Port 3000 on the build machine is used by another project, so Docker is tested on another port with an uncommitted override; docker-compose.yml stays on 3000.
+- Screenshots are saved as JPEG (quality 80) to keep the repository small.
+- Wispr Flow search at M1 (00:09 IST, 30 Nov; "Jagruk" and "जागरूक", notes and meetings): no results, nothing to apply.
