@@ -48,7 +48,7 @@ const pages = [
    <h1>Jagruk <span>जागरूक</span></h1>
    <p class="big">A three-minute voice game where a child learns by teaching.</p>
    <p>Rohan, a curious visitor from another planet, knows nothing about Earth. The child is his teacher, and the night village wakes up as they explain.</p>
-   <p><b>Team Feuerjungs</b> · Round 2 prototype · ${link('https://github.com/Tanish-Shitanshu/jagruk', 'github.com/Tanish-Shitanshu/jagruk')}</p></div>`,
+   <p><b>Team Feuerjungs</b> · Round 2 prototype · ${link('https://github.com/Tanish-Shitanshu/jagruk')}</p></div>`,
 
   `<h2>The problem: children recite, but cannot explain</h2>
    <p class="big">In rural India only <b>48.8%</b> of Class 5 children can read a Class 2-level text (ASER 2024).</p>

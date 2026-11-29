@@ -34,7 +34,7 @@ const terms = {
   soil: list(`soil mitti mitty matti mud mittee zameen jameen ground मिट्टी मिटटी सॉइल सोइल ज़मीन`),
   vapour: list(`vapour vapor vapours vapors steam bhaap bhap vashp vaashp gas भाप वाष्प वेपर स्टीम गैस`),
   evaporate: list(`evaporate evaporates evaporated evaporating evaporation vaporise vaporize vashpikaran
-    वाष्पीकरण इवैपोरेट इवेपोरेट इवेपोरेशन इवैपोरेशन`),
+    पानी_उड़ pani_ud pani_udd paani_ud paani_udd वाष्पीकरण इवैपोरेट इवेपोरेट इवेपोरेशन इवैपोरेशन`),
   become: list(`become becomes became turn turns turned change changes converts convert ban banta banti bante
     bankar badal badalta hokar बन बनता बनती बनते बनकर बदल बदलता बदलकर होकर टर्न`),
   dry: list(`dry dries drying dried sukh sukhta sukhte sukhti sookh sookhta sookhte sukha sukhate

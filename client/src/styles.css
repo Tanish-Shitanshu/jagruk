@@ -251,9 +251,11 @@ blockquote { font-size: 23px; font-weight: 700; color: #134a8e; background: #e6f
 @media (min-width: 760px) {
   .stage::before { content: ''; position: absolute; inset: 0 -40px; background: linear-gradient(90deg, transparent, #0b1230b0 40px, #0b1230b0 calc(100% - 40px), transparent); z-index: -1; }
 }
-@media (max-height: 700px) {
+/* short phones, and laptop screens where the stage is zoomed */
+@media (max-height: 700px), (min-width: 900px) and (max-height: 880px) {
   .rohan-m { width: 122px; height: 134px; }
-  .rohan-l { width: 118px; height: 130px; }
+  .rohan-l { width: 104px; height: 114px; }
+  .welcome .content { gap: 4px; }
   .logo { font-size: 40px !important; }
   .welcome .topbar { position: absolute; right: 0; z-index: 2; }
   .tagline { font-size: 19px; }

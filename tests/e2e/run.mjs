@@ -347,6 +347,16 @@ await scenario('every remaining button: welcome, consent, profiles, home, adult'
   assert.equal((await stored(page)).profiles.length, 0);
 });
 
+await scenario('1280x800: every language and house is visible without scrolling', { width: 1280, height: 800 }, async (page) => {
+  const fits = () => page.evaluate(() => {
+    const c = document.querySelector('.content');
+    return c.scrollHeight <= c.clientHeight + 2;
+  });
+  assert.equal(await fits(), true, 'welcome');
+  await onboard(page, { lang: 'en-IN' });
+  assert.equal(await fits(), true, 'home');
+});
+
 for (const [width, height] of [[360, 640], [390, 844]]) {
   await scenario(`${width}x${height}: no sideways scroll, mic on screen`, { width, height }, async (page) => {
     await onboard(page, { lang: 'hi-IN' });

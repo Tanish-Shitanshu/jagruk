@@ -71,6 +71,8 @@ test('natural correct answers are not rejected', () => {
   for (const text of ['not really', 'i disagree', 'i dont think so']) {
     assert.equal(evaluate(text, { pack: en, concept: 'leaves', step: 'mistake' }).mistake_caught, 'yes', text);
   }
+  assert.ok(earned('धूप से पानी उड़ जाता है', 'hi-IN', 'evaporation').includes('E1'));
+  assert.ok(!earned('पानी उड़ नहीं जाता', 'hi-IN', 'evaporation').includes('E1'));
   assert.equal(readYesNo('bilkul', getPack('hi-IN')), 'yes');
   assert.equal(readYesNo('bilkul nahi', getPack('hi-IN')), 'no');
   assert.equal(readYesNo('sure', en), 'yes');
