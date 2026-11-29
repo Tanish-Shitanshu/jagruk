@@ -5,3 +5,5 @@
 - Node built-in test runner, to avoid extra test dependencies.
 - Held-out set was scored once after the golden set passed; first score is stored in tests/heldout-first-score.json and the misses were not tuned.
 - "plants need water to make food" counts for L1 (it states that plants make food); golden label set accordingly.
+- Beta languages are added one at a time after M2 (Bengali, then Marathi; Telugu and Tamil only if all else is done), to stay within usage limits.
+- Port 3000 on the build machine is used by another project, so Docker is tested on another port with an uncommitted override; docker-compose.yml stays on 3000.
