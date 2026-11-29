@@ -1,0 +1,35 @@
+{
+  "name": "jagruk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A voice game where a child learns by teaching Rohan, a visitor from another planet.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server/index.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js",
+    "eval": "node scripts/eval.mjs",
+    "e2e": "node tests/e2e/run.mjs",
+    "deck": "node scripts/deck.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "@fontsource/baloo-2": "5.3.0",
+    "@fontsource/baloo-da-2": "5.3.0",
+    "@fontsource/baloo-tammudu-2": "5.3.0",
+    "@fontsource/baloo-thambi-2": "5.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "concurrently": "10.0.7",
+    "playwright": "1.65.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.0"
+  }
+}

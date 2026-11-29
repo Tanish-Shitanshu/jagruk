@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-29T18:18:01.593Z",
+  "byLanguage": {
+    "hi-IN": {
+      "sentences": 25,
+      "correct": 24,
+      "accuracy": 0.96,
+      "falseStars": 0,
+      "negatives": 38,
+      "falseStarRate": 0,
+      "missed": 1,
+      "positives": 23,
+      "missedRate": 0.043478260869565216
+    },
+    "en-IN": {
+      "sentences": 20,
+      "correct": 19,
+      "accuracy": 0.95,
+      "falseStars": 0,
+      "negatives": 36,
+      "falseStarRate": 0,
+      "missed": 1,
+      "positives": 14,
+      "missedRate": 0.07142857142857142
+    }
+  },
+  "all": {
+    "sentences": 45,
+    "correct": 43,
+    "accuracy": 0.9555555555555556,
+    "falseStars": 0,
+    "negatives": 74,
+    "falseStarRate": 0,
+    "missed": 2,
+    "positives": 37,
+    "missedRate": 0.05405405405405406
+  }
+}
