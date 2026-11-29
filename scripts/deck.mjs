@@ -137,7 +137,7 @@ const pages = [
    ${ul([
      'A grown-up consent screen explains, aloud, that the browser\'s speech service turns voice into text.',
      'Jagruk saves no audio. Progress and mission notes stay in the browser on that device; an adult can erase them.',
-     'With no AI key, no child text leaves the app\'s own page. With a key, the checked text is sent to that AI service, and the consent screen says so.',
+     'With no AI key, Jagruk sends no child text anywhere: checking happens in the browser. With a key, the checked text is sent to that AI service, and the consent screen says so.',
      'No accounts, names, adverts or trackers. A child is an animal picture and a class.',
      `India's DPDP Rules require verifiable parental consent before processing a child's personal data (phased in after November 2025). ${link('https://www.biometricupdate.com/202511/india-notifies-its-sweeping-digital-personal-data-protection-rules', 'Reported here')}.`,
      '<b>Our consent tap is a prototype. It is not yet verifiable parental consent</b>, and must be replaced, with legal advice, before real deployment.',

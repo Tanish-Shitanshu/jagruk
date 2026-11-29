@@ -1,5 +1,16 @@
 // A child's winning answers per language and concept. Steps: teach, idea ids, mistake, why.
+// Beta packs keep theirs in tests/beta/<code>.e2e.json.
+import fs from 'node:fs';
+
+const beta = new URL('../beta/', import.meta.url);
+const extra = Object.fromEntries(
+  (fs.existsSync(beta) ? fs.readdirSync(beta) : [])
+    .filter((f) => f.endsWith('.e2e.json'))
+    .map((f) => [f.replace('.e2e.json', ''), { leaves: JSON.parse(fs.readFileSync(new URL(f, beta))) }]),
+);
+
 export default {
+  ...extra,
   'hi-IN': {
     leaves: { teach: 'पत्ते धूप से खाना बनाते हैं', L1: 'खाना बनाती हैं', L2: 'धूप', L3: 'पानी और हवा', mistake: 'नहीं गलत है', why: 'क्योंकि पत्ते धूप से खाना बनाते हैं' },
     evaporation: { teach: 'पानी भाप बन जाता है', E1: 'भाप', E2: 'हवा में', E3: 'धूप से', mistake: 'नहीं पानी भाप बनकर हवा में जाता है', why: 'पानी भाप बन जाता है' },

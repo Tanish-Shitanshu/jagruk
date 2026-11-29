@@ -30,7 +30,7 @@ export function Welcome() {
         <h1 className="logo">{pack.strings.appName}</h1>
         <p className="tagline">{pack.strings.tagline}</p>
         <h2 className="small-title">{pack.strings.chooseLanguage}</h2>
-        <div className="lang-grid" role="group" aria-label={pack.strings.chooseLanguage}>
+        <div className={`lang-grid ${PACKS.length > 4 ? 'many' : ''}`} role="group" aria-label={pack.strings.chooseLanguage}>
           {PACKS.map((p) => (
             <button
               key={p.code}
@@ -192,7 +192,7 @@ export function Profiles() {
               ))}
             </div>
             <h2>{s.pickLanguage}</h2>
-            <div className="lang-grid">
+            <div className={`lang-grid ${PACKS.length > 4 ? 'many' : ''}`}>
               {PACKS.map((p) => (
                 <button
                   key={p.code}

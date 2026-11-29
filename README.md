@@ -91,6 +91,7 @@ See [docs/EVAL.md](docs/EVAL.md) (`npm run eval`). On a held-out set of 45 AI-wr
 npm ci && npm test                     # checker, language packs, lesson, XP, streak, storage, server
 npx playwright install chromium
 npm run e2e -- http://localhost:3000   # browser run against the running app (speech is mocked)
+npm run e2e:llm                        # AI mode against a simulated model endpoint
 ```
 
 ## Privacy

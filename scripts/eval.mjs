@@ -12,7 +12,7 @@ const known = new Set(ALL_PACKS.map((p) => p.code));
 
 const betaDir = path.join(root, 'tests/beta');
 const beta = fs.existsSync(betaDir)
-  ? fs.readdirSync(betaDir).filter((f) => f.endsWith('.json')).flatMap((f) => load(`tests/beta/${f}`))
+  ? fs.readdirSync(betaDir).filter((f) => /^[a-z]{2}-IN\.json$/.test(f)).flatMap((f) => load(`tests/beta/${f}`))
   : [];
 const sets = [
   ['Golden set (used for tuning)', load('tests/golden.json')],
