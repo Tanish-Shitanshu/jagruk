@@ -1,7 +1,7 @@
 // The one voice state machine:
 //   idle -> speaking -> listening -> processing -> confirming -> feedback
 // Exactly one phase at a time. The mic never opens while Rohan is talking.
-import { readYesNo } from '../../../shared/checker/evaluate.js';
+import { isDistress, readYesNo } from '../../../shared/checker/evaluate.js';
 import { startListening, speechSupported } from './recognizer.js';
 import { speak, stopSpeaking } from './tts.js';
 import { sfx } from './sfx.js';
@@ -166,6 +166,13 @@ export class VoiceController {
 
   /** Spoken yes or no while a read-back is waiting. */
   answerConfirm(words) {
+    if (isDistress(words, this.pack)) {
+      this.closeMic();
+      this.ticket += 1;
+      stopSpeaking();
+      this.accept(words, { unsafe: true, ideas: [] });
+      return;
+    }
     const vote = readYesNo(words, this.pack);
     if (vote) this.confirm(vote === 'yes');
     else this.say([this.pack.strings.sayYesNo], { restAt: 'confirming' });

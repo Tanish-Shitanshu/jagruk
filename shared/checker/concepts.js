@@ -22,7 +22,9 @@ export const CONCEPTS = {
         contradicts: [
           { all: [['soil'], ['food']], unless: ['water', 'sun'] },
           { all: [['eat'], ['food']], unless: ['make'] },
+          { all: [['root'], ['make']], unless: ['water'] },
         ],
+        needsSubject: true,
       },
       {
         id: 'L2',
@@ -31,7 +33,9 @@ export const CONCEPTS = {
         follow: [[['sun']]],
         core: ['sun'],
         veto: ['make', 'need'],
-        contradicts: [{ all: [['sun'], ['useless']] }],
+        // Moonlight, a bulb or a tube light is not sunlight.
+        contradicts: [{ all: [['sun'], ['useless']] }, { all: [['fakeLight']] }],
+        needsSubject: true,
       },
       {
         id: 'L3',
@@ -42,9 +46,10 @@ export const CONCEPTS = {
         core: ['water', 'air'],
         veto: ['make', 'need'],
         contradicts: [],
+        needsSubject: true,
       },
     ],
-    relevant: ['leaf', 'plant', 'food', 'sun', 'water', 'air', 'soil', 'make', 'kitchen'],
+    relevant: ['leaf', 'plant', 'food', 'sun', 'water', 'air', 'soil', 'make', 'kitchen', 'photo', 'root', 'fakeLight'],
   },
   evaporation: {
     ideas: [

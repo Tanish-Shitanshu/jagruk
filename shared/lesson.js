@@ -39,7 +39,9 @@ export function summary(lesson) {
   }));
   const stars = ideas.filter((i) => i.status === 'present').length;
   const caught = lesson.caught;
-  const catchAnswer = lesson.answers.filter((a) => a.step === 'mistake').pop();
+  const lastOf = (step) => lesson.answers.filter((a) => a.step === step).pop();
+  // The evidence for the catch: the rejection, plus the reason if one was given to "Why?".
+  const catchWords = [lastOf('mistake'), lesson.reason ? lastOf('why') : null].filter(Boolean).map((a) => a.text);
   return {
     id: lesson.id,
     concept: lesson.concept,
@@ -47,7 +49,7 @@ export function summary(lesson) {
     ideas,
     stars,
     caught,
-    catchQuote: caught && catchAnswer ? catchAnswer.text : '',
+    catchQuote: caught ? catchWords.join(' … ') : '',
     xp: 10 + 5 * stars + (caught ? 5 : 0),
     lit: stars >= 2,
     offline: lesson.answers.some((a) => a.result.fallback),
@@ -62,6 +64,8 @@ function nextAfterIdeas(lesson) {
   if (pending && lesson.asked.length < MAX_FOLLOWUPS) {
     return { ...ask(lesson, 'followup', pending.id), asked: [...lesson.asked, pending.id] };
   }
+  // After a redo the mistake may already be answered: go straight back to the stars.
+  if (lesson.answers.some((a) => a.step === 'mistake')) return { ...lesson, step: 'result', redo: false };
   return ask(lesson, 'mistake');
 }
 
@@ -121,7 +125,10 @@ export function discard(lesson, target) {
   if (!idea || !idea.from.length) return lesson;
   const source = lesson.answers[idea.from[0]];
   const answers = lesson.answers.filter((_, i) => !idea.from.includes(i));
-  return { ...ask({ ...lesson, answers }, source.step, source.ideaId), redo: true };
+  // Redoing the opening explanation reopens follow-ups for whatever is now missing.
+  const wholeLesson = source.step === 'teach';
+  const asked = wholeLesson ? lesson.asked.filter((id) => answers.some((a) => a.ideaId === id)) : lesson.asked;
+  return { ...ask({ ...lesson, answers, asked }, source.step, source.ideaId), redo: !wholeLesson };
 }
 
 /** The question Rohan is currently asking, in the pack's language. */

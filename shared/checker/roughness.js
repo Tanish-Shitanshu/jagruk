@@ -4,6 +4,11 @@ import { wordSet } from './text.js';
 
 export function judgeRoughness(clause, pack, step) {
   const { tokens, keys, negated } = clause;
+  // While teaching, "more ... carpet" must be about friction or movement.
+  const about = ['friction', 'slide', 'slip', 'stop', 'coin', 'easy'];
+  if (step !== 'followup' && !keys.some((set) => about.some((k) => set.has(k)))) {
+    return { support: false, contradict: false, used: [] };
+  }
   const comparative = wordSet(pack, 'comparative'); // "than smooth"
   const comparativeAfter = wordSet(pack, 'comparativeAfter'); // "chikne se"
   const surfaces = [];
@@ -35,6 +40,10 @@ export function judgeRoughness(clause, pack, step) {
   });
   if (!amounts.length) {
     tokens.forEach((_, i) => keys[i].has('slip') && amounts.push({ i, value: 'less' }));
+  }
+  // "On the rough cloth the coin stops sooner."
+  if (!amounts.length && keys.some((set) => set.has('stop'))) {
+    tokens.forEach((_, i) => keys[i].has('fast') && amounts.push({ i, value: 'more' }));
   }
 
   const result = { support: false, contradict: false, used: [] };

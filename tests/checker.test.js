@@ -42,6 +42,53 @@ test('a trailing "not soil" does not turn "without sunlight" into a need', () =>
   assert.ok(!earned('bina dhoop ke khana banate mitti nahi', 'hi-IN').includes('L2'));
 });
 
+// Found by a hostile review: each of these once earned a star it should not have.
+const NEVER = [
+  ['leaves', 'patte chand ki roshni se khana banate hain', ['L2']],
+  ['leaves', 'leaves make food from tube light', ['L2']],
+  ['leaves', 'mujhe nahi lagta ki patte dhoop se khana banate hain', ['L1', 'L2']],
+  ['leaves', 'पत्ते धूप से खाना बनाते हैं ये झूठ है', ['L1', 'L2']],
+  ['leaves', 'leaves make food using sunlight is wrong', ['L1', 'L2']],
+  ['leaves', 'it is false that leaves need sunlight', ['L2']],
+  ['leaves', 'nobody needs sunlight to make food', ['L2']],
+  ['leaves', 'roots make food for the leaves', ['L1']],
+  ['leaves', 'i drink water and need air', ['L3']],
+  ['leaves', 'how do leaves make food', ['L1']],
+  ['friction', 'more people sit on the carpet', ['F3']],
+];
+for (const [concept, text, ids] of NEVER) {
+  test(`never awards ${ids}: ${text}`, () => {
+    const got = [...earned(text, 'hi-IN', concept), ...earned(text, 'en-IN', concept)];
+    assert.deepEqual(got.filter((id) => ids.includes(id)), []);
+  });
+}
+
+test('natural correct answers are not rejected', () => {
+  assert.ok(earned('पत्ते अपना भोजन तैयार करते हैं', 'hi-IN').includes('L1'));
+  assert.ok(earned('खुरदरी जगह पर सिक्का जल्दी रुक जाता है', 'hi-IN', 'friction').includes('F3'));
+  assert.ok(earned('friction reduces its speed', 'en-IN', 'friction').includes('F2'));
+  const en = getPack('en-IN');
+  for (const text of ['not really', 'i disagree', 'i dont think so']) {
+    assert.equal(evaluate(text, { pack: en, concept: 'leaves', step: 'mistake' }).mistake_caught, 'yes', text);
+  }
+  assert.equal(readYesNo('bilkul', getPack('hi-IN')), 'yes');
+  assert.equal(readYesNo('bilkul nahi', getPack('hi-IN')), 'no');
+  assert.equal(readYesNo('sure', en), 'yes');
+});
+
+test('a "why" answer must state a real counter-fact', () => {
+  const pack = getPack('en-IN');
+  for (const text of ['because i like leaves very much', 'because soil is dirty and black']) {
+    assert.equal(evaluate(text, { pack, concept: 'leaves', step: 'why' }).reason_given, false, text);
+  }
+});
+
+test('distress is noticed from boys and girls, about parents and teachers', () => {
+  for (const text of ['mummy mujhe marti hai', 'मम्मी मुझे मारती है', 'my dad hits me', 'teacher hit me']) {
+    assert.equal(evaluate(text, { pack: getPack('hi-IN'), concept: 'leaves' }).unsafe, true, text);
+  }
+});
+
 test('the quote is the child\'s own words', () => {
   const pack = getPack('hi-IN');
   const text = 'Rohan, पत्ते धूप से खाना बनाते हैं!';
@@ -75,4 +122,6 @@ test('repeated Android results are merged', () => {
   assert.equal(mergeSegments(['leaves', 'leaves make', 'leaves make food']), 'leaves make food');
   assert.equal(mergeSegments(['leaves make food', 'food']), 'leaves make food');
   assert.equal(mergeSegments(['water', 'and air']), 'water and air');
+  assert.equal(mergeSegments(['no', 'not the sun']), 'no not the sun');
+  assert.equal(mergeSegments(['the', 'there is water']), 'the there is water');
 });

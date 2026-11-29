@@ -136,6 +136,7 @@ h2 { font-size: 24px; line-height: 1.25; }
 .readback p { font-size: 22px; overflow-wrap: anywhere; }
 .readback strong { font-size: 25px; color: #134a8e; background: #e6f6fd; border-radius: 8px; padding: 0 4px; }
 .problem { border: 4px solid var(--coral); }
+.problem .row .btn { font-size: 17px; padding: 4px 8px; }
 .guide { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; font-size: 15px; line-height: 1.25; }
 .guide li { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .guide-pic { width: 58px; height: 58px; border-radius: 16px; background: var(--sky); display: grid; place-items: center; }

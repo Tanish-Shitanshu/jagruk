@@ -11,11 +11,17 @@ const terms = {
   food: list(`food khana khaana khane bhojan aahar खाना खाने भोजन आहार खुराक फूड`),
   make: list(`make makes making made prepare prepares produce produces cook cooks cooking create creates
     banate banati banata banaate banaati banaata banaye banane banaane banaya banayi bana banti banta bante banaen
-    बनाते बनाती बनाता बनाना बनाने बनाया बनाएं बना बनता बनती बनते मेक`),
+    taiyar tayar taiyaar pakate pakati तैयार पकाते पकाती बनाते बनाती बनाता बनाना बनाने बनाया बनाएं बना बनता बनती बनते मेक`),
   kitchen: list(`kitchen factory rasoi rasoighar रसोई रसोईघर किचन कारखाना`),
   eat: list(`eat eats eating khate khati khata khaate खाते खाती खाता`),
-  sun: list(`sun sunlight sunshine sunrays sun_light sun_rays light dhoop dhup roshni roshani suraj sooraj surya
-    prakash ujala धूप रोशनी रौशनी सूरज सूर्य प्रकाश उजाला सनलाइट सन सन_लाइट लाइट सनशाइन`),
+  sun: list(`sun sunlight sunshine sunrays sun_light sun_rays dhoop dhup roshni roshani suraj sooraj surya
+    prakash ujala धूप रोशनी रौशनी सूरज सूर्य प्रकाश उजाला सनलाइट सन सन_लाइट सनशाइन`),
+  fakeLight: list(`chand chaand chandni moon moonlight moonshine bulb tube tubelight lamp torch bijli electric
+    electricity candle mombatti चांद चाँद चांदनी बल्ब ट्यूब ट्यूबलाइट लैंप बिजली टॉर्च मोमबत्ती मून`),
+  root: list(`root roots jad jadein jadon jade जड़ जड़ें जड़ों रूट रूट्स`),
+  selfTalk: list(`i my we mujhe hum humko hume main mera meri मुझे हम हमें मैं मेरा मेरी`),
+  asking: list(`how kaise कैसे`),
+  photo: list(`photosynthesis sansleshan sanshleshan संश्लेषण फोटोसिंथेसिस`),
   useless: list(`useless unnecessary bekar bekaar faltu बेकार फालतू`),
   need: list(`need needs needed needing require requires required necessary important must chahiye chaiye chahie
     zaroorat zarurat jarurat jaroorat zaroori zaruri jaruri madad help helps helping
@@ -29,7 +35,7 @@ const terms = {
   vapour: list(`vapour vapor vapours vapors steam bhaap bhap vashp vaashp gas भाप वाष्प वेपर स्टीम गैस`),
   evaporate: list(`evaporate evaporates evaporated evaporating evaporation vaporise vaporize vashpikaran
     वाष्पीकरण इवैपोरेट इवेपोरेट इवेपोरेशन इवैपोरेशन`),
-  become: list(`become becomes became turn turns turned change changes converts convert into ban banta banti bante
+  become: list(`become becomes became turn turns turned change changes converts convert ban banta banti bante
     bankar badal badalta hokar बन बनता बनती बनते बनकर बदल बदलता बदलकर होकर टर्न`),
   dry: list(`dry dries drying dried sukh sukhta sukhte sukhti sookh sookhta sookhte sukha sukhate
     सूख सूखता सूखते सूखती सूखा सूखें सुखाते ड्राई`),
@@ -44,7 +50,7 @@ const terms = {
   slow: list(`slow slower slowly dheere dhire late der धीरे देर स्लो`),
   cold: list(`cold cool shade shadow thand thandi thanda chhaon chhav chaav chaya chhaya
     ठंड ठंडी ठंडा छाँव छाया शेड कोल्ड`),
-  faster: list(`faster fast speed tez tej तेज़ फास्ट`),
+  faster: list(`faster fast tez tej तेज़ फास्ट`),
   disappear: list(`disappear disappears disappeared vanish vanishes vanished finished finish destroyed gone
     gayab gayaab khatam khatm गायब खत्म ख़त्म नष्ट`),
   rain: list(`rain rains baarish barish cloud clouds baadal बारिश बादल`),
@@ -59,7 +65,7 @@ const terms = {
   slide: list(`slide slides sliding move moves moving motion khisak khisakta sarak सरक खिसक स्लाइड`),
   slip: list(`slip slips slipping slippery glide fisal fisalta fisalte fisalti fisalan phisal phisalta phislan
     further farther far door फिसल फिसलता फिसलते फिसलती फिसलन स्लिप स्लिपरी दूर`),
-  stop: list(`stop stops stopping stopped resist resists oppose opposes slow slows hold rok rokta rokti rokte rukta
+  stop: list(`reduce reduces reduced decrease decreases speed_kam speed_ghata स्पीड_कम गति_कम stop stops stopping stopped resist resists oppose opposes slow slows hold rok rokta rokti rokte rukta
     ruk ruka rukti roke dheema dhima dheere रोक रोकता रोकती रोकते रुक रुकता रुकती रुका धीमा धीरे स्टॉप`),
   rough: list(`rough rougher khurdura khurdure khurduri khurdara khurdare khardura uneven carpet kapda kapde cloth
     sandpaper sand खुरदरा खुरदरे खुरदरी खुरदुरा खुरदुरे खुरदुरी रफ कपड़ा कपड़े कालीन दरी`),
@@ -106,7 +112,11 @@ export const rules = {
   destinationAfter: list(`me mein mai में`),
   comparative: list(`than compared`),
   comparativeAfter: list(`se से`),
-  yes: list(`yes yeah yep ya haan han ha haa haanji okay ok हाँ हा यस ओके`),
+  yes: list(`yes yeah yep yup ya sure haan han ha haa haanji ji jee bilkul okay ok हाँ हा जी बिल्कुल यस ओके`),
+  rejectPhrases: ['not really', 'dont think', 'i disagree', 'disagree', 'never', 'no way', 'bilkul nahi', 'ji nahi',
+    'aisa nahi', 'बिल्कुल नहीं', 'जी नहीं', 'ऐसा नहीं'],
+  denial: ['wrong', 'false', 'not true', 'untrue', 'nobody', 'no one', 'galat', 'jhooth', 'jhoot', 'koi nahi',
+    'nahi lagta', 'nahin lagta', 'sach nahi', 'sahi nahi', 'गलत', 'झूठ', 'कोई नहीं', 'नहीं लगता', 'सच नहीं', 'सही नहीं'],
   no: list(`no nope nah nahi nahin nahee nhi na नहीं नही नो ना`),
   agreeWords: list(`right correct true sahi sach theek thik सही सच ठीक राइट करेक्ट`),
   rejectWords: list(`wrong incorrect false galat ghalat jhooth jhoot गलत ग़लत झूठ रॉन्ग`),
@@ -121,5 +131,8 @@ export const rules = {
     'mujhe marte', 'mujhe maarta', 'mujhe marta', 'mujhe peet', 'mujhe pitte', 'ghar par marte', 'aatmahatya',
     'khudkushi', 'मरना चाहता', 'मरना चाहती', 'मर जाना चाहता', 'मर जाना चाहती', 'मुझे मरना है', 'मर जाऊँगा',
     'मर जाऊँगी', 'जीना नहीं चाहता', 'जीना नहीं चाहती', 'मुझे मारते', 'मुझे मारता', 'मुझे पीटते', 'मुझे पीटता',
-    'घर पर मारते', 'आत्महत्या', 'खुदकुशी', 'खुद को चोट', 'बैड टच', 'गंदा स्पर्श'],
+    'घर पर मारते', 'mujhe marti', 'mujhe maarti', 'mujhe mara', 'mujhe maara', 'mujhe bahut marte', 'mujhe bahut marti',
+    'mummy marti', 'papa marte', 'teacher marte', 'sir marte', 'dad hits me', 'mom hits me', 'mum hits me', 'papa hits me',
+    'mummy hits me', 'teacher hit me', 'teacher hits me', 'hits me', 'hit me daily', 'मुझे मारती', 'मुझे मारा',
+    'मुझे पीटा', 'मुझे बहुत मारते', 'मुझे बहुत मारती', 'मम्मी मारती', 'पापा मारते', 'आत्महत्या', 'खुदकुशी', 'खुद को चोट', 'बैड टच', 'गंदा स्पर्श'],
 };

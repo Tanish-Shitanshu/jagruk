@@ -133,7 +133,7 @@ await scenario('"I didn\'t say that" asks again and recalculates, including the 
   await playLesson(page, { L3: 'water' });
   assert.equal(await stars(page), 2);
   await tid(page, 'notsaid-L1').click();
-  await playLesson(page, { teach: 'i like cricket' });
+  await playLesson(page, { teach: 'i like cricket', L1: 'i like cricket', L2: 'i like cricket', L3: 'i like cricket' });
   assert.equal(await stars(page), 0);
   await tid(page, 'evidence-catch').locator('.idea').click();
   await tid(page, 'notsaid-catch').click();

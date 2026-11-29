@@ -11,10 +11,16 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => fs.readFileSync(path.join(root, file));
 const json = (file) => JSON.parse(read(file));
 const pct = (x) => `${(100 * x).toFixed(1)}%`;
-const link = (url, label = url) => `<a href="${url}">${label}</a>`;
+// Only the deck's text is read, so every source address is written out.
+const link = (url, label) => `${label ? `${label}: ` : ''}<a href="${url}">${url}</a>`;
 
 const golden = summarise(json('tests/golden.json').map(scoreItem));
 const held = json('tests/heldout-first-score.json').all;
+const heldNow = summarise(json('tests/heldout.json').map(scoreItem));
+const heldSame = heldNow.correct === held.correct && heldNow.falseStars === held.falseStars;
+const betaScore = PACKS.filter((p) => p.status === 'beta').length
+  ? summarise(PACKS.filter((p) => p.status === 'beta').flatMap((p) => json(`tests/beta/${p.code}.json`)).map(scoreItem))
+  : null;
 const full = PACKS.filter((p) => p.status === 'full');
 const beta = PACKS.filter((p) => p.status === 'beta');
 const names = (list) => list.map((p) => p.englishName).join(', ');
@@ -70,7 +76,7 @@ const pages = [
   `<h2>Why voice: remove the microphone and nothing is left</h2>
    ${ul([
      '<b>Explaining is the product.</b> The child teaches, corrects, justifies and reports an observation by speaking.',
-     '<b>No spelling or typing barrier</b> for a child who reads slowly. Buttons carry pictures and speak their names.',
+     '<b>No spelling or typing barrier</b> for a child who reads slowly. Buttons carry pictures, choice buttons speak their names, and every screen speaks its instruction.',
      '<b>Mixed language is welcome.</b> "patte dhoop se khana banate hain" counts; grammar, accent and vocabulary are never marked.',
      '<b>Immediate follow-up.</b> A multiple-choice tap cannot ask "What else do they need?" about what the child just said.',
      '<b>Built for imperfect speech:</b> read-back when unsure, "I didn\'t say that" on every star, and a dictation box for Wispr Flow or any voice keyboard.',
@@ -84,22 +90,24 @@ const pages = [
    ${shot('12-result-evidence', 'Every star quotes the child; "I didn\'t say that" overrules it')}
    ${shot('17-home-dawn', 'All three houses awake: dawn')}
    </div>
-   <p>Runs with one command, <b>docker compose up</b>, with no key and no .env file. ${full.length} full languages, ${conceptsOf(full[0]).length} lessons, home mission and spoken report, day-three review, sibling profiles, XP and streak, teacher Gap Map (with clearly labelled sample data), test mode, and recovery screens for no speech, mic denied, network failure and unsupported speech.</p>
+   <p>Runs with one command, <b>docker compose up</b>, with no key and no .env file. ${full.length} full languages with ${conceptsOf(full[0]).length} lessons${beta.length ? `, ${beta.length} beta languages with one lesson` : ''}, home mission and spoken report, day-three review, sibling profiles, XP and streak, teacher Gap Map (with clearly labelled sample data), test mode, and recovery screens for no speech, mic denied, network failure and unsupported speech.</p>
    <p class="src">Screens captured from the running app with speech mocked in an automated browser. Real-microphone testing is still to be done by the team.</p>`,
 
   `<h2>Trust: the child can check the machine</h2>
    ${ul([
      '<b>Evidence per star:</b> the idea and the child\'s quoted words. Nothing is a black box.',
      '<b>Overrule button:</b> "I didn\'t say that" discards that answer, asks again and recalculates. Rejected read-backs are never scored.',
-     '<b>A false star is worse than a missed one:</b> negated or contradicting claims earn nothing ("plants do not need sunlight").',
+     '<b>A false star is worse than a missed one:</b> the checker is built to give nothing for a negated claim ("plants do not need sunlight"). A hostile AI review found false stars outside our test sets (moonlight, "that is false"); those are fixed and tested. Others will exist.',
      '<b>Safety:</b> a small list of distress phrases stops the lesson, awards nothing and shows a trusted-adult message with the 1098 helpline. It is not a safeguarding system.',
      '<b>No loops:</b> after two unclear tries Rohan moves on kindly.',
    ])}
    ${table(['Measured checker results (no AI key)', 'Sentences', 'Fully correct', 'False stars', 'Missed stars'], [
      ['Golden set (used for tuning)', golden.sentences, pct(golden.accuracy), pct(golden.falseStarRate), pct(golden.missedRate)],
-     ['Held-out set (scored once, not tuned against)', held.sentences, pct(held.accuracy), pct(held.falseStarRate), pct(held.missedRate)],
+     [`Held-out set, first blind score, not tuned against${heldSame ? ' (same after later fixes)' : ''}`, held.sentences, pct(held.accuracy), pct(held.falseStarRate), pct(held.missedRate)],
+     ...(heldSame ? [] : [['Held-out set, current checker', heldNow.sentences, pct(heldNow.accuracy), pct(heldNow.falseStarRate), pct(heldNow.missedRate)]]),
+     ...(betaScore ? [['Beta languages (sentences used for tuning, so optimistic)', betaScore.sentences, pct(betaScore.accuracy), pct(betaScore.falseStarRate), pct(betaScore.missedRate)]] : []),
    ])}
-   <p class="src">Hindi, Hinglish and English text written by AI, not children's speech. It does not measure speech-recognition errors. Full report: docs/EVAL.md.</p>`,
+   <p class="src">All sentences are text written by AI, not children's speech. It does not measure speech-recognition errors. Full report: docs/EVAL.md.</p>`,
 
   `<h2>Who it is for, and how large the need is</h2>
    ${ul([
@@ -107,6 +115,7 @@ const pages = [
      '<b>Parent or elder:</b> can help with a home mission without reading the textbook.',
      '<b>Teacher:</b> sees which ideas many children are missing.',
      '<b>First group (proposed):</b> Hindi-speaking children in rural government and low-fee schools with a family or school phone.',
+     '<b>Reachable first (proposed targets, not forecasts):</b> about 60 children in a pilot, then 5,000 in year one if it succeeds.',
    ])}
    <p class="big">Our estimate: roughly <b>8 crore</b> children in Classes 3 to 6.</p>
    <p>Working: UDISE+ 2024-25 reports 10.44 crore in Classes 1 to 5 and 6.37 crore in Classes 6 to 8. 10.44 × 3/5 + 6.37 × 1/3 = about 8.4 crore, assuming similar class sizes. This is the wider need, not our reach. Children without a phone or internet are not reached today.</p>
@@ -137,7 +146,8 @@ const pages = [
    ${ul([
      'A grown-up consent screen explains, aloud, that the browser\'s speech service turns voice into text.',
      'Jagruk saves no audio. Progress and mission notes stay in the browser on that device; an adult can erase them.',
-     'With no AI key, Jagruk sends no child text anywhere: checking happens in the browser. With a key, the checked text is sent to that AI service, and the consent screen says so.',
+     'With no AI key, Jagruk\'s server receives no child text: checking happens in the browser. The browser\'s own speech and voice services may be online services run by its vendor.',
+     'With an AI key, the checked text is sent to that AI service, and the consent screen says so.',
      'No accounts, names, adverts or trackers. A child is an animal picture and a class.',
      `India's DPDP Rules require verifiable parental consent before processing a child's personal data (phased in after November 2025). ${link('https://www.biometricupdate.com/202511/india-notifies-its-sweeping-digital-personal-data-protection-rules', 'Reported here')}.`,
      '<b>Our consent tap is a prototype. It is not yet verifiable parental consent</b>, and must be replaced, with legal advice, before real deployment.',
@@ -175,7 +185,7 @@ h2{font-size:38px;line-height:1.2;font-weight:800;border-bottom:5px solid #FFD16
 b{font-weight:800}a{color:#0b5fa5}ul{padding-left:26px;display:flex;flex-direction:column;gap:8px}
 .big{font-size:29px;line-height:1.35}.src{font-size:16px;color:#4b5873}
 .flow{background:#1B263B;color:#FFD166;font-weight:800;border-radius:16px;padding:12px 20px;font-size:25px}
-table{border-collapse:collapse;width:100%;font-size:17.5px}td,th{border:1px solid #c5cde0;padding:7px 10px;text-align:left;vertical-align:top}th{background:#e6f6fd;font-weight:800}
+a{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:16.5px;line-height:1.3}td,th{border:1px solid #c5cde0;padding:5px 9px;text-align:left;vertical-align:top}th{background:#e6f6fd;font-weight:800}
 .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.shots img{height:330px;display:block;margin:0 auto;border-radius:16px;border:4px solid #1B263B}
 figcaption{font-size:16px;text-align:center;margin-top:6px;line-height:1.25}
 .cover{margin:auto 0;display:flex;flex-direction:column;gap:18px}

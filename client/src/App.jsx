@@ -61,8 +61,8 @@ export default function App() {
 
   const go = useCallback((name, params = {}) => {
     voice.reset();
-    // Leaving the result screen by any route saves it.
-    if (latest.current.route.name === 'result' && name !== 'result') setStore(commit);
+    // Leaving a finished lesson (result screen, closing words or a redo) saves it.
+    if (name !== 'result' && name !== 'lesson') setStore(commit);
     if (name !== 'welcome' && !window.history.state?.deep) window.history.pushState({ deep: true }, '');
     setRoute({ name, ...params });
   }, []);
@@ -113,7 +113,8 @@ export default function App() {
 
   const redo = (next) => {
     voice.reset();
-    setStore((s) => ({ ...s, pending: null }));
+    // The disputed answer is gone at once; what remains stays safe during the redo.
+    setStore((s) => ({ ...s, pending: next }));
     setLesson(next);
     setRoute({ name: 'lesson', key: Date.now() });
   };

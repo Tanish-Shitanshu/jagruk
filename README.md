@@ -46,6 +46,7 @@ Beta languages (Leaves lesson; the app reads your words back before scoring):
 | Language | Teach | What else? | Mistake |
 |---|---|---|---|
 | Bengali | পাতা রোদ দিয়ে গাছের খাবার বানায় | পাতার জল আর হাওয়াও লাগে | না, পাতা রোদ দিয়ে খাবার বানায় |
+| Marathi | पानं सूर्यप्रकाश वापरून झाडासाठी अन्न बनवतात | त्यांना पाणी आणि हवा पण लागतात | नाही, पानं सूर्यप्रकाशाने अन्न बनवतात |
 
 ## Languages
 
@@ -54,6 +55,7 @@ Beta languages (Leaves lesson; the app reads your words back before scoring):
 | Hindi (accepts Hinglish) | hi-IN | full | Leaves, Drying clothes, Friction |
 | English (India) | en-IN | full | Leaves, Drying clothes, Friction |
 | Bengali | bn-IN | beta | Leaves |
+| Marathi | mr-IN | beta | Leaves |
 
 **Beta: machine-written, not yet checked by a native speaker.** A beta language is offered only after it passes a gate: no missing strings, labelled test sentences with zero false stars, a blind back-translation review, and screenshot checks.
 
@@ -87,7 +89,7 @@ No component or checker logic changes.
 
 ## Two checker modes
 
-- **Built-in (default).** Rules in `shared/checker/` with word lists from the language pack. It judges meaning only, handles negation ("without sunlight plants cannot make food" is correct; "plants make food without sunlight" is not), and prefers a missed star to a false one.
+- **Built-in (default).** Rules in `shared/checker/` with word lists from the language pack. It judges meaning only, handles negation ("without sunlight plants cannot make food" is correct; "plants make food without sunlight" is not), and is built to prefer a missed star to a false one. It is a word-list checker: it can still be fooled.
 - **AI mode.** Set `LLM_API_KEY`, `LLM_BASE_URL` and `LLM_MODEL` (see `.env.example`), for example `LLM_API_KEY=... LLM_BASE_URL=... LLM_MODEL=... docker compose up`. The server asks for strict JSON, accepts "present" only if the quote is in the child's words, lets the local negation check veto a star, times out after 8 s, retries once, and falls back to the built-in checker with an "Offline checker" label. Tested with a simulated endpoint only, not with a real provider.
 
 ## How accurate is it?
@@ -107,12 +109,15 @@ npm run e2e:llm                        # AI mode against a simulated model endpo
 
 - Jagruk saves no audio. The browser's speech service turns voice into text and may send audio to the browser vendor.
 - Progress stays in the browser. An adult can erase it.
+- Some browser voices are online services, so a line read aloud (including the read-back of the child's words) may be sent to the browser vendor. Jagruk prefers an on-device voice when there is one.
+- With no AI key, Jagruk's server receives no child text.
 - In AI mode the checked text is sent to the configured AI service; the consent screen says so.
 - The consent tap is a prototype. It is **not** verifiable parental consent.
 
 ## Known limits
 
-- Not yet tested with a real microphone or with children.
+- Not yet tested with a real microphone or with children. Browser tests mock speech recognition and speech output.
+- Beta packs miss some sentence shapes (for example conditional double negatives).
 - Lesson content has not been reviewed by a teacher.
 - The built-in checker knows only the words in its lists; unusual phrasing can be missed, and some wrong sentences may still slip through.
 - The distress phrase list is small and is not a safeguarding system.

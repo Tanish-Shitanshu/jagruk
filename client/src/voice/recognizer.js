@@ -12,8 +12,11 @@ export function mergeSegments(segments) {
     const text = raw.trim();
     if (!text) continue;
     const last = out[out.length - 1];
-    if (last && text.toLowerCase().startsWith(last.toLowerCase())) out[out.length - 1] = text;
-    else if (!last || !last.toLowerCase().endsWith(text.toLowerCase())) out.push(text);
+    // Compare whole words only: "no" must not be swallowed by "not the sun".
+    const before = last ? ` ${last.toLowerCase()} ` : '';
+    const after = ` ${text.toLowerCase()} `;
+    if (last && after.startsWith(before)) out[out.length - 1] = text;
+    else if (!last || !before.endsWith(after)) out.push(text);
   }
   return out.join(' ');
 }

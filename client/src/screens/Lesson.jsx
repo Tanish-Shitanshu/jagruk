@@ -25,7 +25,7 @@ function bulbStates(lesson, pack, liveText) {
 }
 
 export default function Lesson() {
-  const { store, pack, voice, voiceState, lesson, setLesson, go, finishToResult } = useApp();
+  const { store, update, pack, voice, voiceState, lesson, setLesson, go, finishToResult } = useApp();
   const s = pack.strings;
   const question = questionFor(lesson, pack);
   const started = useRef(false);
@@ -38,6 +38,7 @@ export default function Lesson() {
       accept: async (text, result) => {
         const { lesson: next, say } = applyAnswer(lesson, text, result);
         if (next.step === 'distress') {
+          update({ pending: null }); // stop here and award nothing
           go('distress');
           return;
         }
@@ -45,13 +46,14 @@ export default function Lesson() {
         const lines = say.map((line) => lineText(line, next, pack));
         setLesson(next);
         if (next.step === 'result') {
+          update({ pending: next }); // kept even if the child leaves while Rohan talks
           if (await voice.say(lines, { phase: 'feedback', restAt: 'feedback' })) finishToResult(next);
         } else {
           voice.say([...lines, questionFor(next, pack)], { phase: 'feedback' });
         }
       },
     });
-  }, [voice, lesson, pack, question, store.muted, go, setLesson, finishToResult]);
+  }, [voice, lesson, pack, question, store.muted, go, setLesson, finishToResult, update]);
 
   // Rohan asks the first question when the screen opens.
   useEffect(() => {

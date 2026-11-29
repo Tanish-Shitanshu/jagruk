@@ -48,6 +48,19 @@ function vetoed(clause, veto) {
   return at.length > 0 && at.every((i) => clause.negated.has(i));
 }
 
+const hasPhrase = (clean, list, pack) => (list || []).some((p) => clean.includes(` ${normalizeText(p, pack)} `));
+
+/**
+ * Clauses that may earn an idea. A question ("how do leaves make food") teaches
+ * nothing, and "I drink water" is about the child, not about a leaf.
+ */
+function usable(clauses, idea) {
+  return clauses.filter((c) => {
+    if (indexesOf(c, ['asking']).length) return false;
+    return !(idea.needsSubject && indexesOf(c, ['selfTalk']).length && !indexesOf(c, ['leaf', 'plant']).length);
+  });
+}
+
 /** Try one recipe (a list of key groups). Returns the clauses that satisfied it. */
 function satisfy(clauses, recipe, veto) {
   const chosen = new Set();
@@ -80,7 +93,7 @@ const quoteFrom = (clauses, chosen) =>
 function judgeIdea(clauses, idea, pack, step) {
   const blank = { id: idea.id, status: 'missing', quote: '', contradicted: false };
   if (idea.special === 'roughness') {
-    const judged = clauses.map((c) => ({ c, r: judgeRoughness(c, pack, step) }));
+    const judged = usable(clauses, idea).map((c) => ({ c, r: judgeRoughness(c, pack, step) }));
     if (judged.some((j) => j.r.contradict)) return { ...blank, contradicted: true };
     const good = judged.filter((j) => j.r.support).map((j) => j.c);
     return good.length ? { ...blank, status: 'present', quote: quoteFrom(clauses, good) } : blank;
@@ -91,7 +104,7 @@ function judgeIdea(clauses, idea, pack, step) {
   const recipesFor = (spec) => (step === 'followup' ? [...spec.follow, ...spec.open] : spec.open);
   const first = (spec) => {
     for (const recipe of recipesFor(spec)) {
-      const used = satisfy(clauses, recipe, idea.veto);
+      const used = satisfy(usable(clauses, idea), recipe, idea.veto);
       if (used) return used;
     }
     return null;
@@ -116,6 +129,9 @@ function judgeIdea(clauses, idea, pack, step) {
 
 /** Does the answer accept or reject Rohan's statement? */
 function votes(clauses, pack) {
+  // "not really", "bilkul nahi", "ji nahi": a refusal even though a word sounds like yes.
+  const joined = ` ${clauses.flatMap((c) => c.tokens.map((t) => t.norm)).join(' ')} `;
+  if (hasPhrase(joined, pack.rules.rejectPhrases, pack)) return { agree: false, refuse: true };
   const yes = wordSet(pack, 'yes');
   const no = wordSet(pack, 'no');
   const accept = wordSet(pack, 'agreeWords'); // "right", "sahi"
@@ -203,7 +219,7 @@ const MISTAKES = {
 
 function judgeMistake(text, clauses, ideas, conceptId, pack) {
   const clean = ` ${normalizeText(text, pack)} `;
-  const unsure = (pack.rules.unsure || []).some((p) => clean.includes(` ${normalizeText(p, pack)} `));
+  const unsure = hasPhrase(clean, pack.rules.unsure, pack);
   const { agree, refuse } = votes(clauses, pack);
   const { counter, restated } = MISTAKES[conceptId](clauses, ideas, pack);
   let caught = 'unclear';
@@ -214,13 +230,8 @@ function judgeMistake(text, clauses, ideas, conceptId, pack) {
     else if (counter && !restated) caught = 'yes';
     else if (restated && !counter) caught = 'no';
   }
-  const fillers = wordSet(pack, 'fillers');
-  const plain = new Set(['yes', 'no', 'agreeWords', 'rejectWords'].flatMap((n) => [...wordSet(pack, n)]));
-  const content = clauses
-    .flatMap((c) => c.tokens)
-    .filter((t) => !fillers.has(t.norm) && !plain.has(t.norm)).length;
-  const relevant = clauses.some((c) => indexesOf(c, CONCEPTS[conceptId].relevant).length);
-  return { caught, reason: !unsure && !restated && (counter || (relevant && content >= 3)) };
+  // A reason counts only when it states a correct counter-fact.
+  return { caught, reason: !unsure && !restated && counter };
 }
 
 export function isDistress(text, pack) {
@@ -237,10 +248,14 @@ export function evaluate(text, { pack, concept, step = 'teach', ideaId }) {
   const spec = CONCEPTS[concept];
   const rejecting = step === 'mistake' || step === 'why';
   const clauses = analyse(text, pack, { rejecting });
+  // "... ye jhooth hai", "... is wrong": while teaching, the child is denying the claim.
+  const denied = !rejecting && hasPhrase(` ${normalizeText(text, pack)} `, pack.rules.denial, pack);
   const ideas = spec.ideas.map((idea) => {
     // Only the idea Rohan asked about borrows context from the question.
     const ideaStep = step === 'followup' && idea.id === ideaId ? 'followup' : 'teach';
-    return judgeIdea(clauses, idea, pack, ideaStep);
+    const judged = judgeIdea(clauses, idea, pack, ideaStep);
+    if (!denied || judged.status === 'missing') return judged;
+    return { ...judged, status: 'missing', quote: '', contradicted: true, ...(idea.parts ? { parts: [] } : {}) };
   });
   const result = {
     ideas,

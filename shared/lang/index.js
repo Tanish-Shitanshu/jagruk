@@ -3,8 +3,9 @@
 import hi from './hi-IN/index.js';
 import en from './en-IN/index.js';
 import bn from './bn-IN/index.js';
+import mr from './mr-IN/index.js';
 
-export const ALL_PACKS = [hi, en, bn];
+export const ALL_PACKS = [hi, en, bn, mr];
 
 /** Languages offered in the picker (every one has passed the ship gate). */
 export const PACKS = ALL_PACKS;

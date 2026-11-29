@@ -35,4 +35,5 @@ First and only blind score (2026-11-29T18:18:01.593Z): 43/45 fully correct (95.6
 | Language | Sentences | Fully correct | False-star rate | Missed-star rate |
 |---|---|---|---|---|
 | bn-IN | 47 | 46 (97.9%) | 0/91 (0.0%) | 2/28 (7.1%) |
-| **All** | 47 | 46 (97.9%) | 0/91 (0.0%) | 2/28 (7.1%) |
+| mr-IN | 55 | 55 (100.0%) | 0/106 (0.0%) | 0/37 (0.0%) |
+| **All** | 102 | 101 (99.0%) | 0/197 (0.0%) | 2/65 (3.1%) |

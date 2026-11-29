@@ -22,7 +22,10 @@ export async function findVoice(speechLang) {
   const voices = await loadVoices();
   const wanted = speechLang.toLowerCase();
   const family = wanted.split('-')[0];
-  const same = voices.filter((v) => tag(v).split('-')[0] === family);
+  // Prefer on-device voices: online voices send the text to the browser vendor.
+  const same = voices
+    .filter((v) => tag(v).split('-')[0] === family)
+    .sort((a, b) => Number(b.localService === true) - Number(a.localService === true));
   return same.find((v) => tag(v) === wanted) || same.find((v) => tag(v).endsWith('-in')) || same[0] || null;
 }
 
