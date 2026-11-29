@@ -119,6 +119,7 @@ npm run e2e:llm                        # AI mode against a simulated model endpo
 
 - Not yet tested with a real microphone or with children. Browser tests mock speech recognition and speech output.
 - Beta packs miss some sentence shapes (for example conditional double negatives).
+- A doubt can still earn a star: "I don't know if plants need sunlight" currently earns the sunlight star.
 - Lesson content has not been reviewed by a teacher.
 - The built-in checker knows only the words in its lists; unusual phrasing can be missed, and some wrong sentences may still slip through.
 - Safety detection is a small set of phrases and word rules. It will miss some disclosures and may sometimes stop a harmless sentence. It is not a safeguarding system, and no child-protection expert has reviewed it.

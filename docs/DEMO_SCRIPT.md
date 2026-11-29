@@ -20,7 +20,7 @@
 | 9 | 2:02–2:12 | Press and hold **बड़े**, switch on the dictation box, go back, open a house, click the box, dictate with Wispr Flow, tap **रोहन को भेजो**, **हाँ** | (Wispr Flow) **"patte dhoop se khana banate hain"** | "No browser speech? Dictate with Wispr Flow or any voice keyboard. Same read-back, same checker." |
 | 10 | 2:12–2:25 | Open `?test=1`. **Point at the TEST MODE ribbon.** Tap **Advance 3 days**. Show the home mission badge and the review bell; tap the bell | (nothing) | "I am using test mode only to jump three days. There is a home mission to do with an elder, and Rohan has forgotten: teach me again." |
 | 11 | 2:25–2:33 | Hold **बड़े**: Gap Map. Point at the **SAMPLE DATA** label | (nothing) | "Teachers see which ideas children are missing. These numbers are sample data." |
-| 12 | 2:33–2:45 | Terminal with `docker compose up`, then `docs/EVAL.md`, then the dawn village | (nothing) | "One command, no keys. On 45 held-out typed sentences: 43 correct, no false stars; not yet children's speech. Jagruk. Every explanation wakes one more house." |
+| 12 | 2:33–2:45 | Terminal with `docker compose up`, then `docs/EVAL.md`, then the dawn village | (nothing) | "One command, no keys. On 45 held-out typed sentences, scored blind: 43 correct. That is not yet children's speech. Jagruk. Every explanation wakes one more house." |
 
 ## Rules for the recording
 
