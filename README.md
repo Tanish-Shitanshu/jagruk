@@ -22,7 +22,7 @@ Without Docker (Node 22.12 or newer): `npm ci && npm run build && npm start`.
 
 ## 60-second judge walkthrough
 
-1. Tap **हिन्दी** or **English**, then **Start**. Agree, pick an animal and **class 5**.
+1. Tap **हिन्दी** or **English**, then the big **Start** button. Agree, pick an animal and **class 5**.
 2. Tap the **Leaves** house. After Rohan finishes, tap the mic and say: *"leaves make food using sunlight"* (or *"patte dhoop se khana banate hain"*). Watch the bulbs glow while you speak. Tap again to stop, or pause for 3 seconds.
 3. Answer his follow-up: *"water and air"*.
 4. Rohan claims plants get all their food from soil. Say *"no, that is wrong"*, then answer **Why?**
@@ -41,12 +41,21 @@ No microphone? Open **http://localhost:3000/?test=1** (clearly marked TEST MODE)
 | Drying | पानी भाप बनकर हवा में जाता है | water turns into vapour and goes into the air |
 | Friction | खुरदरी सतह पर घर्षण ज़्यादा होता है | rough surfaces have more friction |
 
+Beta languages (Leaves lesson; the app reads your words back before scoring):
+
+| Language | Teach | What else? | Mistake |
+|---|---|---|---|
+| Bengali | পাতা রোদ দিয়ে গাছের খাবার বানায় | পাতার জল আর হাওয়াও লাগে | না, পাতা রোদ দিয়ে খাবার বানায় |
+
 ## Languages
 
 | Language | Code | Status | Lessons |
 |---|---|---|---|
 | Hindi (accepts Hinglish) | hi-IN | full | Leaves, Drying clothes, Friction |
 | English (India) | en-IN | full | Leaves, Drying clothes, Friction |
+| Bengali | bn-IN | beta | Leaves |
+
+**Beta: machine-written, not yet checked by a native speaker.** A beta language is offered only after it passes a gate: no missing strings, labelled test sentences with zero false stars, a blind back-translation review, and screenshot checks.
 
 Which languages can be *spoken and heard* depends on the phone and browser. If recognition rejects a language, the dictation box appears. If there is no voice for it, Rohan's lines are shown as text with a "no voice" note.
 
@@ -83,7 +92,7 @@ No component or checker logic changes.
 
 ## How accurate is it?
 
-See [docs/EVAL.md](docs/EVAL.md) (`npm run eval`). On a held-out set of 45 AI-written sentences, scored once and not tuned against: 43 fully correct (95.6%), **0 false stars**, 2 of 37 stars missed. These are typed sentences, **not children's speech**.
+See [docs/EVAL.md](docs/EVAL.md) (`npm run eval`). On a held-out set of 45 AI-written sentences, scored once and not tuned against: 43 fully correct (95.6%), **0 false stars**, 2 of 37 stars missed. These are typed sentences, **not children's speech**. Beta-language numbers in that report are measured on the same sentences used to tune them, so they are optimistic.
 
 ## Tests
 
@@ -111,7 +120,7 @@ npm run e2e:llm                        # AI mode against a simulated model endpo
 
 ## Built and planned
 
-**Built:** three lessons, Hindi and English, live idea bulbs, follow-ups, mistake catching, evidence per star with overrule, home missions with spoken report, day-three review, sibling profiles, dictation input, teacher Gap Map, test mode, Docker.
+**Built:** three lessons in Hindi and English, beta language packs for one lesson, live idea bulbs, follow-ups, mistake catching, evidence per star with overrule, home missions with spoken report, day-three review, sibling profiles, dictation input, teacher Gap Map, test mode, Docker.
 
 **Planned:** teacher-reviewed content, more chapters and Indian languages, offline speech, a real class dashboard, verifiable parental consent.
 
