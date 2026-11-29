@@ -29,3 +29,10 @@ errors, real accents, noise or how real children phrase things.
 | **All** | 45 | 43 (95.6%) | 0/74 (0.0%) | 2/37 (5.4%) |
 
 First and only blind score (2026-11-29T18:18:01.593Z): 43/45 fully correct (95.6%), false-star rate 0.0%, missed-star rate 5.4%.
+
+## Beta languages (measured on sentences used for tuning)
+
+| Language | Sentences | Fully correct | False-star rate | Missed-star rate |
+|---|---|---|---|---|
+| bn-IN | 47 | 46 (97.9%) | 0/91 (0.0%) | 2/28 (7.1%) |
+| **All** | 47 | 46 (97.9%) | 0/91 (0.0%) | 2/28 (7.1%) |

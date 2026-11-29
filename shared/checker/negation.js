@@ -134,7 +134,13 @@ export function negatedTokens(clause, pack, options = {}) {
       const near = [-2, -1, 1, 2].map((d) => f.index + d).filter((k) => tokens[k]);
       if (near.some(needs)) return false;
       if (strong.has(tokens[f.index].norm)) return true;
-      return [f.index, ...near].some((k) => ability.has(tokens[k].norm) || has(clause, k, ['make']));
+      // It must deny the making itself ("nahi bana sakte"), not a noun ("..., mitti nahi").
+      const beside = [-1, 1].map((step) => {
+        let k = f.index + step;
+        while (tokens[k] && fillers.has(tokens[k].norm)) k += step;
+        return k;
+      });
+      return [f.index, ...beside].some((k) => tokens[k] && (ability.has(tokens[k].norm) || has(clause, k, ['make'])));
     });
     if (second) return { negated: new Set(), positiveNeed: true };
   }

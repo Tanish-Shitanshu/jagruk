@@ -2,8 +2,9 @@
 // line here. No app logic changes (see README "How to add a language").
 import hi from './hi-IN/index.js';
 import en from './en-IN/index.js';
+import bn from './bn-IN/index.js';
 
-export const ALL_PACKS = [hi, en];
+export const ALL_PACKS = [hi, en, bn];
 
 /** Languages offered in the picker (every one has passed the ship gate). */
 export const PACKS = ALL_PACKS;

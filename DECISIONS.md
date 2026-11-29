@@ -9,3 +9,5 @@
 - Port 3000 on the build machine is used by another project, so Docker is tested on another port with an uncommitted override; docker-compose.yml stays on 3000.
 - Screenshots are saved as JPEG (quality 80) to keep the repository small.
 - Wispr Flow search at M1 (00:09 IST, 30 Nov; "Jagruk" and "जागरूक", notes and meetings): no results, nothing to apply.
+- Bengali (beta) passed the ship gate: strings complete, 47 labelled sentences with 0 false stars, blind back-translation reviewed (11 lines corrected, including the safety line and a question that asked "who" for a thing), screenshots checked.
+- Negation: a second negator now flips "without X" into a need only if it denies the making itself, so "without sunlight ..., not soil" no longer earns the sunlight star.

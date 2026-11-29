@@ -37,6 +37,11 @@ const NO = ['plants do not need sunlight', 'leaves dont use any sunlight', 'leav
 for (const text of YES) test(`earns L2: ${text}`, () => assert.ok(earned(text, 'hi-IN').includes('L2') && earned(text, 'en-IN').includes('L2')));
 for (const text of NO) test(`no L2: ${text}`, () => assert.ok(!earned(text, 'hi-IN').includes('L2') && !earned(text, 'en-IN').includes('L2')));
 
+test('a trailing "not soil" does not turn "without sunlight" into a need', () => {
+  assert.ok(!earned('bina dhoop ke patte khana banate hain mitti nahi', 'hi-IN').includes('L2'));
+  assert.ok(!earned('bina dhoop ke khana banate mitti nahi', 'hi-IN').includes('L2'));
+});
+
 test('the quote is the child\'s own words', () => {
   const pack = getPack('hi-IN');
   const text = 'Rohan, पत्ते धूप से खाना बनाते हैं!';
