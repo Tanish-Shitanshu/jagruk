@@ -134,7 +134,7 @@ npm run e2e:llm                        # AI mode against a simulated model endpo
 
 ## Deploying a live link
 
-Any host that runs a container works: build the `Dockerfile`, expose the port in `PORT` (default 3000), and put it behind **HTTPS**, which browsers require for the microphone. Add the `LLM_*` variables as host secrets only if you want AI mode. This project is not deployed anywhere.
+Any host that runs a container works: build the `Dockerfile`, expose the port in `PORT` (default 3000), and put it behind **HTTPS**, which browsers require for the microphone. Add the `LLM_*` variables as host secrets only if you want AI mode. Live demo: https://jagruk-bgiv.onrender.com
 
 ## Licence
 
