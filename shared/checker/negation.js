@@ -105,7 +105,7 @@ export function negatedTokens(clause, pack, options = {}) {
         backward(i, rule.window);
         // "nahi chahiye dhoop", "nahi banate khana": the verb follows the negator.
         const [k] = nextContent(i, 1);
-        if (rule.forwardIfNext && k !== undefined && has(clause, k, ['need', 'make', 'become', 'stop'])) {
+        if (rule.forwardIfNext && k !== undefined && has(clause, k, ['need', 'make', 'become', 'stop', 'dry'])) {
           forward(i, 3);
         }
       }

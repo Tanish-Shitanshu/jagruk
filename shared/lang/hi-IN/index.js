@@ -1,5 +1,6 @@
 // Hindi, accepting Hinglish.
 import { rules } from '../_base/hinglish.js';
+import { strings as ladder, misconceptions, help } from './ladder.js';
 
 export default {
   code: 'hi-IN',
@@ -11,6 +12,9 @@ export default {
   status: 'full',
   match: 'token',
   rules,
+  misconceptions,
+  help,
+  ladder,
   strings: {
     appName: 'जागरूक',
     tagline: 'सिखाओ, और गाँव जगाओ',

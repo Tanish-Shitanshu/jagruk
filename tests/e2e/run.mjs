@@ -114,8 +114,8 @@ await scenario('off-topic twice: Rohan moves on, no loop, no star', {}, async (p
   await tid(page, 'house-leaves').click();
   await playLesson(page, { teach: 'i like cricket', L1: 'i like cricket', L2: 'i like cricket', L3: 'i like cricket', mistake: 'i like cricket' });
   assert.equal(await stars(page), 0);
-  await tid(page, 'correction').waitFor();
-  await tid(page, 'correction').getByRole('button').click();
+  await tid(page, 'learn-LM1').waitFor();
+  await tid(page, 'learn-LM1').getByRole('button').click();
   await tid(page, 'continue').click();
   await tid(page, 'mission-accept').click();
   assert.equal((await stored(page)).profiles[0].xp, 10);
@@ -291,6 +291,119 @@ await scenario('distress stops the lesson, awards nothing, shows 1098', {}, asyn
   await tid(page, 'distress').getByRole('button').first().click();
   await tid(page, 'home').click();
   assert.equal((await stored(page)).profiles[0].xp, 0);
+});
+
+const attr = (page, name) => page.locator('main.lesson').getAttribute(`data-${name}`);
+const spoke = (page, part) => page.evaluate((p) => window.__spoken.some((s) => s.text.includes(p)), part);
+
+await scenario('wrong idea: Rohan doubts at once, the child fixes it, the result shows all three', {}, async (page) => {
+  await onboard(page, { lang: 'en-IN', cls: 4 });
+  await tid(page, 'house-leaves').click();
+  await say(page, 'plants eat soil');
+  assert.deepEqual(await stepOf(page), { step: 'fix', idea: '' });
+  assert.equal(await attr(page, 'wrong'), 'LM1');
+  assert.match(await tid(page, 'doubt').innerText(), /plants eat soil/);
+  assert.ok(await spoke(page, 'I heard that plants eat soil'), 'repeats the idea');
+  assert.match(await tid(page, 'caption').innerText(), /flower pot not run out/);
+  assert.equal(await bulbsOn(page), 0);
+  await say(page, 'no they do not eat soil leaves make food using sunlight');
+  await tid(page, 'fixed-reward').waitFor();
+  assert.ok(await spoke(page, 'You fixed it'));
+  assert.equal(await bulbsOn(page), 2);
+  await playLesson(page, answers['en-IN'].leaves);
+  const card = await tid(page, 'fixed-LM1').innerText();
+  for (const part of [/plants eat soil/, /flower pot/, /leaves make food using sunlight/]) assert.match(card, part);
+  assert.equal(await tid(page, 'learn-LM1').count(), 0);
+  await tid(page, 'fixed-LM1').locator('.idea').click();
+  await tid(page, 'notsaid-LM1').click();
+  await settled(page);
+  assert.deepEqual(await stepOf(page), { step: 'teach', idea: '' });
+  await playLesson(page, answers['en-IN'].leaves);
+  assert.equal(await tid(page, 'fixed-LM1').count(), 0);
+});
+
+await scenario('Hindi ladder: two tries, a hint, an explanation to say back, no loop', {}, async (page) => {
+  await onboard(page, { lang: 'hi-IN', cls: 4 });
+  await tid(page, 'house-leaves').click();
+  await say(page, 'पौधे मिट्टी से खाना खाते हैं');
+  assert.equal(await attr(page, 'stage'), 'try');
+  await say(page, 'पौधे मिट्टी खाते हैं');
+  assert.equal(await attr(page, 'stage'), 'try');
+  await say(page, 'पौधे मिट्टी खाते हैं');
+  assert.equal(await attr(page, 'stage'), 'hint');
+  assert.match(await tid(page, 'caption').innerText(), /हरी पत्तियों/);
+  await say(page, 'पता नहीं');
+  if (await tid(page, 'readback').count()) await tid(page, 'confirm-yes').click();
+  await settled(page);
+  assert.equal(await attr(page, 'stage'), 'explain');
+  assert.match(await tid(page, 'caption').innerText(), /अपने शब्दों में/);
+  await say(page, 'पत्तियाँ धूप से खाना बनाती हैं');
+  await tid(page, 'fixed-reward').waitFor();
+  assert.equal(await bulbsOn(page), 0, 'words said back after the explanation earn no star');
+  assert.equal((await stepOf(page)).step, 'followup');
+  await playLesson(page, { ...answers['hi-IN'].leaves });
+  assert.match(await tid(page, 'fixed-LM1').innerText(), /इशारे के साथ/);
+});
+
+await scenario('"I don\'t know" earns nothing and starts the hint ladder', {}, async (page) => {
+  await onboard(page, { lang: 'en-IN', cls: 4 });
+  await tid(page, 'house-leaves').click();
+  await say(page, 'I do not know if plants need sunlight');
+  assert.equal((await stepOf(page)).step, 'help');
+  assert.equal(await attr(page, 'stage'), 'hint');
+  assert.equal(await bulbsOn(page), 0);
+  await say(page, 'i dont know');
+  assert.equal(await attr(page, 'stage'), 'explain');
+  await say(page, 'leaves make food for the plant');
+  assert.equal(await bulbsOn(page), 0);
+  assert.equal((await stepOf(page)).step, 'followup');
+});
+
+await scenario('Rohan makes a different mistake on each replay; classes 5-6 need a reason', {}, async (page) => {
+  await onboard(page, { lang: 'en-IN', cls: 5 });
+  const seen = [];
+  for (let round = 0; round < 3; round += 1) {
+    await tid(page, 'house-leaves').click();
+    await say(page, 'leaves make food using sunlight water and air');
+    assert.equal((await stepOf(page)).step, 'mistake');
+    seen.push(await attr(page, 'planted'));
+    await say(page, 'i do not think so');
+    assert.equal((await stepOf(page)).step, 'why');
+    await say(page, 'because leaves use sunlight in the day to make food and they take carbon dioxide');
+    await tid(page, 'evidence-catch').waitFor();
+    await tid(page, 'continue').click();
+    if (await tid(page, 'mission-accept').count()) await tid(page, 'mission-accept').click();
+  }
+  assert.deepEqual(seen, ['LM1', 'LM4', 'LM3']);
+});
+
+await scenario('agreeing with Rohan starts the ladder; the dictation box can fix a mistake', {}, async (page) => {
+  await onboard(page, { lang: 'en-IN', cls: 4 });
+  await hold(page);
+  await tid(page, 'dictation-toggle').check();
+  await tid(page, 'home').click();
+  await tid(page, 'house-evaporation').click();
+  const dictate = async (text) => {
+    await settled(page);
+    await tid(page, 'dictation').locator('textarea').fill(text);
+    await tid(page, 'dictation-send').click();
+    await tid(page, 'confirm-yes').click();
+    await page.waitForTimeout(80);
+    await settled(page);
+  };
+  await dictate('the water disappears forever');
+  assert.equal(await attr(page, 'wrong'), 'EM1');
+  await dictate('no the water turns into vapour and goes into the air');
+  await tid(page, 'fixed-reward').waitFor();
+  await dictate('heat and wind');
+  assert.equal((await stepOf(page)).step, 'mistake');
+  // The first planted mistake was already worked through, so Rohan picks another.
+  assert.equal(await attr(page, 'planted'), 'EM5');
+  await dictate('yes you are right');
+  assert.equal(await attr(page, 'wrong'), 'EM5');
+  await dictate('no heat and wind make clothes dry faster');
+  await tid(page, 'fixed-EM5').waitFor();
+  assert.equal(await tid(page, 'evidence-catch').count(), 0);
 });
 
 await scenario('every remaining button: welcome, consent, profiles, home, adult', {}, async (page) => {

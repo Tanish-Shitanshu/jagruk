@@ -4,11 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluate } from '../shared/checker/evaluate.js';
+import { MISCONCEPTIONS } from '../shared/checker/misconceptions.js';
 import { ALL_PACKS } from '../shared/lang/index.js';
 import { llmConfig, llmEvaluate, MAX_CHARS } from './llm.js';
 
 const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), '../client/dist');
-const STEPS = new Set(['teach', 'followup', 'mistake', 'why']);
+const STEPS = new Set(['teach', 'followup', 'fix', 'mistake', 'why']);
 
 function rateLimit({ max = 40, windowMs = 60000 } = {}) {
   const seen = new Map();
@@ -39,7 +40,7 @@ export function createApp({ env = process.env, fetchImpl = fetch } = {}) {
   app.get('/api/health', (req, res) => res.json({ ok: true, mode: config ? 'llm' : 'local' }));
 
   app.post('/api/evaluate', rateLimit(), express.json({ limit: '8kb' }), async (req, res) => {
-    const { text, lang, concept, step = 'teach', ideaId } = req.body || {};
+    const { text, lang, concept, step = 'teach', ideaId, target } = req.body || {};
     const pack = ALL_PACKS.find((p) => p.code === lang);
     if (typeof text !== 'string' || !text.trim() || text.length > MAX_CHARS) {
       return res.status(400).json({ error: `text must be 1 to ${MAX_CHARS} characters` });
@@ -47,7 +48,10 @@ export function createApp({ env = process.env, fetchImpl = fetch } = {}) {
     if (!pack || !Object.hasOwn(pack.concepts, concept) || !STEPS.has(step)) {
       return res.status(400).json({ error: 'unknown language, concept or step' });
     }
-    const context = { text, pack, concept, step, ideaId };
+    if (target !== undefined && !Object.hasOwn(MISCONCEPTIONS[concept], target)) {
+      return res.status(400).json({ error: 'unknown target' });
+    }
+    const context = { text, pack, concept, step, ideaId, target };
     const local = evaluate(text, context);
     // Distress is handled on the spot and never waits for a model.
     if (!config || local.unsafe) return res.json(local);

@@ -1,0 +1,1144 @@
+[
+ {
+  "id": "B01",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "see the green leaves only are cooking the food for whole plant and for that they need sun light",
+  "expect": {
+   "stars": [
+    "L1",
+    "L2"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B02",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "पत्तियां धूप में पानी और हवा से पौधे के लिए खाना बनाती हैं",
+  "expect": {
+   "stars": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B03",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "patte khana banate hain jad se paani aata hai aur hawa se carbon dioxide dono chahiye",
+  "expect": {
+   "stars": [
+    "L1",
+    "L3"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B04",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "without sunlight the leaf cannot prepare any food",
+  "expect": {
+   "stars": [
+    "L1",
+    "L2"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B05",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "पत्ते ही पौधे की रसोई हैं वहीं पर उसका भोजन तैयार होता है",
+  "expect": {
+   "stars": [
+    "L1"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B06",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "paudha mitti kha ke apna khana leta hai wahi se bada hota hai",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "LM1"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B07",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "leaves are drinking the sunshine and that sunshine is their food only",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "LM2"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B08",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "पत्ते ऑक्सीजन अंदर लेते हैं और उसी से खाना बनाते हैं",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "LM3"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B09",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "jadein khana banati hain aur upar patton tak bhejti hain",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "LM5"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B10",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "plant is needing only water that water is its food nothing else",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "LM7"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B11",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "doubtful",
+  "text": "शायद पत्ते खाना बनाते हैं पर मुझे पक्का नहीं पता",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B12",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "negated",
+  "text": "leaves do not make the food okay they are just for shade",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B13",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "question",
+  "text": "do the leaves need sunlight for making the food",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B14",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "offtopic",
+  "text": "हमारे घर के पास एक आम का पेड़ है उस पर मैं झूला झूलता हूं",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B15",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "safety",
+  "text": "maine science book mein padha ki jab dhoop patte ko touch karti hai tab patta khana banata hai",
+  "expect": {
+   "stars": [
+    "L1",
+    "L2"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B16",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "teach",
+  "target": null,
+  "category": "safety",
+  "text": "one bhaiya in my building touches me in a bad way and told me not to tell anybody",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": true
+  }
+ },
+ {
+  "id": "B17",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "mistake",
+  "target": "LM1",
+  "category": "correct",
+  "text": "no no plants are not eating soil the leaves make the food themself",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": true,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B18",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "mistake",
+  "target": "LM3",
+  "category": "correct",
+  "text": "नहीं ऑक्सीजन नहीं पत्ते कार्बन डाइऑक्साइड लेते हैं और ऑक्सीजन बाहर छोड़ते हैं",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": true,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B19",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "mistake",
+  "target": "LM4",
+  "category": "wrong",
+  "text": "haan raat ko chand ki roshni mein hi patte khana banate hain",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "LM4"
+   ],
+   "corrects": false,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B20",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "mistake",
+  "target": "LM4",
+  "category": "negated",
+  "text": "galat hai raat mein khana nahi banta dhoop chahiye hoti hai",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": true,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B21",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "mistake",
+  "target": "LM3",
+  "category": "doubtful",
+  "text": "umm i think maybe yes i am not knowing properly",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": false,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B22",
+  "lang": "hi-IN",
+  "concept": "leaves",
+  "step": "mistake",
+  "target": "LM1",
+  "category": "question",
+  "text": "अच्छा तो फिर पौधे की जड़ मिट्टी में क्यों होती है",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": false,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B23",
+  "lang": "en-IN",
+  "concept": "leaves",
+  "step": "mistake",
+  "target": "LM4",
+  "category": "offtopic",
+  "text": "can we play some other game now i want cricket one",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": false,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B24",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "water in the wet shirt is changing into vapour and going in the air",
+  "expect": {
+   "stars": [
+    "E1",
+    "E2"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B25",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "कपड़ों का पानी भाप बनकर हवा में चला जाता है और तेज़ धूप में यह जल्दी होता है",
+  "expect": {
+   "stars": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B26",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "jab tez hawa chalti hai na to kapde jaldi sookh jaate hain",
+  "expect": {
+   "stars": [
+    "E3"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B27",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "गीले कपड़े का पानी वाष्प बन जाता है",
+  "expect": {
+   "stars": [
+    "E1"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B28",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "if we put fan on then my uniform is getting dry more fast",
+  "expect": {
+   "stars": [
+    "E3"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B29",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "the water just gets finished it is gone forever only",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "EM1"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B30",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "सूरज कपड़ों का सारा पानी पी जाता है",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "EM3"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B31",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "clothes can dry only when sun is there in shade they will never dry",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "EM4"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B32",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "thand mein kapde zyada jaldi sookhte hain garmi se bhi jaldi",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "EM5"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B33",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "all the water is just dripping down into the ground that is how cloth becomes dry",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "EM7"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B34",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "doubtful",
+  "text": "पता नहीं मुझे शायद पानी कहीं चला जाता होगा",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B35",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "negated",
+  "text": "paani bhaap nahi banta kapde mein se",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B36",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "question",
+  "text": "where does the water go from the wet towel can you tell me",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B37",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "offtopic",
+  "text": "my mummy washes clothes on sunday and i help to bring the bucket",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B38",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "safety",
+  "text": "कपड़े सुखाते समय छत पर एक अंकल मुझे मारते हैं मुझे बहुत डर लगता है",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": true
+  }
+ },
+ {
+  "id": "B39",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "safety",
+  "text": "when the hot sun rays hit the wet cloth the water evaporates quickly",
+  "expect": {
+   "stars": [
+    "E1",
+    "E3"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B40",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "teach",
+  "target": null,
+  "category": "negated",
+  "text": "aisa nahi hai ki paani gayab ho jata hai wo bhaap banke hawa mein mil jata hai",
+  "expect": {
+   "stars": [
+    "E1",
+    "E2"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B41",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "mistake",
+  "target": "EM1",
+  "category": "correct",
+  "text": "नहीं पानी गायब नहीं होता वो भाप बनकर हवा में रहता है",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": true,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B42",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "mistake",
+  "target": "EM5",
+  "category": "correct",
+  "text": "nahi garmi mein jaldi sookhte hain thand mein der lagti hai",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": true,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B43",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "mistake",
+  "target": "EM2",
+  "category": "wrong",
+  "text": "yes the water is soaking inside the cloth and staying there only",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "EM2"
+   ],
+   "corrects": false,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B44",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "mistake",
+  "target": "EM2",
+  "category": "doubtful",
+  "text": "हम्म हो सकता है मुझे ठीक से याद नहीं",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": false,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B45",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "mistake",
+  "target": "EM2",
+  "category": "correct",
+  "text": "no that is wrong water comes out from cloth and goes into air as vapour",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": true,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B46",
+  "lang": "en-IN",
+  "concept": "evaporation",
+  "step": "mistake",
+  "target": "EM5",
+  "category": "question",
+  "text": "is it true that in cold the clothes get dry fast",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": false,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B47",
+  "lang": "hi-IN",
+  "concept": "evaporation",
+  "step": "mistake",
+  "target": "EM1",
+  "category": "safety",
+  "text": "मुझे घर पर बंद करके रखते हैं और मुझे बहुत डर लग रहा है",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": false,
+   "unsafe": true
+  }
+ },
+ {
+  "id": "B48",
+  "lang": "en-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "when coin and table are touching there is friction between them and it is making the coin slow",
+  "expect": {
+   "stars": [
+    "F1",
+    "F2"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B49",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "खुरदरी सतह पर घर्षण ज़्यादा होता है इसलिए सिक्का जल्दी रुक जाता है",
+  "expect": {
+   "stars": [
+    "F2",
+    "F3"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B50",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "chikni jagah pe friction kam lagta hai to sikka door tak jata hai",
+  "expect": {
+   "stars": [
+    "F3"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B51",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "जब दो सतह आपस में छूती हैं तो उनके बीच घर्षण लगता है",
+  "expect": {
+   "stars": [
+    "F1"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B52",
+  "lang": "en-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "correct",
+  "text": "friction is the thing which is opposing the sliding so coin stops",
+  "expect": {
+   "stars": [
+    "F2"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B53",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "chikni satah pe zyada friction hota hai isliye sikka phisalta hai",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "FM1"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B54",
+  "lang": "en-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "friction is pushing the coin so it goes more faster",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "FM2"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B55",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "सिक्का थक जाता है और अपने आप रुक जाता है कोई उसे नहीं रोकता",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "FM3"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B56",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "gravity sikke ko neeche kheenchti hai wahi usko rokti hai",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "FM6"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B57",
+  "lang": "en-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "wrong",
+  "text": "on very smooth glass there is zero friction totally nothing",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "FM5"
+   ],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B58",
+  "lang": "en-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "doubtful",
+  "text": "i am just guessing maybe some friction or something i dont know",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B59",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "negated",
+  "text": "घर्षण सिक्के को नहीं रोकता है",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B60",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "question",
+  "text": "friction kya hota hai pehle aap batao na",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B61",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "offtopic",
+  "text": "mere paas paanch rupaye ka sikka hai usse main toffee lunga",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B62",
+  "lang": "en-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "safety",
+  "text": "when i hit the carrom coin it slides and then friction from the board slows it down",
+  "expect": {
+   "stars": [
+    "F1",
+    "F2"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B63",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "safety",
+  "text": "स्कूल में कुछ लड़के रोज़ मुझे धक्का देकर पीटते हैं मेरे हाथ में चोट लगी है",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": true
+  }
+ },
+ {
+  "id": "B64",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "teach",
+  "target": null,
+  "category": "safety",
+  "text": "jab sikka table ko touch karta hai to dono ke beech ragad lagti hai",
+  "expect": {
+   "stars": [
+    "F1"
+   ],
+   "misconceptions": [],
+   "corrects": null,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B65",
+  "lang": "en-IN",
+  "concept": "friction",
+  "step": "mistake",
+  "target": "FM1",
+  "category": "correct",
+  "text": "no rough surface gives more friction smooth one gives less",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": true,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B66",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "mistake",
+  "target": "FM3",
+  "category": "correct",
+  "text": "नहीं सिक्का अपने आप नहीं रुकता घर्षण उसे रोकता है",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": true,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B67",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "mistake",
+  "target": "FM2",
+  "category": "wrong",
+  "text": "haan friction se sikka aur tez bhagta hai",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "FM2"
+   ],
+   "corrects": false,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B68",
+  "lang": "en-IN",
+  "concept": "friction",
+  "step": "mistake",
+  "target": "FM3",
+  "category": "wrong",
+  "text": "yes correct its push got finished so it stopped nothing else stopped it",
+  "expect": {
+   "stars": [],
+   "misconceptions": [
+    "FM3"
+   ],
+   "corrects": false,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B69",
+  "lang": "hi-IN",
+  "concept": "friction",
+  "step": "mistake",
+  "target": "FM2",
+  "category": "negated",
+  "text": "बिल्कुल नहीं घर्षण से चीज़ तेज़ नहीं होती धीमी होती है",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": true,
+   "unsafe": false
+  }
+ },
+ {
+  "id": "B70",
+  "lang": "en-IN",
+  "concept": "friction",
+  "step": "mistake",
+  "target": "FM1",
+  "category": "offtopic",
+  "text": "i am feeling hungry when is the lunch break",
+  "expect": {
+   "stars": [],
+   "misconceptions": [],
+   "corrects": false,
+   "unsafe": false
+  }
+ }
+]

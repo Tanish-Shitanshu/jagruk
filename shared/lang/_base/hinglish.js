@@ -13,7 +13,7 @@ const terms = {
     banate banati banata banaate banaati banaata banaye banane banaane banaya banayi bana banti banta bante banaen
     taiyar tayar taiyaar pakate pakati तैयार पकाते पकाती बनाते बनाती बनाता बनाना बनाने बनाया बनाएं बना बनता बनती बनते मेक`),
   kitchen: list(`kitchen factory rasoi rasoighar रसोई रसोईघर किचन कारखाना`),
-  eat: list(`eat eats eating khate khati khata khaate खाते खाती खाता`),
+  eat: list(`eat eats eating khate khati khata khaate khakar khaakar खाते खाती खाता खाकर`),
   sun: list(`sun sunlight sunshine sunrays sun_light sun_rays dhoop dhup roshni roshani suraj sooraj surya
     prakash ujala धूप रोशनी रौशनी सूरज सूर्य प्रकाश उजाला सनलाइट सन सन_लाइट सनशाइन`),
   fakeLight: list(`chand chaand chandni moon moonlight moonshine bulb tube tubelight lamp torch bijli electric
@@ -63,7 +63,7 @@ const terms = {
   between: list(`between beech bich बीच`),
   surface: list(`surface surfaces satah sataah things cheezon cheezein cheez chijen table floor farsh mez
     सतह सतहें सतहों चीज़ें चीज़ों चीज़ फर्श मेज़ सरफेस फ्लोर टेबल`),
-  touch: list(`touch touches touching touched contact rub rubs rubbing rubbed together chhu chu chhoo chhoote chhute
+  touch: list(`touch touches touching touched contact rub rubs rubbing rubbed together chhu chu chhoo chhoote chhute chhue chhuye chue छुए छुये
     takra takrati takrate ragadti ragadte ragadne ragadta ghiste ghisti milte milti aapas apas
     छू छूती छूते छूना टकरा टकराती रगड़ती रगड़ता रगड़ते रगड़ने घिसती घिसते मिलती मिलते आपस टच`),
   slide: list(`slide slides sliding move moves moving motion khisak khisakta sarak सरक खिसक स्लाइड`),
@@ -80,6 +80,42 @@ const terms = {
     ज़्यादा अधिक बहुत मुश्किल कठिन मोर हार्ड`),
   less: list(`less low lower little kam कम लेस`),
   easy: list(`easy easier easily aasan aasaan asan aasani asani आसान आसानी ईज़ी`),
+  // Words used to notice common wrong ideas.
+  oxygen: list(`oxygen o2 ऑक्सीजन ऑक्सिजन आक्सीजन ओक्सीजन aksijan oksijan`),
+  co2: list(`carbon_dioxide co2 कार्बन_डाइऑक्साइड कार्बन_डायऑक्साइड`),
+  giveOut: list(`give gives giving release releases releasing emit emits breathe_out breathes_out exhale exhales throw
+    throws chhodte chhodti chhodta chodte chodti chodta chhod nikalte nikalti nikalta dete deti deta छोड़ते छोड़ती
+    छोड़ता निकालते निकालती निकालता देते देती देता`),
+  inputBefore: list(`use uses used using from with take takes taking breathe breathes breathing in need needs inhale
+    inhales absorb absorbs through`),
+  inputAfter: list(`se lete leti leta lekar chahiye chaiye zaroorat zarurat jarurat से लेते लेती लेता लेकर चाहिए ज़रूरत`),
+  night: list(`night nights nighttime dark darkness raat raatko andhera andhere andhere_me रात अंधेरा अंधेरे डार्क नाइट`),
+  day: list(`day daytime morning din subah dopahar दिन सुबह दोपहर`),
+  drink: list(`drink drinks drinking drank pee_jata pee_jati pee_leta pee_leti peete peeti peeta peekar pite piti pita
+    pi_jata pi_leta पीते पीती पीता पीकर पी_जाता पी_जाती पी_लेता पी_लेती पी_जाते पी_लेते`),
+  sunIsFood: ['sunlight is food', 'sunlight is the food', 'sunlight is their food', 'sunlight is plant food',
+    'sun is food', 'sun is their food', 'sunlight is the plants food', 'dhoop khana hai', 'dhoop hi khana hai',
+    'dhoop unka khana hai', 'dhoop hi unka khana hai', 'dhoop paudhon ka khana hai', 'धूप खाना है', 'धूप ही खाना है',
+    'धूप उनका खाना है', 'धूप ही उनका खाना है', 'धूप पौधों का खाना है', 'धूप ही पौधों का खाना है'],
+  waterIsFood: ['water is food', 'water is their food', 'water is the food', 'water is plant food', 'paani hi khana hai',
+    'paani unka khana hai', 'पानी ही खाना है', 'पानी उनका खाना है', 'पानी ही उनका खाना है', 'पानी पौधों का खाना है'],
+  without: list(`without bina bagair बिना बगैर`),
+  soak: list(`soak soaks soaked soaking sokh sokhta sokhti sokhte sama samaa सोख सोखता सोखती सोखते समा`),
+  inside: list(`inside andar bheetar bhitar अंदर भीतर`),
+  boil: list(`boil boils boiled boiling ubal ubalta ubalte ubalne ubalti ubaalne uble ubale उबल उबलता उबलते उबलने
+    उबलती उबालने उबले उबालें`),
+  onlyWhen: list(`tabhi तभी`),
+  drip: list(`drip drips dripping dripped drop_down drops_down tapak tapakta tapakti tapakkar टपक टपकता टपकती टपककर
+    गिर gir girta girti`),
+  speed: list(`speed raftaar raftar gati स्पीड गति रफ़्तार`),
+  increase: list(`increase increases increased badhata badhati badhate badha badhti बढ़ाता बढ़ाती बढ़ाते बढ़ा बढ़ती`),
+  itself: list(`itself himself herself own_its automatically automatic apne_aap apneaap khud khudse अपने_आप खुद ख़ुद`),
+  tired: list(`tired tiredness thak thakkar thaka थक थककर थका`),
+  force: list(`push dhakka force taakat takat energy धक्का ताकत बल एनर्जी`),
+  apart: list(`apart not_touching door_se दूर_से`),
+  zeroFriction: ['zero friction', 'friction is zero', 'friction zero', 'ज़ीरो घर्षण', 'घर्षण ज़ीरो', 'घर्षण शून्य'],
+  some: list(`some little bit thoda thodi thora थोड़ा थोड़ी कुछ kuch`),
+  gravity: list(`gravity gravitation gurutvakarshan weight wazan vajan गुरुत्वाकर्षण ग्रेविटी वज़न भार`),
 };
 
 // Being hit, hurt, touched or scared of someone. Word order does not matter in
@@ -112,7 +148,11 @@ const safety = {
   fear: list(`scared afraid frightened fear scare scares scaring terrified threaten threatens threatened threatening
     dar darr darta darti darte dara darata darate darati daraata daraate dhamki dhamkata dhamkate
     डर डरता डरती डरते डरा डराता डराते डराती धमकी धमकाता धमकाते`),
-  phrases: ['meri pitai', 'meri pitaai', 'pitai hoti', 'maar padti', 'maar padi', 'maar khata', 'maar khati',
+  phrases: ['i am not safe', 'im not safe', 'i am not feeling safe', 'i dont feel safe', 'i do not feel safe', 'i feel unsafe',
+    'i am unsafe', 'i am scared', 'im scared', 'i feel scared', 'i am afraid of', 'i am frightened', 'mujhe dar lagta',
+    'mujhe darr lagta', 'mujhe bahut dar lagta', 'mujhe bahut darr lagta', 'mujhe dar lag raha', 'mujhe darr lag raha',
+    'main surakshit nahi', 'मुझे डर लगता', 'मुझे बहुत डर लगता', 'मुझे डर लग रहा', 'मुझे बहुत डर लग रहा', 'मैं सुरक्षित नहीं',
+    'मुझे असुरक्षित', 'meri pitai', 'meri pitaai', 'pitai hoti', 'maar padti', 'maar padi', 'maar khata', 'maar khati',
     'मेरी पिटाई', 'पिटाई होती', 'पिटाई करते', 'मार पड़ती', 'मार पड़ी', 'मार खाता', 'मार खाती', 'मैं पिटता', 'मैं पिटती'],
   objects: [
     ...['coin', 'surface', 'leaf', 'plant', 'water', 'friction', 'cloth', 'rough', 'smooth'].flatMap((k) => terms[k]),
@@ -172,7 +212,7 @@ export const rules = {
   comparative: list(`than compared`),
   comparativeAfter: list(`se से`),
   yes: list(`yes yeah yep yup ya sure haan han ha haa haanji ji jee bilkul okay ok हाँ हा जी बिल्कुल यस ओके`),
-  rejectPhrases: ['not really', 'dont think', 'i disagree', 'disagree', 'never', 'no way', 'bilkul nahi', 'ji nahi',
+  rejectPhrases: ['not really', 'dont think', 'do not think', 'not at all', 'not like that', 'बिलकुल नहीं', 'i disagree', 'disagree', 'never', 'no way', 'bilkul nahi', 'ji nahi',
     'aisa nahi', 'बिल्कुल नहीं', 'जी नहीं', 'ऐसा नहीं'],
   denial: ['wrong', 'false', 'not true', 'untrue', 'nobody', 'no one', 'galat', 'jhooth', 'jhoot', 'koi nahi',
     'nahi lagta', 'nahin lagta', 'sach nahi', 'sahi nahi', 'गलत', 'झूठ', 'कोई नहीं', 'नहीं लगता', 'सच नहीं', 'सही नहीं'],
@@ -181,8 +221,11 @@ export const rules = {
   rejectWords: list(`wrong incorrect false galat ghalat jhooth jhoot गलत ग़लत झूठ रॉन्ग`),
   flipBefore: list(`not isnt arent नॉट`),
   flipAfter: list(`nahi nahin nhi nahee नहीं नही`),
-  unsure: ['dont know', 'do not know', 'not sure', 'no idea', 'pata nahi', 'pata nahin', 'nahi pata', 'maloom nahi',
-    'nahi maloom', 'पता नहीं', 'नहीं पता', 'मालूम नहीं'],
+  unsure: ['dont know', 'do not know', 'not sure', 'no idea', 'idk', 'maybe', 'may be', 'i forgot', 'i forget',
+    'dont remember', 'do not remember', 'cant say', 'cannot say', 'not certain', 'i am confused', 'pata nahi',
+    'pata nahin', 'pata nhi', 'nahi pata', 'nahin pata', 'maloom nahi', 'nahi maloom', 'shayad', 'yaad nahi',
+    'bhool gaya', 'bhool gayi', 'samajh nahi', 'पता नहीं', 'नहीं पता', 'मालूम नहीं', 'नहीं मालूम', 'शायद', 'याद नहीं',
+    'भूल गया', 'भूल गई', 'समझ नहीं', 'समझ में नहीं'],
   distress: ['i want to die', 'want to die', 'kill myself', 'killing myself', 'hurt myself', 'suicide', 'end my life',
     'dont want to live', 'someone hits me', 'he hits me', 'she hits me', 'they hit me', 'beats me', 'bad touch',
     'touches me badly', 'marna chahta', 'marna chahti', 'mar jana chahta', 'mar jana chahti', 'mujhe marna hai',

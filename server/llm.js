@@ -9,8 +9,9 @@ export function llmConfig(env = process.env) {
   return key && base && model ? { key, base: base.replace(/\/+$/, ''), model } : null;
 }
 
-export function buildMessages({ text, pack, concept, step, ideaId }) {
+export function buildMessages({ text, pack, concept, step, ideaId, target }) {
   const content = pack.concepts[concept];
+  const wrong = pack.misconceptions?.[concept]?.[target];
   const system = [
     'You check what an Indian school child said while teaching a science idea.',
     'Judge meaning only. Never grade grammar, accent or vocabulary. Mixed languages are fine.',
@@ -27,8 +28,8 @@ export function buildMessages({ text, pack, concept, step, ideaId }) {
     asked_idea: ideaId || null,
     question: content.opening,
     ideas: Object.entries(content.ideas).map(([id, i]) => ({ id, meaning: i.label, follow_up: i.ask })),
-    wrong_statement_to_catch: content.mistake,
-    correct_fact: content.correction,
+    wrong_statement_to_catch: wrong?.claim || wrong?.heard || content.mistake,
+    correct_fact: wrong?.explain || content.correction,
   };
   const safe = text.replace(/<\/?child_words>/gi, '');
   return [

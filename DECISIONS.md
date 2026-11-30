@@ -24,3 +24,21 @@
 - Wrong maker (people, animals, roots as the subject) and "sunlight is bad or harmful" earn no star.
 - Desktop stage height is 100% under CSS zoom; a browser test checks it fills the viewport.
 - The held-out first blind score is kept as recorded; the current score is shown in a separate table. Feature work stopped (no Tamil or Telugu).
+
+## v2 (30 Nov 2026)
+
+- **Wrong ideas are data.** 7 leaf, 7 evaporation and 6 friction ideas live in
+  `shared/checker/misconceptions.js` (term keys only); Rohan's words live in each pack's `ladder.js`.
+- **Ladder length is fixed:** two tries, a hint, an explanation to say back. "I don't know" jumps to
+  the hint. Each wrong idea and each claim gets one ladder per lesson, so nothing can loop.
+- **Stars after help:** words said on the first two tries can earn stars. After the hint on a wrong
+  idea they cannot (the words are partly Rohan's). A say-back after an explanation never earns a star.
+  A hint on a claim ("I don't know") still allows its star, because the hint does not contain the answer.
+- **XP:** +5 for fixing a wrong idea unaided, +2 with help.
+- **Doubt spoils the whole sentence.** "I don't know / maybe / शायद" earns nothing, even if the rest is right.
+- **Agreeing with Rohan** now starts the ladder instead of ending with a correction. A catch bonus is
+  only for catching at once. In classes 5-6 a catch counts only once a reason is given.
+- **Rotation:** 3 mistakes per lesson, advanced each time the lesson is started (`profile.turns`).
+- **Safety:** "I am not safe" and "मुझे डर लगता है" stop the lesson even with no person named.
+- **Beta languages** (Bengali, Marathi) keep the v1 flow: no new untested text.
+- A local server that cannot bind its port now exits with an error instead of claiming to be awake.

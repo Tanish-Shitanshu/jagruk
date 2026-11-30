@@ -39,6 +39,7 @@ export function applyGuards(model, local, text, pack) {
   const words = ` ${normalizeText(text, pack)} `;
   const ideas = model.ideas.map((idea) => {
     const own = local.ideas.find((i) => i.id === idea.id);
+    if (local.unsure) return { ...idea, status: 'missing', quote: '', contradicted: false };
     if (own.contradicted) return { ...idea, status: 'missing', quote: '', contradicted: true };
     const quote = normalizeText(idea.quote, pack);
     if (idea.status === 'missing' || !quote || !words.includes(` ${quote} `)) {
@@ -49,10 +50,16 @@ export function applyGuards(model, local, text, pack) {
   });
   const unsafe = model.unsafe || local.unsafe;
   const disagrees = model.mistake_caught === 'yes' && local.mistake_caught === 'no';
+  // Wrong ideas, doubt, corrections and the drawing always come from the built-in check.
+  const { misconceptions, unsure, corrects, draw } = local;
+  const knows = misconceptions ? { misconceptions, unsure, corrects, draw } : {};
+  const vetoed = disagrees || unsure || misconceptions?.length;
   return {
     ...model,
+    ...knows,
     ideas: unsafe ? ideas.map((i) => ({ ...i, status: 'missing', quote: '' })) : ideas,
-    mistake_caught: unsafe || disagrees ? 'unclear' : model.mistake_caught,
+    mistake_caught: misconceptions?.length ? local.mistake_caught : unsafe || vetoed ? 'unclear' : model.mistake_caught,
+    reason_given: vetoed ? false : model.reason_given,
     unsafe,
   };
 }

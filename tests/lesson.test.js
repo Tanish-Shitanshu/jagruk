@@ -48,12 +48,16 @@ test('no loops: two off-topic tries and Rohan moves on without a star', () => {
 test('unclear on the mistake asks right-or-wrong once, then corrects', () => {
   let lesson = run(4, 'leaves make food using sunlight water and air');
   assert.equal(lesson.step, 'mistake');
-  let step = answer(lesson, 'i dont know');
+  let step = answer(lesson, 'hmm well');
   assert.deepEqual(step.say.map((s) => s.key), ['rightOrWrong']);
-  step = answer(step.lesson, 'i dont know');
+  step = answer(step.lesson, 'hmm well'); // still unclear: the hint, then the explanation
+  assert.deepEqual([step.lesson.step, step.lesson.fix.stage], ['fix', 'hint']);
+  step = answer(step.lesson, 'hmm well');
+  assert.equal(step.lesson.fix.stage, 'explain');
+  step = answer(step.lesson, 'hmm well');
   assert.equal(step.lesson.step, 'result');
-  assert.ok(step.say.some((s) => s.key === 'correction'));
   assert.equal(summary(step.lesson).caught, false);
+  assert.deepEqual(summary(step.lesson).unfixed, ['LM1']);
 });
 
 test('agreeing with Rohan earns no catch bonus', () => {

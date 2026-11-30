@@ -99,7 +99,10 @@ export default function App() {
   };
 
   const startLesson = (concept, review = false) => {
-    setLesson(createLesson({ concept, cls: profile.cls, review }));
+    // Rohan makes a different mistake each time this lesson is started.
+    const turn = pack.misconceptions ? profile.turns?.[concept] || 0 : 0;
+    updateProfile((p) => ({ ...p, turns: { ...p.turns, [concept]: turn + 1 } }));
+    setLesson(createLesson({ concept, cls: profile.cls, review, turn }));
     go('lesson', { key: Date.now() });
   };
 

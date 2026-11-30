@@ -5,6 +5,7 @@ import { compilePhrases, findPhrases, toClauses, quoteOf, wordSet, normalizeText
 import { negatedTokens } from './negation.js';
 import { judgeRoughness } from './roughness.js';
 import { reportsHarm } from './safety.js';
+import { findMisconceptions, correctsIt, spoiledBy, PLANTED } from './misconceptions.js';
 
 /** Tag every token with the term keys it matches, then work out negation. */
 export function analyse(text, pack, options = {}) {
@@ -92,7 +93,16 @@ function satisfy(clauses, recipe, veto) {
   return [...chosen];
 }
 
-function isContradicted(clauses, idea, step) {
+/** "than in the shade", "chhaon se": the word is only what something is compared with. */
+function isCompared(clause, key, pack) {
+  const before = wordSet(pack, 'comparative');
+  const after = wordSet(pack, 'comparativeAfter');
+  return indexesOf(clause, [key]).some(
+    (i) => [1, 2, 3].some((d) => before.has(clause.tokens[i - d]?.norm)) || [1, 2].some((d) => after.has(clause.tokens[i + d]?.norm)),
+  );
+}
+
+function isContradicted(clauses, idea, step, pack) {
   const negatedCore = clauses.some((c) => indexesOf(c, idea.core).some((i) => c.negated.has(i)));
   if (negatedCore) return true;
   return idea.contradicts.some((rule) => {
@@ -100,7 +110,8 @@ function isContradicted(clauses, idea, step) {
     return clauses.some(
       (c) =>
         rule.all.every((group) => indexesOf(c, group).some((i) => !c.negated.has(i))) &&
-        !(rule.unless && indexesOf(c, rule.unless).some((i) => !c.negated.has(i))),
+        !(rule.unless && indexesOf(c, rule.unless).some((i) => !c.negated.has(i))) &&
+        !(rule.notCompared && isCompared(c, rule.notCompared, pack)),
     );
   });
 }
@@ -116,7 +127,7 @@ function judgeIdea(clauses, idea, pack, step) {
     const good = judged.filter((j) => j.r.support).map((j) => j.c);
     return good.length ? { ...blank, status: 'present', quote: quoteFrom(clauses, good) } : blank;
   }
-  if (isContradicted(clauses, idea, step)) {
+  if (isContradicted(clauses, idea, step, pack)) {
     return { ...blank, contradicted: true, ...(idea.parts ? { parts: [] } : {}) };
   }
   const recipesFor = (spec) => (step === 'followup' ? [...spec.follow, ...spec.open] : spec.open);
@@ -257,6 +268,57 @@ function judgeMistake(text, clauses, ideas, conceptId, pack) {
   return { caught, reason: !unsure && !restated && counter };
 }
 
+/** Judge an answer to one of Rohan's rotating mistakes (packs with wrong-idea data). */
+function judgePlanted(clauses, { facts, target, found, unsure, ideas, concept, pack }) {
+  const roughness = (c) => judgeRoughness(c, pack, 'teach');
+  // The first mistake of each lesson also keeps its older, broader counter-facts.
+  const classic = target === PLANTED[concept][0] && MISTAKES[concept](facts, ideas, pack).counter;
+  const counter = !unsure && !found.length && (classic || correctsIt(facts, concept, target, pack, roughness));
+  const { agree, refuse } = votes(clauses, pack);
+  let caught = 'unclear';
+  if (!unsure) {
+    // Repeating the mistake, or swapping it for another one, is not catching it.
+    if (found.length) caught = 'no';
+    else if (agree && refuse) caught = 'unclear';
+    else if (refuse) caught = 'yes';
+    else if (agree) caught = counter ? 'unclear' : 'no';
+    else if (counter) caught = 'yes';
+  }
+  return { caught, reason: counter };
+}
+
+/** The things the child has correctly talked about, for Rohan's drawing. */
+function drawable(clauses, ideas, concept, spoiled) {
+  const said = (...keys) => clauses.some((c) => positive(c, keys));
+  const idea = (id) => ideas.find((i) => i.id === id);
+  const got = (id) => idea(id).status === 'present';
+  const part = (name) => (idea('L3').parts || []).includes(name);
+  const items = {
+    leaves: () => [
+      said('leaf', 'plant') && !spoiled.size && 'leaf',
+      got('L1') && 'food',
+      got('L2') && 'sun',
+      part('water') && 'water',
+      part('air') && 'air',
+    ],
+    evaporation: () => [
+      said('cloth') && !spoiled.size && 'cloth',
+      got('E1') && 'vapour',
+      got('E2') && 'rise',
+      got('E3') && said('heat') && 'heat',
+      got('E3') && said('wind') && 'wind',
+    ],
+    friction: () => [
+      said('coin') && !spoiled.size && 'coin',
+      got('F1') && 'surface',
+      got('F2') && 'brake',
+      got('F3') && said('rough') && 'rough',
+      got('F3') && said('smooth') && 'smooth',
+    ],
+  };
+  return items[concept]().filter(Boolean);
+}
+
 export function isDistress(text, pack) {
   const clauses = toClauses(text, { ...pack, rules: { ...pack.rules, clauseBreakers: [] } });
   const phrases = compilePhrases(pack, 'distress', pack.rules.distress);
@@ -267,18 +329,28 @@ export function isDistress(text, pack) {
  * @param {string} text what the child said
  * @param {{pack: object, concept: string, step?: 'teach'|'followup'|'mistake'|'why', ideaId?: string}} context
  */
-export function evaluate(text, { pack, concept, step = 'teach', ideaId }) {
+export function evaluate(text, { pack, concept, step = 'teach', ideaId, target }) {
   const spec = CONCEPTS[concept];
-  const rejecting = step === 'mistake' || step === 'why';
+  const rejecting = step === 'mistake' || step === 'why' || step === 'fix';
   const clauses = analyse(text, pack, { rejecting });
-  const statements = clauses.filter((c) => !c.question); // questions earn nothing
+  // Questions and doubts earn nothing.
+  const statements = clauses.filter((c) => !c.question && !c.unsure);
+  const knows = Boolean(pack.misconceptions);
+  const roughness = (c) => judgeRoughness(c, pack, 'teach');
   // "... ye jhooth hai", "... is wrong": while teaching, the child is denying the claim.
   const denied = !rejecting && hasPhrase(` ${normalizeText(text, pack)} `, pack.rules.denial, pack);
+  const wrong = knows && !denied ? findMisconceptions(statements, concept, pack, roughness) : [];
+  // At a mistake step "it is wrong that plants eat soil" repeats the words only to refuse them.
+  const refusal = hasPhrase(` ${normalizeText(text, pack)} `, pack.rules.denial, pack);
+  const found = rejecting && refusal ? [] : wrong;
+  const spoiled = new Set(found.flatMap((m) => spoiledBy(concept, m.id)));
   const ideas = spec.ideas.map((idea) => {
     // Only the idea Rohan asked about borrows context from the question.
     const ideaStep = step === 'followup' && idea.id === ideaId ? 'followup' : 'teach';
     const judged = judgeIdea(statements, idea, pack, ideaStep);
-    if (!denied || judged.status === 'missing') return judged;
+    // A sentence with a wrong idea earns no star for the claim that idea spoils.
+    const bad = spoiled.has(idea.id);
+    if (!bad && (!denied || judged.status === 'missing')) return judged;
     return { ...judged, status: 'missing', quote: '', contradicted: true, ...(idea.parts ? { parts: [] } : {}) };
   });
   const result = {
@@ -289,20 +361,39 @@ export function evaluate(text, { pack, concept, step = 'teach', ideaId }) {
     unsafe: isDistress(text, pack),
     source: 'local',
   };
+  if (knows) {
+    const unsure = clauses.some((c) => c.unsure);
+    result.misconceptions = found.map((m) => ({ id: m.id, quote: quoteOf(m.clause) }));
+    result.unsure = unsure;
+    result.corrects = Boolean(target) && !unsure && !found.length && correctsIt(statements, concept, target, pack, roughness);
+    result.draw = drawable(statements, ideas, concept, spoiled);
+  }
   const relevant = clauses.some((c) => indexesOf(c, spec.relevant).length);
   if (rejecting) {
-    const mistake = judgeMistake(text, statements, ideas, concept, pack);
+    const planted = target || (knows ? PLANTED[concept][0] : null);
+    const mistake = knows
+      ? judgePlanted(clauses, {
+          facts: concept === 'leaves' ? statements.filter((c) => !wrongMaker(c) && !(positive(c, ['sun']) && positive(c, ['useless']))) : statements,
+          target: planted,
+          found,
+          unsure: result.unsure,
+          ideas,
+          concept,
+          pack,
+        })
+      : judgeMistake(text, statements, ideas, concept, pack);
     result.mistake_caught = mistake.caught;
     result.reason_given = mistake.reason;
     const { agree, refuse } = votes(clauses, pack);
     result.off_topic = !relevant && !agree && !refuse;
   } else {
-    result.off_topic = !relevant && ideas.every((i) => i.status === 'missing' && !i.contradicted);
+    result.off_topic = !relevant && !found.length && ideas.every((i) => i.status === 'missing' && !i.contradicted);
   }
   if (result.unsafe) {
     result.ideas = ideas.map((i) => ({ ...i, status: 'missing', quote: '' }));
     result.mistake_caught = 'unclear';
     result.reason_given = false;
+    if (knows) Object.assign(result, { misconceptions: [], corrects: false, draw: [] });
   }
   return result;
 }

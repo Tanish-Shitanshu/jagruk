@@ -76,7 +76,8 @@ export const CONCEPTS = {
         core: ['heat', 'wind', 'fast'],
         veto: ['fast', 'dry'],
         contradicts: [
-          { all: [['cold'], ['fast']] },
+          // "faster in the sun than in the shade" is not a claim about the cold.
+          { all: [['cold'], ['fast']], notCompared: 'cold' },
           { all: [['heat', 'wind'], ['slow']] },
         ],
       },

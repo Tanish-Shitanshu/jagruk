@@ -1,11 +1,11 @@
 // The lesson screen: Rohan asks, the child teaches, bulbs glow while they speak.
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../state/context.js';
 import Rohan from '../components/Rohan.jsx';
 import { Bulb, ConceptPicture, Icon } from '../components/art.jsx';
 import { IconButton, MuteButton } from '../components/widgets.jsx';
 import { Dictation, Mic, Problem, ReadBack, Transcript } from '../components/TalkDock.jsx';
-import { applyAnswer, ideaResults, lineText, questionFor } from '../../../shared/lesson.js';
+import { applyAnswer, checkContext, ideaResults, lineText, questionFor } from '../../../shared/lesson.js';
 import { evaluate } from '../../../shared/checker/evaluate.js';
 import { check, unclear } from '../check.js';
 import { sfx } from '../voice/sfx.js';
@@ -14,7 +14,7 @@ import { sfx } from '../voice/sfx.js';
 function bulbStates(lesson, pack, liveText) {
   const preview =
     liveText && (lesson.step === 'teach' || lesson.step === 'followup')
-      ? evaluate(liveText, { pack, concept: lesson.concept, step: lesson.step, ideaId: lesson.ideaId })
+      ? evaluate(liveText, { pack, ...checkContext(lesson) })
       : null;
   return ideaResults(lesson).map((idea, i) => {
     if (idea.status === 'present') return 'on';
@@ -29,12 +29,13 @@ export default function Lesson() {
   const s = pack.strings;
   const question = questionFor(lesson, pack);
   const started = useRef(false);
+  const [reward, setReward] = useState(false); // "I fixed it" stays up until the next answer
 
   useEffect(() => {
     voice.setTask({
       question,
-      check: (text) => check(text, { pack, concept: lesson.concept, step: lesson.step, ideaId: lesson.ideaId }),
-      mustConfirm: (result) => unclear(result, lesson.step),
+      check: (text) => check(text, { pack, ...checkContext(lesson) }),
+      mustConfirm: (result) => unclear(result, checkContext(lesson).step),
       accept: async (text, result) => {
         const { lesson: next, say } = applyAnswer(lesson, text, result);
         if (next.step === 'distress') {
@@ -42,7 +43,10 @@ export default function Lesson() {
           go('distress');
           return;
         }
-        if (say.some((l) => l.key === 'praise')) sfx('star', store.muted);
+        const mended = say.some((l) => l.key === 'fixedIt');
+        setReward(mended);
+        if (mended) sfx('cheer', store.muted);
+        else if (say.some((l) => l.key === 'praise')) sfx('star', store.muted);
         const lines = say.map((line) => lineText(line, next, pack));
         setLesson(next);
         if (next.step === 'result') {
@@ -65,7 +69,8 @@ export default function Lesson() {
   const { phase, interim, pending, caption, noVoice } = voiceState;
   const liveText = pending?.text || interim;
   const bulbs = useMemo(() => bulbStates(lesson, pack, liveText), [lesson, pack, liveText]);
-  const judging = lesson.step === 'mistake' || lesson.step === 'why';
+  const judging = ['mistake', 'why', 'fix'].includes(lesson.step);
+  const doubt = lesson.step === 'fix' ? lesson.fix : null;
 
   let mood = 'idle';
   if (phase === 'listening') mood = 'listen';
@@ -80,7 +85,14 @@ export default function Lesson() {
   const busyCard = Boolean(pending || voiceState.problem || voiceState.needsDictation || store.dictation);
 
   return (
-    <main className={`screen lesson ${busyCard ? 'compact' : ''}`} data-step={lesson.step} data-idea={lesson.ideaId || ''}>
+    <main
+      className={`screen lesson ${busyCard ? 'compact' : ''} ${doubt ? 'doubting' : ''}`}
+      data-step={lesson.step}
+      data-idea={lesson.ideaId || ''}
+      data-wrong={doubt?.id || ''}
+      data-stage={doubt?.stage || lesson.help?.stage || ''}
+      data-planted={lesson.planted}
+    >
       <header className="topbar">
         <IconButton icon="home" label={s.home} onClick={() => go('home')} data-testid="home" />
         <span className="chip-title">
@@ -103,7 +115,17 @@ export default function Lesson() {
             <Bulb key={i} state={state} />
           ))}
         </div>
+        {reward && (
+          <p className="fixed-reward" data-testid="fixed-reward" role="status">
+            <Icon name="check" size={26} /> {pack.ladder.fixedTitle}
+          </p>
+        )}
         <Rohan mood={mood} />
+        {doubt && (
+          <p className="doubt" data-testid="doubt" lang={pack.code}>
+            <b>?</b> {pack.ladder.heardYou} “{doubt.said}”
+          </p>
+        )}
         <div className="bubble say" data-testid="caption" lang={pack.code}>
           {line}
           {noVoice && (

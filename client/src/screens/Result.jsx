@@ -30,10 +30,14 @@ export default function Result() {
   }, [lesson.id, spoken]);
 
   const earned = result.ideas.filter((i) => i.status === 'present');
+  const wrongIdeas = pack.misconceptions?.[result.concept] || {};
+  // Rohan's own mistake needs no second explanation if its card is already below.
+  const showCorrection = !result.caught && ![...result.fixes.map((f) => f.id), ...result.unfixed].includes(result.planted);
+  const correction = wrongIdeas[result.planted]?.explain || concept.correction;
 
   return (
     <main className="screen result">
-      {result.stars > 0 && <Confetti />}
+      {(result.stars > 0 || result.fixes.length > 0) && <Confetti />}
       <header className="topbar">
         <span className="stat flame" data-testid="result-streak">
           <Icon name="flame" /> {streak}
@@ -75,6 +79,29 @@ export default function Result() {
           {lit ? s.houseLit : s.houseDark}
         </p>
 
+        {result.fixes.map((fix) => (
+          <article key={fix.id} className="card evidence fixed" data-testid={`fixed-${fix.id}`}>
+            <button type="button" className="idea" onClick={() => voice.say([wrongIdeas[fix.id].explain])}>
+              <span className="mini-star green">
+                <Icon name="check" />
+              </span>
+              <span>
+                {pack.ladder.fixedTitle} {fix.helped && <small>({pack.ladder.withHint})</small>}
+              </span>
+              <Icon name="sound" size={22} />
+            </button>
+            <p className="why">{pack.ladder.youSaid}</p>
+            <blockquote className="before" lang={pack.code}>“{fix.said}”</blockquote>
+            <p className="why">{pack.ladder.rohanAsked}</p>
+            <p className="asked">{wrongIdeas[fix.id].test}</p>
+            <p className="why">{pack.ladder.youFixed}</p>
+            <blockquote lang={pack.code}>“{fix.words}”</blockquote>
+            <button type="button" className="btn overrule" data-testid={`notsaid-${fix.id}`} onClick={() => redo(discard(lesson, `fix:${fix.id}`))}>
+              <Icon name="cross" size={22} /> {s.notSaid}
+            </button>
+          </article>
+        ))}
+
         {earned.map((idea) => (
           <article key={idea.id} className="card evidence" data-testid={`evidence-${idea.id}`}>
             <button type="button" className="idea" onClick={() => voice.say([concept.ideas[idea.id].label])}>
@@ -92,7 +119,17 @@ export default function Result() {
           </article>
         ))}
 
-        {result.caught ? (
+        {result.unfixed.map((id) => (
+          <article key={id} className="card correction" data-testid={`learn-${id}`}>
+            <p className="why">{pack.ladder.toLearn}</p>
+            <button type="button" className="idea" onClick={() => voice.say([wrongIdeas[id].explain])}>
+              <span>{wrongIdeas[id].explain}</span>
+              <Icon name="sound" size={22} />
+            </button>
+          </article>
+        ))}
+
+        {result.caught && (
           <article className="card evidence catch" data-testid="evidence-catch">
             <button type="button" className="idea" onClick={() => voice.say([s.caughtIt])}>
               <span className="mini-star green">
@@ -107,10 +144,11 @@ export default function Result() {
               <Icon name="cross" size={22} /> {s.notSaid}
             </button>
           </article>
-        ) : (
+        )}
+        {showCorrection && (
           <article className="card correction" data-testid="correction">
-            <button type="button" className="idea" onClick={() => voice.say([concept.correction])}>
-              <span>{concept.correction}</span>
+            <button type="button" className="idea" onClick={() => voice.say([correction])}>
+              <span>{correction}</span>
               <Icon name="sound" size={22} />
             </button>
           </article>

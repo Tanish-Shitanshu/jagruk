@@ -40,7 +40,10 @@ export function toClauses(text, pack) {
   const endSentence = (mark) => {
     flush();
     const asked = isQuestion(sentence.words, mark, pack);
-    sentence.clauses.forEach((c) => (c.question = asked));
+    // "I don't know if plants need sunlight" teaches nothing: the whole sentence is doubt.
+    const joined = ` ${sentence.words.join(' ')} `;
+    const unsure = (pack.rules.unsure || []).some((p) => joined.includes(` ${normalizeText(p, pack)} `));
+    sentence.clauses.forEach((c) => Object.assign(c, { question: asked, unsure }));
     sentence = { words: [], clauses: [] };
   };
   for (const found of source.matchAll(WORD)) {

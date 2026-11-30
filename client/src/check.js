@@ -14,14 +14,14 @@ export function serverMode() {
   return health;
 }
 
-export async function check(text, { pack, concept, step, ideaId }) {
-  const local = evaluate(text, { pack, concept, step, ideaId });
+export async function check(text, { pack, concept, step, ideaId, target }) {
+  const local = evaluate(text, { pack, concept, step, ideaId, target });
   if ((await serverMode()) !== 'llm' || local.unsafe) return local;
   try {
     const response = await fetch('/api/evaluate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, lang: pack.code, concept, step, ideaId }),
+      body: JSON.stringify({ text, lang: pack.code, concept, step, ideaId, target }),
       signal: AbortSignal.timeout(9500),
     });
     if (!response.ok) throw new Error(String(response.status));
@@ -33,7 +33,10 @@ export async function check(text, { pack, concept, step, ideaId }) {
 
 /** Is the meaning unclear enough that we should read the words back first? */
 export function unclear(result, step) {
+  // A wrong idea or "I don't know" is understood well enough to answer straight away.
+  if (result.misconceptions?.length || result.unsure) return false;
   if (result.off_topic) return false;
+  if (step === 'fix') return !result.corrects;
   if (step === 'mistake') return result.mistake_caught === 'unclear';
   if (step === 'why') return !result.reason_given;
   return result.ideas.every((i) => i.status === 'missing' && !i.contradicted);

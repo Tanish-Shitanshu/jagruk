@@ -135,8 +135,10 @@ export async function playLesson(page, script) {
       continue;
     }
     const at = await stepOf(page);
-    seen.push(at.step === 'followup' ? at.idea : at.step);
-    await say(page, script[at.step === 'followup' ? at.idea : at.step]);
+    const key = at.step === 'followup' || at.step === 'help' ? at.idea : at.step;
+    seen.push(key);
+    // Rohan's doubt ladder falls back to the mistake answer when a script has no "fix".
+    await say(page, script[key] ?? script.mistake);
   }
   throw new Error(`lesson did not finish: ${seen.join(', ')}`);
 }

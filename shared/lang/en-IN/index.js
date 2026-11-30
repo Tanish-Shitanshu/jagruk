@@ -1,5 +1,6 @@
 // English (India). Shares the Hinglish lexicon so mixed speech still counts.
 import { rules } from '../_base/hinglish.js';
+import { strings as ladder, misconceptions, help } from './ladder.js';
 
 export default {
   code: 'en-IN',
@@ -11,6 +12,9 @@ export default {
   status: 'full',
   match: 'token',
   rules,
+  misconceptions,
+  help,
+  ladder,
   strings: {
     appName: 'Jagruk',
     tagline: 'Teach, and wake the village',
