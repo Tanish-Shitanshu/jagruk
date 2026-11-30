@@ -2,10 +2,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../state/context.js';
 import Rohan from '../components/Rohan.jsx';
+import DrawBoard from '../components/draw/DrawBoard.jsx';
 import { Bulb, ConceptPicture, Icon } from '../components/art.jsx';
 import { IconButton, MuteButton } from '../components/widgets.jsx';
 import { Dictation, Mic, Problem, ReadBack, Transcript } from '../components/TalkDock.jsx';
-import { applyAnswer, checkContext, ideaResults, lineText, questionFor } from '../../../shared/lesson.js';
+import { applyAnswer, checkContext, ideaResults, lineText, questionFor, sceneFor } from '../../../shared/lesson.js';
 import { evaluate } from '../../../shared/checker/evaluate.js';
 import { check, unclear } from '../check.js';
 import { sfx } from '../voice/sfx.js';
@@ -71,6 +72,8 @@ export default function Lesson() {
   const bulbs = useMemo(() => bulbStates(lesson, pack, liveText), [lesson, pack, liveText]);
   const judging = ['mistake', 'why', 'fix'].includes(lesson.step);
   const doubt = lesson.step === 'fix' ? lesson.fix : null;
+  // The drawing board ships only with the languages that have reviewed lines.
+  const scene = pack.misconceptions ? sceneFor(lesson) : null;
 
   let mood = 'idle';
   if (phase === 'listening') mood = 'listen';
@@ -86,7 +89,7 @@ export default function Lesson() {
 
   return (
     <main
-      className={`screen lesson ${busyCard ? 'compact' : ''} ${doubt ? 'doubting' : ''}`}
+      className={`screen lesson ${scene ? 'has-board' : ''} ${busyCard ? 'compact' : ''} ${doubt ? 'doubting' : ''}`}
       data-step={lesson.step}
       data-idea={lesson.ideaId || ''}
       data-wrong={doubt?.id || ''}
@@ -115,31 +118,42 @@ export default function Lesson() {
             <Bulb key={i} state={state} />
           ))}
         </div>
-        {reward && (
-          <p className="fixed-reward" data-testid="fixed-reward" role="status">
-            <Icon name="check" size={26} /> {pack.ladder.fixedTitle}
-          </p>
-        )}
-        <Rohan mood={mood} />
-        {doubt && (
-          <p className="doubt" data-testid="doubt" lang={pack.code}>
-            <b>?</b> {pack.ladder.heardYou} “{doubt.said}”
-          </p>
-        )}
-        <div className="bubble say" data-testid="caption" lang={pack.code}>
-          {line}
-          {noVoice && (
-            <span className="no-voice" title={s.noVoice}>
-              <Icon name="muted" size={20} /> <small>{s.noVoice}</small>
-            </span>
+        <div className="lesson-main">
+          {scene && (
+            <div className="board-slot">
+              <DrawBoard scene={scene} lang={pack.code} />
+            </div>
           )}
+          <div className="talk">
+            {reward && (
+              <p className="fixed-reward" data-testid="fixed-reward" role="status">
+                <Icon name="check" size={26} /> {pack.ladder.fixedTitle}
+              </p>
+            )}
+            {doubt && (
+              <p className="doubt" data-testid="doubt" lang={pack.code}>
+                <b>?</b> {pack.ladder.heardYou} “{doubt.said}”
+              </p>
+            )}
+            <div className="teller">
+              <Rohan mood={mood} size={scene ? 's' : undefined} />
+              <div className="bubble say" data-testid="caption" lang={pack.code}>
+                {line}
+                {noVoice && (
+                  <span className="no-voice" title={s.noVoice}>
+                    <Icon name="muted" size={20} /> <small>{s.noVoice}</small>
+                  </span>
+                )}
+              </div>
+            </div>
+            <Transcript />
+            <ReadBack />
+            <Problem onLater={() => go('home')} />
+            <Dictation />
+            {phase === 'listening' && !judging && <p className="hint light">{s.glowHint}</p>}
+            {lesson.answers.some((a) => a.result.fallback) && <p className="offline-tag">{s.offlineChecker}</p>}
+          </div>
         </div>
-        <Transcript />
-        <ReadBack />
-        <Problem onLater={() => go('home')} />
-        <Dictation />
-        {phase === 'listening' && !judging && <p className="hint light">{s.glowHint}</p>}
-        {lesson.answers.some((a) => a.result.fallback) && <p className="offline-tag">{s.offlineChecker}</p>}
       </div>
       <Mic />
     </main>

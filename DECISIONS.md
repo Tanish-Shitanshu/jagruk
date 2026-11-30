@@ -42,3 +42,9 @@
 - **Safety:** "I am not safe" and "मुझे डर लगता है" stop the lesson even with no person named.
 - **Beta languages** (Bengali, Marathi) keep the v1 flow: no new untested text.
 - A local server that cannot bind its port now exits with an error instead of claiming to be awake.
+- **Drawing board** shows only things the child said (plus the mended picture after a fix). While a wrong
+  idea is open, only that idea is drawn: there is no legible room for both on a small phone.
+- **Layout:** on phones the board sits above a small Rohan and the speech bubble; from 900 px wide it
+  stands beside him. Beta languages keep the old layout.
+- **Working files** (screenshots, throwaway scripts, server logs) live in the gitignored `tmp/` folder, as
+  asked during the build. The committed `docs/screenshots/` therefore still show v1.

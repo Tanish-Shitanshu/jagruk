@@ -406,6 +406,63 @@ await scenario('agreeing with Rohan starts the ladder; the dictation box can fix
   assert.equal(await tid(page, 'evidence-catch').count(), 0);
 });
 
+const board = (page) => tid(page, 'draw-board');
+const drawn = async (page) => ({
+  items: await board(page).getAttribute('data-items'),
+  wrong: await board(page).getAttribute('data-wrong'),
+  repaired: await board(page).getAttribute('data-repaired'),
+});
+
+for (const [width, height] of [[360, 640], [1280, 800]]) {
+  await scenario(`${width}x${height}: Rohan draws only what was said, shows the mistake broken, then mends it`, { width, height }, async (page) => {
+    await onboard(page, { lang: 'en-IN', cls: 4 });
+    await tid(page, 'house-leaves').click();
+    await micReady(page);
+    assert.deepEqual(await drawn(page), { items: '', wrong: '', repaired: '' }, 'empty before the child speaks');
+    await say(page, 'i like cricket');
+    assert.equal((await drawn(page)).items, '');
+    await say(page, 'plants eat soil');
+    if (await tid(page, 'readback').count()) await tid(page, 'confirm-yes').click();
+    await settled(page);
+    assert.deepEqual(await drawn(page), { items: '', wrong: 'LM1', repaired: '' });
+    assert.match(await board(page).getAttribute('aria-label'), /soil.*not working/);
+    await say(page, 'no they do not eat soil, leaves make food using sunlight');
+    const mended = await drawn(page);
+    assert.equal(mended.repaired, 'LM1');
+    assert.deepEqual(mended.items.split(' ').sort(), ['food', 'leaf', 'sun']);
+    assert.doesNotMatch(mended.items, /water|air/);
+    await say(page, 'water');
+    assert.match((await drawn(page)).items, /water/);
+    assert.doesNotMatch((await drawn(page)).items, /air/);
+    const [art, button] = [await board(page).boundingBox(), await tid(page, 'mic').boundingBox()];
+    assert.ok(art.width >= 280 && art.height >= 140, `board is large: ${art.width}x${art.height}`);
+    assert.ok(art.y + art.height <= button.y, 'the board never covers the mic');
+    assert.ok(button.y + button.height <= height);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  });
+}
+
+await scenario('every lesson has a drawing; reduced motion stops it moving; beta languages have no board', {}, async (page) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await onboard(page, { lang: 'hi-IN', cls: 4 });
+  for (const [concept, text, id] of [['evaporation', 'पानी गायब हो जाता है', 'EM1'], ['friction', 'घर्षण सिक्के को तेज़ करता है', 'FM2']]) {
+    await tid(page, `house-${concept}`).click();
+    await say(page, text);
+    assert.equal((await drawn(page)).wrong, id);
+    assert.match(await board(page).getAttribute('aria-label'), /काम नहीं कर रहा/);
+    assert.equal(await page.evaluate(() => document.querySelector('.db-board').getAnimations({ subtree: true }).length), 0);
+    await tid(page, 'home').click();
+  }
+  await tid(page, 'switch-profile').click();
+  await tid(page, 'new-profile').click();
+  await tid(page, 'profile-lang-bn-IN').click();
+  await tid(page, 'avatar-frog').click();
+  await tid(page, 'create-profile').click();
+  await tid(page, 'house-leaves').click();
+  await micReady(page);
+  assert.equal(await board(page).count(), 0);
+});
+
 await scenario('every remaining button: welcome, consent, profiles, home, adult', {}, async (page) => {
   await label(page, 'आवाज़ चालू').click();
   await label(page, 'आवाज़ बंद').click();

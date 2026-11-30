@@ -190,6 +190,25 @@ h2 { font-size: 24px; line-height: 1.25; }
 .asked { width: 100%; font-size: 18px; font-weight: 700; line-height: 1.35; }
 @keyframes reward { 0% { opacity: 0; transform: scale(.4) rotate(-8deg); } 60% { transform: scale(1.12) rotate(3deg); } }
 
+/* the lesson stage: Rohan's drawing board beside Rohan */
+.lesson-main, .talk { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.talk > * { flex: none; }
+.teller { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.board-slot { width: 100%; height: clamp(150px, 29vh, 300px); flex: none; }
+.has-board .teller { flex-direction: row; align-items: center; gap: 12px; }
+.has-board .teller .rohan { width: 84px; height: 92px; flex: none; }
+.has-board .teller .bubble.say { flex: 1; min-width: 0; }
+.has-board .teller .bubble.say::before { top: calc(50% - 10px); left: -9px; border: 10px solid transparent; border-left: 0; border-right-color: var(--paper); }
+/* long lesson names wrap instead of sliding under the buttons */
+.lesson .chip-title { white-space: normal; line-height: 1.1; overflow-wrap: anywhere; }
+@media (max-width: 380px) { .lesson .chip-title { font-size: 15px; padding-right: 8px; } .lesson .topbar { gap: 6px; padding-inline: 8px; } }
+@media (max-height: 700px) {
+  .has-board .bulbs .bulb { width: 32px; height: 42px; }
+  .has-board .bubble.say { font-size: 19px; }
+  .has-board .teller .rohan { width: 70px; height: 78px; }
+  .has-board.doubting .bulbs { display: none; }
+}
+
 /* compact lesson when a card needs the room */
 .lesson.compact .rohan { width: 76px; height: 84px; }
 .lesson.compact .bulbs .bulb { width: 34px; height: 44px; }
@@ -274,7 +293,9 @@ blockquote { font-size: 23px; font-weight: 700; color: #134a8e; background: #e6f
   .house-name { font-size: 17px; }
   .lesson .content { gap: 7px; }
   .mic-label { margin-top: 6px; font-size: 16px; }
-  .lesson.compact .rohan, .mission.report .rohan, .lesson.compact .bulbs { display: none; }
+  .lesson.compact:not(.has-board) .rohan, .mission.report .rohan, .lesson.compact .bulbs { display: none; }
+  .lesson.has-board.compact .board-slot { height: 120px; }
+  .lesson.has-board.compact .teller .rohan { display: none; }
   .tiles.three .tile { min-height: 80px; padding: 3px; font-size: 17px; }
   .tiles.three .tile svg { width: 48px; height: 48px; }
   .profiles .content { gap: 6px; }
@@ -297,6 +318,19 @@ blockquote { font-size: 23px; font-weight: 700; color: #134a8e; background: #e6f
   /* Percentage heights already account for zoom, so the stage stays 100% tall. */
   .stage { zoom: 1.12; height: 100%; }
   .testing .stage { height: 100%; }
+}
+
+/* wide screens: the board stands next to Rohan instead of above */
+@media (min-width: 900px) {
+  .stage:has(.lesson.has-board) { max-width: 940px; }
+  .lesson.has-board .lesson-main { flex-direction: row; align-items: flex-start; gap: 18px; }
+  .lesson.has-board .board-slot { flex: 1.35; width: auto; min-width: 0; height: clamp(300px, 52vh, 430px); }
+  .lesson.has-board .talk { flex: 1; min-width: 0; }
+  .lesson.has-board .teller { flex-direction: column; }
+  .lesson.has-board .teller .rohan { width: 150px; height: 165px; }
+  .lesson.has-board .teller .bubble.say { flex: none; width: 100%; }
+  .lesson.has-board .teller .bubble.say::before { top: -9px; left: calc(50% - 10px); border: 10px solid transparent; border-top: 0; border-bottom-color: var(--paper); }
+  .lesson.has-board.compact .teller .rohan { width: 84px; height: 92px; }
 }
 
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
