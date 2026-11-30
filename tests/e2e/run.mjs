@@ -463,6 +463,198 @@ await scenario('every lesson has a drawing; reduced motion stops it moving; beta
   assert.equal(await board(page).count(), 0);
 });
 
+// Hands-free: the mic opens by itself; these helpers never touch it.
+const hands = { speech: { handsFree: true } };
+const opens = (page) => page.waitForFunction(() => window.__rec && !window.__rec.__used && !document.querySelector('[data-testid="mic"]')?.disabled);
+const speak = async (page, text, others = []) => {
+  await opens(page);
+  await page.evaluate(([t, o]) => {
+    window.__rec.__used = true;
+    window.__say(t, 0.9, o);
+  }, [text, others]);
+};
+const quiet = async (page, ms = 1500) => {
+  const before = await page.evaluate(() => window.__opened || 0);
+  await page.waitForTimeout(ms);
+  assert.equal(await page.evaluate(() => window.__opened || 0), before, 'the mic stayed closed');
+};
+const start = async (page, concept = 'leaves') => {
+  await tid(page, `house-${concept}`).click();
+  await micReady(page);
+  await tid(page, 'mic').click();
+};
+
+for (const [lang, turns] of [
+  ['en-IN', ['plants eat soil', 'no leaves make food using sunlight', 'water and air', 'i do not think so', 'because leaves use sunlight to make food in the day']],
+  ['hi-IN', ['पौधे मिट्टी से खाना खाते हैं', 'नहीं, पत्तियाँ धूप से खाना बनाती हैं', 'पानी और हवा', 'बिल्कुल नहीं', 'क्योंकि पत्ते धूप से खाना बनाते हैं']],
+]) {
+  await scenario(`${lang}: a whole lesson with no taps after start; silence closes the mic`, hands, async (page) => {
+    await onboard(page, { lang, cls: 5 });
+    await start(page);
+    await page.evaluate(() => {
+      window.__clicks = 0;
+      document.addEventListener('click', () => (window.__clicks += 1), true);
+    });
+    for (const text of turns) await speak(page, text);
+    await tid(page, 'stars').waitFor();
+    assert.equal(await stars(page), 3);
+    await tid(page, 'fixed-LM1').waitFor();
+    await tid(page, 'evidence-catch').waitFor();
+    assert.equal(await page.evaluate(() => window.__clicks), 0);
+    assert.equal(await page.evaluate(() => window.__alternatives), 5);
+    await quiet(page);
+  });
+}
+
+await scenario('spoken commands in both languages are acted on and never scored', hands, async (page) => {
+  await onboard(page, { lang: 'en-IN', cls: 4 });
+  await start(page);
+  const count = (part) => page.evaluate((p) => window.__spoken.filter((s) => s.text.includes(p)).length, part);
+  await opens(page);
+  const asked = await count('how do leaves make food');
+  await speak(page, 'repeat');
+  await opens(page);
+  assert.equal(await count('how do leaves make food'), asked + 1);
+  await speak(page, 'मदद');
+  await opens(page);
+  assert.ok(await count('green parts of a plant'));
+  await speak(page, 'Rohan, pause please');
+  await tid(page, 'hands-paused').waitFor();
+  await quiet(page);
+  assert.equal(await bulbsOn(page), 0);
+  assert.deepEqual(await stepOf(page), { step: 'teach', idea: '' });
+  await tid(page, 'hands-pause').click(); // Go on
+  await speak(page, 'sunlight helps leaves make food at home too');
+  await page.waitForFunction(() => document.querySelectorAll('.bulb-on').length === 2);
+  await speak(page, 'घर चलो');
+  await tid(page, 'house-leaves').waitFor();
+  await quiet(page);
+  assert.equal((await stored(page)).profiles[0].xp, 0);
+});
+
+await scenario('pause button, off switch and on switch', hands, async (page) => {
+  await onboard(page, { lang: 'en-IN' });
+  await tid(page, 'house-leaves').click();
+  await micReady(page);
+  await quiet(page); // nothing opens before the first tap
+  assert.equal(await tid(page, 'hands-pause').count(), 0);
+  await tid(page, 'mic').click();
+  await opens(page);
+  await tid(page, 'hands-pause').click();
+  await quiet(page);
+  assert.equal(await page.evaluate(() => Boolean(window.__rec)), false);
+  await tid(page, 'replay').click();
+  await quiet(page);
+  await tid(page, 'hands-pause').click();
+  await opens(page);
+  await tid(page, 'replay').click(); // Rohan speaks over nothing: the mic closes first, then reopens
+  await opens(page);
+  await tid(page, 'hands-switch').click();
+  assert.equal(await tid(page, 'hands-switch').getAttribute('aria-checked'), 'false');
+  assert.equal((await stored(page)).handsFree, false);
+  assert.equal(await page.evaluate(() => Boolean(window.__rec)), false);
+  await say(page, 'pause'); // in tap-to-talk, Rohan points at the mic instead
+  assert.ok(await spoke(page, 'Tap the mic when you are ready'));
+  await say(page, 'leaves make food using sunlight'); // tap-to-talk as before
+  await quiet(page);
+  await tid(page, 'hands-switch').click();
+  await opens(page);
+  assert.equal((await stored(page)).handsFree, true);
+});
+
+await scenario('two silent turns fall back to tap-to-talk and say so', hands, async (page) => {
+  await onboard(page, { lang: 'en-IN' });
+  await start(page);
+  await speak(page, 'repeat'); // the tapped turn; from here the mic opens by itself
+  for (let i = 0; i < 2; i += 1) {
+    await opens(page);
+    await page.evaluate(() => {
+      window.__rec.__used = true;
+      window.__error('no-speech');
+    });
+  }
+  await tid(page, 'hands-fallback').waitFor();
+  assert.ok(await spoke(page, 'Hands-free has stopped'));
+  await quiet(page);
+  await tid(page, 'dictation').waitFor();
+  await say(page, 'leaves make food using sunlight');
+  assert.equal(await bulbsOn(page), 2);
+});
+
+await scenario('a browser that refuses the automatic mic falls back at once', hands, async (page) => {
+  await onboard(page, { lang: 'en-IN' });
+  await start(page);
+  await speak(page, 'repeat');
+  await opens(page);
+  await page.evaluate(() => window.__error('not-allowed'));
+  await tid(page, 'hands-fallback').waitFor();
+  assert.equal(await tid(page, 'problem').count(), 0);
+  await quiet(page);
+  await say(page, 'leaves make food using sunlight');
+  assert.equal(await bulbsOn(page), 2);
+});
+
+await scenario('typing in the dictation box pauses the automatic mic', hands, async (page) => {
+  await onboard(page, { lang: 'en-IN' });
+  await hold(page);
+  await tid(page, 'dictation-toggle').check();
+  await tid(page, 'home').click();
+  await start(page);
+  await opens(page);
+  await tid(page, 'dictation').locator('textarea').click();
+  await tid(page, 'hands-paused').waitFor();
+  assert.equal(await page.evaluate(() => Boolean(window.__rec)), false);
+  await tid(page, 'dictation').locator('textarea').fill('help');
+  await tid(page, 'dictation-send').click(); // a typed command is acted on, never scored
+  await settled(page);
+  assert.ok(await spoke(page, 'green parts of a plant'));
+  assert.equal(await tid(page, 'readback').count(), 0);
+  await tid(page, 'dictation').locator('textarea').fill('leaves make food using sunlight');
+  await tid(page, 'dictation-send').click();
+  await tid(page, 'confirm-yes').click();
+  await settled(page);
+  assert.equal(await bulbsOn(page), 2);
+  await quiet(page);
+});
+
+await scenario('another recognition alternative is read back and scored only after yes', hands, async (page) => {
+  await onboard(page, { lang: 'en-IN' });
+  await start(page);
+  await speak(page, 'leaves make foot using son light', ['leaves make food using sunlight']);
+  await tid(page, 'readback').waitFor();
+  assert.match(await tid(page, 'readback').innerText(), /food using sunlight/);
+  assert.equal(await bulbsOn(page), 0);
+  await speak(page, 'no');
+  await opens(page);
+  assert.equal(await bulbsOn(page), 0);
+  await speak(page, 'leaves make foot using son light', ['leaves make food using sunlight']);
+  await tid(page, 'readback').waitFor();
+  await speak(page, 'yes');
+  await page.waitForFunction(() => document.querySelectorAll('.bulb-on').length === 2);
+});
+
+await scenario('beta languages have no hands-free controls', hands, async (page) => {
+  await onboard(page, { lang: 'mr-IN' });
+  await tid(page, 'house-leaves').click();
+  await micReady(page);
+  assert.equal(await tid(page, 'hands-switch').count(), 0);
+  await tid(page, 'mic').click();
+  await page.waitForFunction(() => window.__rec);
+  assert.equal(await page.evaluate(() => window.__alternatives), 1);
+});
+
+for (const [width, height] of [[360, 640], [1280, 800]]) {
+  await scenario(`${width}x${height}: hands-free controls fit beside the mic`, { width, height, ...hands }, async (page) => {
+    await onboard(page, { lang: 'hi-IN' });
+    await start(page);
+    await opens(page);
+    const boxes = [];
+    for (const id of ['hands-pause', 'mic', 'hands-switch']) boxes.push(await tid(page, id).boundingBox());
+    for (const box of boxes) assert.ok(box.x >= 0 && box.x + box.width <= width && box.y + box.height <= height && box.height >= 64);
+    assert.ok(boxes[0].x + boxes[0].width <= boxes[1].x && boxes[1].x + boxes[1].width <= boxes[2].x);
+  });
+}
+
 await scenario('every remaining button: welcome, consent, profiles, home, adult', {}, async (page) => {
   await label(page, 'आवाज़ चालू').click();
   await label(page, 'आवाज़ बंद').click();

@@ -90,8 +90,12 @@ export default function Result() {
               </span>
               <Icon name="sound" size={22} />
             </button>
-            <p className="why">{pack.ladder.youSaid}</p>
-            <blockquote className="before" lang={pack.code}>“{fix.said}”</blockquote>
+            {fix.said && (
+              <>
+                <p className="why">{pack.ladder.youSaid}</p>
+                <blockquote className="before" lang={pack.code}>“{fix.said}”</blockquote>
+              </>
+            )}
             <p className="why">{pack.ladder.rohanAsked}</p>
             <p className="asked">{wrongIdeas[fix.id].test}</p>
             <p className="why">{pack.ladder.youFixed}</p>

@@ -25,6 +25,19 @@ Screenshot files are working captures in `tmp/screenshots/` (gitignored, on the 
 - **Screenshots:** `board-leaves-wrong-en-IN-360.png`, `board-leaves-mended-en-IN-360.png`,
   `board-evaporation-more-hi-IN-360.png`, `board-friction-wrong-hi-IN-1280.png`.
 
+## 4. Hands-free lesson
+- **What:** one tap starts it; after that the mic opens when Rohan stops and closes on 3 s of silence, so a
+  whole lesson needs no further taps. Pause button and off switch beside the mic.
+- **How:** the voice controller opens the mic 350 ms after speech ends, never during it. An automatic mic that
+  hears nothing closes after 9 s. Two silent or failed automatic turns, or a browser refusal, return to
+  tap-to-talk with a notice on screen.
+- **Spoken commands** (Hindi and English): repeat, help, pause, go home. Only a whole utterance counts, so
+  "sunlight helps leaves make food" is scored as science. Commands are never scored.
+- **Second guesses:** up to 5 recognition alternatives. If the first matches nothing and another does, that
+  one is read back and scored only after "yes".
+- **Screenshots:** `hands-listening-en-IN-360.png`, `hands-paused-hi-IN-360.png`, `hands-fallback-en-IN-360.png`.
+- **Not tested on a real microphone.** Automatic opening may be refused or may beep on some phones.
+
 ## Measured (typed sentences written by AI models, not children)
 | Set | Sentences | Fully correct | False stars | Wrong ideas noticed | False alarms | False catches |
 |---|---|---|---|---|---|---|
@@ -33,7 +46,8 @@ Screenshot files are working captures in `tmp/screenshots/` (gitignored, on the 
 | New labelled (used for tuning) | 172 | 170 | 0/329 | 84/84 | 0 | 0/19 |
 
 - Safety stop on the held-out set: 4/4 unsafe sentences caught, 0 false stops in 66.
-- 294 unit tests and 33 browser scenarios pass (speech mocked).
+- 304 unit tests and 44 browser scenarios pass (speech mocked). Includes full lessons in Hindi and English
+  with no tap after the first.
 
 ## Known limits
 - Rules, not understanding: unusual phrasing can be missed. Known misses include "leaves do not need soil

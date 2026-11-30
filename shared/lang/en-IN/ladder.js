@@ -18,6 +18,15 @@ export const strings = {
   rohanAsked: 'Rohan wondered:',
   youFixed: 'Then you said:',
   withHint: 'with a hint',
+  handsOn: 'Hands-free on',
+  handsOff: 'Hands-free off',
+  pause: 'Pause',
+  resume: 'Go on',
+  paused: 'Paused. Tap Go on when you are ready.',
+  pausedTap: 'Okay, I will wait. Tap the mic when you are ready.',
+  yourTurn: 'Your turn, speak now!',
+  autoFallback: 'Hands-free has stopped. Tap the mic and talk.',
+  commands: 'You can say: repeat · help · pause · go home',
   toLearn: 'To think about:',
 };
 

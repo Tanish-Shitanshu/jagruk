@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scoreItem, summarise } from './score.js';
+import { scoreV2, totals } from './score-v2.js';
 import { ALL_PACKS } from '../shared/lang/index.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,6 +48,27 @@ for (const [title, items] of sets) {
   body += `\n## Held-out set: first blind score\n\nRecorded once, on ${first.date}, before any later checker change. The sentences were written\nbefore the checker was tuned.\n\n${tableFor(first.byLanguage, first.all)}\n`;
   body += `\n## Held-out set: current checker (reported separately, no longer a blind result)\n\nThe same sentences scored with today's rules. Later fixes came from outside reviews; these\nsentences and their misses were not used to tune them.\n\n${tableFor(byLanguage, all)}\n`;
 }
+
+// v2: wrong ideas, catches and safety, scored by scripts/score-v2.js.
+const v2Head = '| Set | Sentences | Fully correct | False stars | Missed stars | Wrong ideas noticed | False alarms | False catches | Unsafe caught | False safety stops |\n|---|---|---|---|---|---|---|---|---|---|';
+const v2Row = (name, t) =>
+  `| ${name} | ${t.sentences} | ${t.correct} (${pct(t.correct / t.sentences)}) | ${t.falseStars}/${t.negatives} | ${t.missedStars}/${t.positives} | ${t.wrongWanted - t.wrongMissed}/${t.wrongWanted} | ${t.falseAlarms} | ${t.falseCatch}/${t.catchNo} | ${t.unsafeWanted ? `${t.unsafeWanted - t.unsafeMissed}/${t.unsafeWanted}` : 'none in set'} | ${t.falseStop}/${t.safeWanted} |`;
+const scoreSet = (file) => totals(load(file).map(scoreV2));
+const blind = load('tests/heldout-v2-first-score.json');
+const v2 = [
+  '## v2: wrong ideas, catches and safety',
+  '',
+  'A separate AI agent wrote the 70 held-out sentences from a description of the claims and wrong ideas,',
+  'without reading any repository file, before the new checker was scored. Scored once, then recorded.',
+  '',
+  v2Head,
+  v2Row(`Held-out v2, **first blind score** (${blind.date.slice(0, 10)})`, blind.all),
+  ...Object.entries(blind.byLanguage).map(([l, t]) => v2Row(`first blind score, ${l}`, t)),
+  v2Row('Held-out v2, after later fixes (no longer blind)', scoreSet('tests/heldout-v2.json')),
+  v2Row('New labelled sentences (used for tuning, optimistic)', scoreSet('tests/v2.json')),
+  '',
+].join('\n');
+body = `\n${v2}${body}`;
 
 const md = `# Checker evaluation (local mode, no AI key)
 

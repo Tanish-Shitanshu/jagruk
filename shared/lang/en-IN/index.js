@@ -1,5 +1,6 @@
 // English (India). Shares the Hinglish lexicon so mixed speech still counts.
 import { rules } from '../_base/hinglish.js';
+import { commands } from '../_base/commands.js';
 import { strings as ladder, misconceptions, help } from './ladder.js';
 
 export default {
@@ -15,6 +16,7 @@ export default {
   misconceptions,
   help,
   ladder,
+  commands,
   strings: {
     appName: 'Jagruk',
     tagline: 'Teach, and wake the village',

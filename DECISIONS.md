@@ -48,3 +48,9 @@
   stands beside him. Beta languages keep the old layout.
 - **Working files** (screenshots, throwaway scripts, server logs) live in the gitignored `tmp/` folder, as
   asked during the build. The committed `docs/screenshots/` therefore still show v1.
+- **"One tap" is the first mic tap** in a lesson (browsers want a gesture before a microphone). The mission
+  report and the beta languages stay tap-to-talk.
+- The tapped turn does not count towards the "fails twice" fallback; only automatic ones do.
+- **Help** during a wrong idea or Rohan's mistake moves to the hint stage, so no unaided reward or catch bonus.
+- A **command** must be the whole utterance (plus "Rohan" or "please"). Distress is checked first.
+- Typing in the dictation box pauses the automatic mic, so Wispr Flow and the app never listen at once.

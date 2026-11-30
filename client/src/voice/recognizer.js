@@ -21,7 +21,20 @@ export function mergeSegments(segments) {
   return out.join(' ');
 }
 
-export function startListening({ lang, onInterim, onDone, onError }) {
+/** Whole-answer readings built from each recognition alternative, best first. */
+export function alternativesOf(segments) {
+  const best = mergeSegments(segments.map((s) => s[0] || ''));
+  const depth = Math.max(0, ...segments.map((s) => s.length));
+  const others = [];
+  for (let k = 1; k < depth; k += 1) {
+    const reading = mergeSegments(segments.map((s) => s[k] || s[0] || ''));
+    if (reading && reading !== best && !others.includes(reading)) others.push(reading);
+  }
+  return others;
+}
+
+/** `waitMs` closes a mic that opened by itself and then heard nothing at all. */
+export function startListening({ lang, onInterim, onDone, onError, alternatives = 1, waitMs = 0 }) {
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition) {
     onError('unsupported');
@@ -30,6 +43,8 @@ export function startListening({ lang, onInterim, onDone, onError }) {
   let recognition = null;
   let committed = []; // finals from earlier restarts
   let current = [];
+  const segments = []; // every alternative of every final result
+  let currentSegments = [];
   let interim = '';
   let confidences = [];
   let over = false;
@@ -38,12 +53,14 @@ export function startListening({ lang, onInterim, onDone, onError }) {
   let silence = null;
   let stopFallback = null;
   const limit = setTimeout(() => stop(), MAX_MS);
+  const patience = waitMs ? setTimeout(() => !text() && stop(), waitMs) : null;
 
   const text = () => mergeSegments([...committed, ...current, interim]);
 
   function cleanUp() {
     over = true;
     clearTimeout(limit);
+    clearTimeout(patience);
     clearTimeout(silence);
     clearTimeout(stopFallback);
     if (recognition) {
@@ -60,8 +77,9 @@ export function startListening({ lang, onInterim, onDone, onError }) {
     if (over) return;
     const heard = text();
     const confidence = confidences.length ? Math.min(...confidences) : null;
+    const others = alternativesOf([...segments, ...currentSegments]).filter((t) => t !== heard);
     cleanUp();
-    if (heard) onDone(heard, confidence);
+    if (heard) onDone(heard, confidence, others);
     else onError('no-speech');
   }
 
@@ -88,16 +106,18 @@ export function startListening({ lang, onInterim, onDone, onError }) {
     recognition.lang = lang;
     recognition.continuous = true;
     recognition.interimResults = true;
-    recognition.maxAlternatives = 1;
+    recognition.maxAlternatives = alternatives;
     recognition.onresult = (event) => {
       const finals = [];
       const partial = [];
       confidences = [];
+      currentSegments = [];
       for (let i = 0; i < event.results.length; i += 1) {
         const result = event.results[i];
         const best = result[0];
         if (result.isFinal) {
           finals.push(best.transcript);
+          currentSegments.push(Array.from({ length: result.length }, (_, k) => result[k].transcript));
           // Android often reports 0: treat 0 or missing as "unknown".
           if (best.confidence > 0) confidences.push(best.confidence);
         } else partial.push(best.transcript);
@@ -127,6 +147,8 @@ export function startListening({ lang, onInterim, onDone, onError }) {
       // Ended early inside the window: keep what we have and carry on.
       restarts += 1;
       committed = mergeSegments([...committed, ...current, interim]).split('\n').filter(Boolean);
+      segments.push(...currentSegments);
+      currentSegments = [];
       current = [];
       interim = '';
       try {

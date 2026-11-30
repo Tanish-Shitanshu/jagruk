@@ -4,14 +4,20 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../state/context.js';
 import { Icon } from './art.jsx';
 
-export function Mic() {
-  const { voice, voiceState, pack } = useApp();
-  const { phase } = voiceState;
+export function Mic({ lesson = false }) {
+  const { voice, voiceState, store, update, pack } = useApp();
+  const { phase, engaged, paused, fellBack } = voiceState;
+  const hands = lesson && Boolean(pack.commands);
+  // After a fallback the switch reads "off" until it is turned on again.
+  const handsOn = hands && store.handsFree !== false && !fellBack;
+  const note = hands && !['listening', 'processing'].includes(phase) && (paused ? 'paused' : fellBack ? 'fallback' : null);
   const s = pack.strings;
   const listening = phase === 'listening';
   const resting = phase === 'idle' || phase === 'confirming';
   const label = listening
-    ? s.tapToStop
+    ? handsOn && engaged
+      ? pack.ladder.yourTurn
+      : s.tapToStop
     : phase === 'processing'
       ? s.thinking
       : resting
@@ -21,6 +27,17 @@ export function Mic() {
         : s.waitRohan;
   return (
     <div className="dock">
+      <div className="mic-row">
+        {hands && (
+          <div className="side">
+            {handsOn && (engaged || paused) && (
+              <button type="button" className={`round ${paused ? 'go' : ''}`} data-testid="hands-pause" aria-pressed={paused} onClick={() => (paused ? voice.resume() : voice.pause())}>
+                <Icon name={paused ? 'play' : 'pause'} size={30} />
+                <small>{paused ? pack.ladder.resume : pack.ladder.pause}</small>
+              </button>
+            )}
+          </div>
+        )}
       <div className={`mic-wrap ${listening ? 'live' : ''} ${resting ? 'ready' : ''}`}>
         <span className="ring" />
         <span className="ring" />
@@ -37,7 +54,32 @@ export function Mic() {
           <Icon name={listening ? 'stop' : 'mic'} size={46} />
         </button>
       </div>
-      <p className="mic-label" aria-live="polite">{label}</p>
+        {hands && (
+          <div className="side">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={handsOn}
+              className={`round ${handsOn ? 'on' : ''}`}
+              data-testid="hands-switch"
+              onClick={() => {
+                update({ handsFree: !handsOn });
+                voice.setHandsFree(!handsOn);
+              }}
+            >
+              <Icon name={handsOn ? 'hands' : 'handsOff'} size={30} />
+              <small>{handsOn ? pack.ladder.handsOn : pack.ladder.handsOff}</small>
+            </button>
+          </div>
+        )}
+      </div>
+      {note ? (
+        <p className="hands-note" data-testid={`hands-${note}`} role="status">
+          {note === 'paused' ? pack.ladder.paused : pack.ladder.autoFallback}
+        </p>
+      ) : (
+        <p className="mic-label" aria-live="polite">{label}</p>
+      )}
     </div>
   );
 }
@@ -141,6 +183,8 @@ export function Dictation() {
       <p className="hint">{pack.strings.dictationHint}</p>
       <textarea
         id="dictation-box"
+        // Wispr Flow or keyboard voice typing takes over: the app's own mic waits.
+        onFocus={() => voice.pause()}
         lang={pack.code}
         rows={3}
         maxLength={600}

@@ -6,9 +6,9 @@ import DrawBoard from '../components/draw/DrawBoard.jsx';
 import { Bulb, ConceptPicture, Icon } from '../components/art.jsx';
 import { IconButton, MuteButton } from '../components/widgets.jsx';
 import { Dictation, Mic, Problem, ReadBack, Transcript } from '../components/TalkDock.jsx';
-import { applyAnswer, checkContext, ideaResults, lineText, questionFor, sceneFor } from '../../../shared/lesson.js';
+import { applyAnswer, askHelp, checkContext, ideaResults, lineText, questionFor, sceneFor } from '../../../shared/lesson.js';
 import { evaluate } from '../../../shared/checker/evaluate.js';
-import { check, unclear } from '../check.js';
+import { check, matches, unclear } from '../check.js';
 import { sfx } from '../voice/sfx.js';
 
 /** Bulbs: solid once confirmed; a soft glow is only a preview of live speech. */
@@ -35,6 +35,18 @@ export default function Lesson() {
   useEffect(() => {
     voice.setTask({
       question,
+      // Hands-free, spoken commands and alternative readings: full languages only.
+      handsFree: Boolean(pack.commands),
+      commands: Boolean(pack.commands),
+      matches: pack.commands ? (text) => matches(text, { pack, ...checkContext(lesson) }) : null,
+      help: () => {
+        const { lesson: next, say } = askHelp(lesson);
+        const lines = say.map((line) => lineText(line, next, pack));
+        setLesson(next);
+        // The hint, then the question again.
+        return [...lines, questionFor(next, pack)];
+      },
+      home: () => go('home'),
       check: (text) => check(text, { pack, ...checkContext(lesson) }),
       mustConfirm: (result) => unclear(result, checkContext(lesson).step),
       accept: async (text, result) => {
@@ -89,7 +101,7 @@ export default function Lesson() {
 
   return (
     <main
-      className={`screen lesson ${scene ? 'has-board' : ''} ${busyCard ? 'compact' : ''} ${doubt ? 'doubting' : ''}`}
+      className={`screen lesson ${scene ? 'has-board' : ''} ${busyCard ? 'compact' : ''} ${doubt ? 'doubting' : ''} ${interim && phase === 'listening' ? 'hearing' : ''}`}
       data-step={lesson.step}
       data-idea={lesson.ideaId || ''}
       data-wrong={doubt?.id || ''}
@@ -106,7 +118,7 @@ export default function Lesson() {
           icon="replay"
           label={s.replay}
           data-testid="replay"
-          disabled={phase === 'feedback' || phase === 'processing' || phase === 'listening'}
+          disabled={phase === 'feedback' || phase === 'processing' || (phase === 'listening' && !voiceState.engaged)}
           onClick={() => voice.say([pending ? s.readBack.replace('{text}', pending.text) : question], { restAt: pending ? 'confirming' : 'idle' })}
         />
         <MuteButton />
@@ -130,7 +142,7 @@ export default function Lesson() {
                 <Icon name="check" size={26} /> {pack.ladder.fixedTitle}
               </p>
             )}
-            {doubt && (
+            {doubt?.said && (
               <p className="doubt" data-testid="doubt" lang={pack.code}>
                 <b>?</b> {pack.ladder.heardYou} “{doubt.said}”
               </p>
@@ -151,11 +163,12 @@ export default function Lesson() {
             <Problem onLater={() => go('home')} />
             <Dictation />
             {phase === 'listening' && !judging && <p className="hint light">{s.glowHint}</p>}
+            {pack.commands && voiceState.engaged && !busyCard && <p className="hint commands">{pack.ladder.commands}</p>}
             {lesson.answers.some((a) => a.result.fallback) && <p className="offline-tag">{s.offlineChecker}</p>}
           </div>
         </div>
       </div>
-      <Mic />
+      <Mic lesson />
     </main>
   );
 }

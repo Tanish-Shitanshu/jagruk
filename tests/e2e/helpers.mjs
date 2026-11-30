@@ -2,7 +2,11 @@
 // The real microphone cannot be tested here.
 
 /** Runs inside the page before the app loads. */
-export function mockSpeech({ recognition = true, voices = ['hi-IN', 'en-IN', 'bn-IN', 'mr-IN', 'ta-IN', 'te-IN'] } = {}) {
+export function mockSpeech({ recognition = true, handsFree = false, voices = ['hi-IN', 'en-IN', 'bn-IN', 'mr-IN', 'ta-IN', 'te-IN'] } = {}) {
+  // Most scenarios tap the mic themselves; hands-free ones ask for the app's default.
+  if (!handsFree && !localStorage.getItem('jagruk')) {
+    localStorage.setItem('jagruk', JSON.stringify({ v: 1, profiles: [], handsFree: false }));
+  }
   window.__spoken = [];
   window.__overlap = 0;
   let queue = [];
@@ -37,6 +41,8 @@ export function mockSpeech({ recognition = true, voices = ['hi-IN', 'en-IN', 'bn
       if (speaking) window.__overlap += 1;
       window.__rec = this;
       window.__lang = this.lang;
+      window.__alternatives = this.maxAlternatives;
+      window.__opened = (window.__opened || 0) + 1;
     }
     stop() {
       setTimeout(() => {
@@ -48,8 +54,9 @@ export function mockSpeech({ recognition = true, voices = ['hi-IN', 'en-IN', 'bn
       if (window.__rec === this) window.__rec = null;
     }
   }
-  window.__say = (text, confidence = 0.9) => {
-    const result = Object.assign([{ transcript: text, confidence }], { isFinal: true });
+  window.__say = (text, confidence = 0.9, others = []) => {
+    const all = [text, ...others].map((transcript) => ({ transcript, confidence }));
+    const result = Object.assign(all, { isFinal: true });
     window.__rec.onresult({ results: [result] });
   };
   window.__error = (error) => {

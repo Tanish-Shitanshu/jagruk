@@ -209,6 +209,25 @@ h2 { font-size: 24px; line-height: 1.25; }
   .has-board.doubting .bulbs { display: none; }
 }
 
+/* hands-free: pause and on/off sit beside the mic */
+.mic-row { display: flex; align-items: center; justify-content: center; gap: 22px; width: 100%; }
+.side { width: 92px; display: flex; justify-content: center; }
+.round { width: 92px; min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 5px 3px; border-radius: 20px; background: #00000066; border: 2px solid #ffffff55; font-weight: 700; line-height: 1.1; }
+.round small { font-size: 12px; }
+.round.on { background: #06d6a040; border-color: var(--leaf); }
+.round.go { background: var(--sun); color: var(--ink); border-color: #fff; }
+.hands-note { margin-top: 6px; background: var(--sun); color: var(--ink); border-radius: 16px; padding: 3px 14px; font-weight: 800; font-size: 15px; line-height: 1.25; text-align: center; }
+.hint.commands { font-size: 14px; opacity: .85; line-height: 1.25; }
+@media (max-height: 700px) {
+  .hint.commands, .lesson.has-board .hint.light { display: none; }
+  /* the mic label already says it is the child's turn: no empty box below the fold */
+  .lesson.has-board .transcript.waiting { display: none; }
+  /* while words arrive, the board makes room for them */
+  .lesson.has-board.hearing .board-slot { height: 130px; }
+  .lesson.has-board.hearing .doubt { display: none; }
+  .lesson.has-board .transcript { font-size: 20px; padding: 5px 10px; }
+}
+
 /* compact lesson when a card needs the room */
 .lesson.compact .rohan { width: 76px; height: 84px; }
 .lesson.compact .bulbs .bulb { width: 34px; height: 44px; }

@@ -11,6 +11,7 @@ export const emptyStore = () => ({
   lang: 'hi-IN',
   muted: false,
   dictation: false,
+  handsFree: true, // after one tap in a lesson, the mic opens by itself
   dayOffset: 0, // test mode only: "advance 3 days"
   activeId: null,
   profiles: [],

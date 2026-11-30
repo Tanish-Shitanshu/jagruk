@@ -40,7 +40,7 @@ export default function App() {
   latest.current = { store, route };
 
   const pack = getPack(store.lang);
-  voice.configure(pack, store.muted);
+  voice.configure(pack, store.muted, Boolean(pack.commands) && store.handsFree !== false);
   const profile = store.profiles.find((p) => p.id === store.activeId) || null;
 
   useEffect(() => {
@@ -52,6 +52,13 @@ export default function App() {
     document.documentElement.lang = pack.code;
     document.documentElement.style.setProperty('--font', pack.fontFamily);
   }, [pack]);
+
+  // A hidden tab must never keep an open mic.
+  useEffect(() => {
+    const onHide = () => document.hidden && voice.pause();
+    document.addEventListener('visibilitychange', onHide);
+    return () => document.removeEventListener('visibilitychange', onHide);
+  }, []);
 
   const update = useCallback((patch) => setStore((s) => ({ ...s, ...patch })), []);
   const updateProfile = useCallback(

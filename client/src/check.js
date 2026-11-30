@@ -31,6 +31,16 @@ export async function check(text, { pack, concept, step, ideaId, target }) {
   }
 }
 
+/** Does the built-in checker find anything at all in these words? */
+export function matches(text, { pack, concept, step, ideaId, target }) {
+  const result = evaluate(text, { pack, concept, step, ideaId, target });
+  if (result.unsafe || result.unsure || result.misconceptions?.length) return true;
+  if (step === 'mistake') return result.mistake_caught !== 'unclear';
+  if (step === 'why') return result.reason_given;
+  if (step === 'fix') return result.corrects;
+  return result.ideas.some((i) => i.status !== 'missing' || i.contradicted);
+}
+
 /** Is the meaning unclear enough that we should read the words back first? */
 export function unclear(result, step) {
   // A wrong idea or "I don't know" is understood well enough to answer straight away.

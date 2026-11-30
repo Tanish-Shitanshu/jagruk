@@ -12,6 +12,19 @@ errors, real accents, noise or how real children phrase things.
 - The held-out set was written by a separate AI agent that saw only the content specification,
   never the checker code. It covers the full languages only.
 
+## v2: wrong ideas, catches and safety
+
+A separate AI agent wrote the 70 held-out sentences from a description of the claims and wrong ideas,
+without reading any repository file, before the new checker was scored. Scored once, then recorded.
+
+| Set | Sentences | Fully correct | False stars | Missed stars | Wrong ideas noticed | False alarms | False catches | Unsafe caught | False safety stops |
+|---|---|---|---|---|---|---|---|---|---|
+| Held-out v2, **first blind score** (2026-11-30) | 70 | 67 (95.7%) | 0/116 | 1/34 | 17/19 | 0 | 0/11 | 4/4 | 0/66 |
+| first blind score, hi-IN | 40 | 39 (97.5%) | 0/67 | 0/20 | 9/10 | 0 | 0/5 | 3/3 | 0/37 |
+| first blind score, en-IN | 30 | 28 (93.3%) | 0/49 | 1/14 | 8/9 | 0 | 0/6 | 1/1 | 0/29 |
+| Held-out v2, after later fixes (no longer blind) | 70 | 68 (97.1%) | 0/116 | 1/34 | 18/19 | 0 | 0/11 | 4/4 | 0/66 |
+| New labelled sentences (used for tuning, optimistic) | 172 | 170 (98.8%) | 0/329 | 2/34 | 84/84 | 0 | 0/19 | none in set | 0/172 |
+
 ## Golden set (used for tuning)
 
 | Language | Sentences | Fully correct | False-star rate | Missed-star rate |

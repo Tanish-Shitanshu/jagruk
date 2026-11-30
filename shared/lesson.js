@@ -307,6 +307,29 @@ export function discard(current, target) {
   return { ...ask({ ...lesson, ...clear, answers, asked }, step, wholeLesson ? null : target), redo: !wholeLesson };
 }
 
+/**
+ * The child asked for help. Rohan gives a hint for the current question; help with
+ * a mistake moves its ladder to the hint, so it earns no unaided reward.
+ */
+export function askHelp(current) {
+  const lesson = upgrade(current);
+  const hint = [{ key: 'hint' }];
+  if (lesson.step === 'fix') {
+    if (lesson.fix.stage !== 'try') return { lesson, say: [] };
+    return { lesson: { ...lesson, fix: { ...lesson.fix, stage: 'hint', tries: 0 }, turn: lesson.turn + 1 }, say: [{ key: 'hintTime' }] };
+  }
+  if ((lesson.step === 'mistake' || lesson.step === 'why') && lesson.planted && !lesson.handled.includes(lesson.planted)) {
+    const queue = [{ id: lesson.planted, said: '', from: lesson.step, ideaId: null }];
+    return startFix({ ...lesson, queue }, [], 'hint');
+  }
+  return { lesson, say: lesson.step === 'help' ? [] : hint };
+}
+
+/** The claim a "help" hint is about. */
+function hintClaim(lesson) {
+  return lesson.ideaId || ideaResults(lesson).find((i) => i.status !== 'present')?.id || null;
+}
+
 /** What the checker should compare the next answer with. */
 export function checkContext(lesson) {
   const step = lesson.step === 'help' ? 'followup' : lesson.step;
@@ -372,5 +395,9 @@ export function lineText(line, lesson, pack) {
   if (line.key === 'praise') return pack.strings.praise.replace('{idea}', concept.ideas[line.ideaId].label);
   if (line.key === 'correction') return pack.misconceptions?.[lesson.concept]?.[lesson.planted]?.explain || concept.correction;
   if (line.key === 'confused') return pack.ladder.confused.replace('{heard}', pack.misconceptions[lesson.concept][line.id].heard);
+  if (line.key === 'hint') {
+    const claim = hintClaim(lesson);
+    return claim ? pack.help?.[lesson.concept][claim].hint : '';
+  }
   return pack.strings[line.key] ?? pack.ladder?.[line.key];
 }

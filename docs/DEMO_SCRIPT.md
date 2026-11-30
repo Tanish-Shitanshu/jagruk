@@ -1,30 +1,29 @@
-# Demo video script (2 min 45 s)
+# Demo video script (2 min 30 s, one take)
 
 ## Before recording
+- Chrome, phone-sized window or 1280×800. Open the app, press and hold **Adults**, **Erase all data** (twice).
+  Then choose a language, agree, pick the tiger, **class 5**, so you start on the village.
+  A fresh profile matters: Rohan's own mistake follows a fixed rotation.
+- Real microphone, quiet room. Rehearse every line below once. Keep or retake honestly; never fake a shot.
+- **Narrate only while the mic is closed:** before the first tap, while paused, and on the result and adult
+  screens. In hands-free the mic opens by itself when Rohan stops, so do not talk then.
+- For shot 7 install Wispr Flow (Hindi/Hinglish or English) and test dictating into the box first.
+  If it does not work on this device, cut the shot and do not mention Wispr Flow.
 
-- Chrome on a laptop at 1280×800 (or a phone with screen recording). `docker compose up`, open http://localhost:3000.
-- **Use the real microphone** for the whole core flow. Quiet room. Test every spoken line once; if a line is misheard, keep the retake or show the read-back honestly.
-- Fresh start: open `?test=1` once, press **Reset data**, then close the tab and open the plain URL.
-- For the Wispr Flow part: install Wispr Flow, select **Hinglish**, and test dictating into the box. If it does not work on the recording device, cut shot 9 and do not mention it.
-
-| # | Time | On screen (exact actions) | Say to the app | Narration |
-|---|---|---|---|---|
-| 1 | 0:00–0:15 | Title card, then the night village | (nothing) | "Ask a child how leaves make food. Many can recite it. Few can explain it. In rural India, less than half of Class 5 children can read a Class 2 text. So Jagruk never asks them to type." |
-| 2 | 0:15–0:22 | Tap **English**, then **हिन्दी** (both speak), tap **शुरू करो** | (nothing) | "Pick your language. Everything follows it." |
-| 3 | 0:22–0:32 | Tap **मैं सहमत हूँ**, tiger, **5**, **चलो** | (nothing) | "A grown-up agrees once. A sibling gets their own animal. The village is dark." |
-| 4 | 0:32–0:55 | Tap the **पत्तियाँ** house. Wait for Rohan. Tap mic | **"पत्ते धूप से खाना बनाते हैं"** | "Rohan knows nothing about Earth, so the child teaches him. Watch the bulbs light while I am still speaking." |
-| 5 | 0:55–1:08 | Tap mic for the follow-up | **"unko paani aur hawa bhi chahiye"** | "He asks only about what is missing. Hinglish is fine." |
-| 6 | 1:08–1:28 | Rohan states the mistake. Tap mic. Then answer क्यों? | **"नहीं, यह गलत है"** then **"क्योंकि पत्ते धूप से खाना बनाते हैं"** | "Now he gets it wrong on purpose. The child has to catch him, and say why." |
-| 7 | 1:28–1:45 | Stars fly in. Scroll to a star card. Point at the quote. Tap **मैंने यह नहीं कहा** on the third star, then answer again | **"पानी और हवा"** | "Every star shows the child's own words. If the machine heard wrong, the child overrules it." |
-| 8 | 1:45–2:02 | Tap **आगे चलो**, **ठीक है**, open the Leaves house again. Say the false line. Then, at Rohan's next question, say the vague line to trigger read-back; tap **नहीं** | **"पौधों को धूप की ज़रूरत नहीं है"** then **"पत्ते हरे होते हैं"** | "Say the opposite and there is no sunlight star. A false star is worse than a missed one. And if it mishears, it reads the words back, and a no is never scored." |
-| 9 | 2:02–2:12 | Press and hold **बड़े**, switch on the dictation box, go back, open a house, click the box, dictate with Wispr Flow, tap **रोहन को भेजो**, **हाँ** | (Wispr Flow) **"patte dhoop se khana banate hain"** | "No browser speech? Dictate with Wispr Flow or any voice keyboard. Same read-back, same checker." |
-| 10 | 2:12–2:25 | Open `?test=1`. **Point at the TEST MODE ribbon.** Tap **Advance 3 days**. Show the home mission badge and the review bell; tap the bell | (nothing) | "I am using test mode only to jump three days. There is a home mission to do with an elder, and Rohan has forgotten: teach me again." |
-| 11 | 2:25–2:33 | Hold **बड़े**: Gap Map. Point at the **SAMPLE DATA** label | (nothing) | "Teachers see which ideas children are missing. These numbers are sample data." |
-| 12 | 2:33–2:45 | Terminal with `docker compose up`, then `docs/EVAL.md`, then the dawn village | (nothing) | "One command, no keys. On 45 held-out typed sentences, scored blind: 43 correct. That is not yet children's speech. Jagruk. Every explanation wakes one more house." |
+## Shots
+| # | Time | Actions | Say to the app (हिन्दी) | Say to the app (English) | Narration |
+|---|---|---|---|---|---|
+| 1 | 0:00–0:08 | Village, mic closed | – | – | "In Jagruk a child learns by teaching Rohan, a visitor from another planet. By voice." |
+| 2 | 0:08–0:24 | Tap the **Leaves** house, wait for Rohan, **tap the mic once**, say the wrong line, stop talking | **पौधे मिट्टी से खाना खाते हैं** | **plants eat soil** | (silent) |
+| 3 | 0:24–0:30 | The board draws roots eating soil, "not working". Rohan says he is confused and asks about the flower pot | – | – | (let Rohan speak) |
+| 4 | 0:30–0:45 | Mic opens by itself. Fix it. Board mends, **I fixed it!** | **नहीं, पौधे मिट्टी नहीं खाते, पत्तियाँ धूप से खाना बनाती हैं** | **no, plants do not eat soil, leaves make food using sunlight** | (silent) |
+| 5 | 0:45–0:58 | When the mic opens at the next question, say the pause command. Narrate. Tap **आगे / Go on** | **रुको** | **pause** | "The mistake was drawn exactly as said, and the child repaired it. One tap started this; the mic now opens and closes by itself." |
+| 6 | 0:58–1:32 | No taps. Answer each question when the mic opens. Water and CO₂ appear. Rohan now makes a *different* mistake (moonlight), then asks why | 1. **पानी और हवा** 2. **बिल्कुल नहीं** 3. **क्योंकि पत्तियों को दिन की धूप चाहिए** | 1. **water and air** 2. **not at all** 3. **because leaves need sunlight in the day** | (silent) |
+| 7 | 1:32–1:46 | Result screen: scroll to **I fixed it** card and one star quote | – | – | "Every star quotes the child. The fix shows what was said, Rohan's doubt, and the new words." |
+| 8 | 1:46–2:12 | **Continue**, accept the mission. Press and hold **Adults**, switch on the dictation box, go back. Open **Drying clothes**. **Do not tap the app mic.** Tap the box, dictate with Wispr Flow, **Send**, then **Yes** | (Wispr Flow) **पानी गायब हो जाता है** | (Wispr Flow) **the water disappears forever** | Before dictating: "It also works with Wispr Flow." After the drawing appears: "Dictated words are read back first, then judged the same way." |
+| 9 | 2:12–2:30 | Village → hold **Adults** → Gap Map. Point at the **SAMPLE DATA** label | – | – | "Adults see which ideas are missing. These class numbers are sample data. We have not yet tested with children. Jagruk: teach, and wake the village." |
 
 ## Rules for the recording
-
-- Show only what really works on your device. Cut any shot that fails; do not fake it.
-- Speak only languages you have tested with the real microphone.
-- Call out test mode when you use it.
+- Show only what really works on your device. Speak only languages you have tested with the real microphone.
+- If a line is misheard, let the read-back show and say **no**, or restart the take.
 - Do not say that children, teachers or partners have used or reviewed Jagruk.

@@ -1,5 +1,6 @@
 // Hindi, accepting Hinglish.
 import { rules } from '../_base/hinglish.js';
+import { commands } from '../_base/commands.js';
 import { strings as ladder, misconceptions, help } from './ladder.js';
 
 export default {
@@ -15,6 +16,7 @@ export default {
   misconceptions,
   help,
   ladder,
+  commands,
   strings: {
     appName: 'जागरूक',
     tagline: 'सिखाओ, और गाँव जगाओ',
