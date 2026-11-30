@@ -13,11 +13,12 @@ If told "continue": read this file, run `date`, resume from **Next**.
 - Clean clone of `main`: install, 305 tests, build and keyless start pass.
 - `docker compose up --build`: health ok, 46/46 e2e against the container, then `down`.
 
+## Live site
+- The live link serves the new app.
+
 ## Next (needs a person)
-- **Deploy on Render:** at 12:01 the live link still served the first version.
 - Real-microphone check on a laptop and an Android phone (see docs/DEMO_SCRIPT.md for lines).
 - Native-speaker and teacher review of the new Hindi and English lines.
-- Rebuild the pitch deck if wanted (it still uses the old images until `npm run deck` is run).
 
 ## Blockers
 - None.

@@ -160,11 +160,14 @@ npm run e2e:llm                        # AI mode against a simulated model endpo
 
 ## Known limits
 
-- Not yet tested with a real microphone or with children. Browser tests mock speech recognition and speech output.
+- Only informal use so far: on 30 Nov 2026, three Class 6 children (a team member's cousin and two of his
+  friends) used that day's version by microphone, one in Hindi and two in English. They could interact with it
+  and said it was very helpful. Finishing unaided, mishearings and learning were not recorded. Browser tests
+  still mock speech recognition and speech output.
 - Beta packs miss some sentence shapes (for example conditional double negatives).
 - Only the listed wrong ideas are recognised. A new wrong idea, or an unusual phrasing, gets an ordinary reply.
 - A sentence with any doubt ("maybe", "शायद") earns nothing, even if the rest is right.
-- Hands-free, the commands and recognition alternatives are tested with mocked speech only. Real browsers
+- Automated tests of hands-free, the commands and recognition alternatives use mocked speech. Real browsers
   differ: some refuse an automatic mic (the app falls back), and Android Chrome may beep each time it opens.
 - Rohan's new lines and the drawing descriptions have had no teacher or native-speaker review.
 - Lesson content has not been reviewed by a teacher.

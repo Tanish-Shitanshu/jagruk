@@ -1,7 +1,10 @@
 # Deck notes (v2)
 
 Facts for slides. All numbers were measured on 30 Nov 2026 on text and mocked speech.
-**No real microphone, children, teacher, pilot or partner testing has happened for v2.**
+On 30 Nov 2026, three Class 6 children (a team member's cousin and two of his friends) used that day's
+version by microphone, one in Hindi and two in English. They could interact with it and said it was very
+helpful. Finishing unaided, mishearings and learning were not recorded. Browser tests still mock speech.
+**No teacher, pilot or partner testing has happened.**
 Screenshot files are working captures in `tmp/screenshots/` (gitignored, on the build machine).
 
 ## 1. Rohan catches your mistakes
@@ -36,7 +39,7 @@ Screenshot files are working captures in `tmp/screenshots/` (gitignored, on the 
 - **Second guesses:** up to 5 recognition alternatives. If the first matches nothing and another does, that
   one is read back and scored only after "yes".
 - **Screenshots:** `hands-listening-en-IN-360.png`, `hands-paused-hi-IN-360.png`, `hands-fallback-en-IN-360.png`.
-- **Not tested on a real microphone.** Automatic opening may be refused or may beep on some phones.
+- **Automated tests mock speech.** Automatic opening may be refused or may beep on some phones.
 
 ## Measured (typed sentences written by AI models, not children)
 | Set | Sentences | Fully correct | False stars | Wrong ideas noticed | False alarms | False catches |

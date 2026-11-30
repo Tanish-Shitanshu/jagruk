@@ -21,7 +21,7 @@
 | 6 | 0:58–1:32 | No taps. Answer each question when the mic opens. Water and CO₂ appear. Rohan now makes a *different* mistake (moonlight), then asks why | 1. **पानी और हवा** 2. **बिल्कुल नहीं** 3. **क्योंकि पत्तियों को दिन की धूप चाहिए** | 1. **water and air** 2. **not at all** 3. **because leaves need sunlight in the day** | (silent) |
 | 7 | 1:32–1:46 | Result screen: scroll to **I fixed it** card and one star quote | – | – | "Every star quotes the child. The fix shows what was said, Rohan's doubt, and the new words." |
 | 8 | 1:46–2:12 | **Continue**, accept the mission. Press and hold **Adults**, switch on the dictation box, go back. Open **Drying clothes**. **Do not tap the app mic.** Tap the box, dictate with Wispr Flow, **Send**, then **Yes** | (Wispr Flow) **पानी गायब हो जाता है** | (Wispr Flow) **the water disappears forever** | Before dictating: "It also works with Wispr Flow." After the drawing appears: "Dictated words are read back first, then judged the same way." |
-| 9 | 2:12–2:30 | Village → hold **Adults** → Gap Map. Point at the **SAMPLE DATA** label | – | – | "Adults see which ideas are missing. These class numbers are sample data. We have not yet tested with children. Jagruk: teach, and wake the village." |
+| 9 | 2:12–2:30 | Village → hold **Adults** → Gap Map. Point at the **SAMPLE DATA** label | – | – | "Adults see which ideas are missing. These class numbers are sample data. Three Class 6 children have tried it by voice. Next, we measure whether they learn. Jagruk: teach, and wake the village." |
 
 ## Rules for the recording
 - Show only what really works on your device. Speak only languages you have tested with the real microphone.
