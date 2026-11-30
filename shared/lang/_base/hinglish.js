@@ -112,6 +112,7 @@ const terms = {
   itself: list(`itself himself herself own_its automatically automatic apne_aap apneaap khud khudse अपने_आप खुद ख़ुद`),
   tired: list(`tired tiredness thak thakkar thaka थक थककर थका`),
   force: list(`push dhakka force taakat takat energy धक्का ताकत बल एनर्जी`),
+  unless: list(`unless until jab_tak जब_तक`),
   apart: list(`apart not_touching door_se दूर_से`),
   zeroFriction: ['zero friction', 'friction is zero', 'friction zero', 'ज़ीरो घर्षण', 'घर्षण ज़ीरो', 'घर्षण शून्य'],
   some: list(`some little bit thoda thodi thora थोड़ा थोड़ी कुछ kuch`),

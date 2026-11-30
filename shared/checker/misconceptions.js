@@ -17,6 +17,8 @@ function view(c, pack) {
   const no = (...keys) => keys.some((k) => indexes(c, k).some((i) => c.negated.has(i)));
   const any = (...keys) => keys.some((k) => indexes(c, k).length > 0);
   const first = (key) => indexes(c, key).find((i) => !c.negated.has(i)) ?? -1;
+  /** "made by the roots": the doer follows the verb. */
+  const doneBy = (key) => indexes(c, key).some((i) => [1, 2].some((d) => c.tokens[i - d]?.norm === 'by'));
 
   /** "faster in the sun than in the shade": the shade is only being compared against. */
   const compared = (key) => {
@@ -40,7 +42,7 @@ function view(c, pack) {
     return c.tokens.filter((t) => words.has(t.norm)).length;
   };
 
-  return { yes, no, any, first, compared, input, negators };
+  return { yes, no, any, first, doneBy, compared, input, negators };
 }
 
 const plantLike = (v) => v.yes('leaf', 'plant');
@@ -83,8 +85,10 @@ export const MISCONCEPTIONS = {
     // Roots make the food.
     LM5: {
       spoils: ['L1'],
+      // The roots must be the maker: "food made by leaves goes to the roots" is fine.
       says: (v) =>
-        v.yes('root') && v.yes('make') && !v.yes('water') && !(v.first('leaf') >= 0 && v.first('leaf') < v.first('make')),
+        v.yes('root') && v.yes('make') && !v.yes('water') && !(v.first('leaf') >= 0 && v.first('leaf') < v.first('make')) &&
+        (v.first('root') < v.first('make') || v.doneBy('root')),
       fixes: (v) => (v.yes('leaf') && v.yes('make') && !v.yes('root')) || v.no('root') || (v.yes('root') && v.yes('water')),
     },
     // No sunlight needed.
@@ -172,7 +176,8 @@ export const MISCONCEPTIONS = {
     // Friction without touching.
     FM4: {
       spoils: ['F1'],
-      says: (v) => v.yes('friction') && (v.yes('apart') || (v.no('touch') && v.negators() === 1)),
+      // "friction does not act unless things touch" is correct.
+      says: (v) => v.yes('friction') && !v.any('unless') && (v.yes('apart') || (v.no('touch') && v.negators() === 1)),
       fixes: (v) => v.yes('touch') || (v.any('touch') && v.negators() >= 2) || v.no('apart'),
     },
     // Smooth has no friction at all.

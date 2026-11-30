@@ -442,6 +442,18 @@ for (const [width, height] of [[360, 640], [1280, 800]]) {
   });
 }
 
+for (const [width, height] of [[360, 640], [1280, 800]]) {
+  await scenario(`${width}x${height}: the longest explanation is readable in full`, { width, height }, async (page) => {
+    await onboard(page, { lang: 'en-IN', cls: 4 });
+    await tid(page, 'house-leaves').click();
+    for (const text of ['plants eat soil', 'i dont know', 'i dont know']) await say(page, text);
+    assert.equal(await attr(page, 'stage'), 'explain');
+    await page.waitForTimeout(500);
+    const [bubble, content] = [await tid(page, 'caption').boundingBox(), await page.locator('main.lesson .content').boundingBox()];
+    assert.ok(bubble.y + bubble.height <= content.y + content.height + 1, `bubble ends ${bubble.y + bubble.height}, room ${content.y + content.height}`);
+  });
+}
+
 await scenario('every lesson has a drawing; reduced motion stops it moving; beta languages have no board', {}, async (page) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await onboard(page, { lang: 'hi-IN', cls: 4 });

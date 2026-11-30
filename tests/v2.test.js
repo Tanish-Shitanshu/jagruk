@@ -165,6 +165,25 @@ test('a lesson saved by the first version still finishes', () => {
   assert.equal(lesson.step, 'result');
 });
 
+test('correct sentences that look like wrong ideas start no ladder', () => {
+  const clean = [
+    ['leaves', 'the food made by leaves goes to the roots'],
+    ['leaves', 'roots take in water and the leaves make food'],
+    ['leaves', 'leaves take carbon dioxide and give out oxygen while making food'],
+    ['leaves', 'leaves cannot make food at night'],
+    ['leaves', 'पौधे जड़ से पानी लेते हैं और पत्ते खाना बनाते हैं'],
+    ['evaporation', 'some water drips down and the rest becomes vapour and goes into the air'],
+    ['evaporation', 'water does not stay inside the cloth it goes into the air'],
+    ['friction', 'friction does not act unless things touch'],
+    ['friction', 'friction does not make the coin faster it slows it down'],
+    ['friction', 'gravity pulls the coin down but friction stops it'],
+  ];
+  for (const [concept, text] of clean) {
+    assert.deepEqual(evaluate(text, { pack, concept }).misconceptions, [], text);
+  }
+  assert.equal(evaluate('the food is made by the roots', { pack, concept: 'leaves' }).misconceptions[0].id, 'LM5');
+});
+
 test('beta packs keep the original single mistake', () => {
   const bn = getPack('bn-IN');
   const result = evaluate('plants eat soil', { pack: bn, concept: 'leaves' });

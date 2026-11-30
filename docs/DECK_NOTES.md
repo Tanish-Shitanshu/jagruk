@@ -46,8 +46,13 @@ Screenshot files are working captures in `tmp/screenshots/` (gitignored, on the 
 | New labelled (used for tuning) | 172 | 170 | 0/329 | 84/84 | 0 | 0/19 |
 
 - Safety stop on the held-out set: 4/4 unsafe sentences caught, 0 false stops in 66.
-- 304 unit tests and 44 browser scenarios pass (speech mocked). Includes full lessons in Hindi and English
+- 305 unit tests and 46 browser scenarios pass (speech mocked). Includes full lessons in Hindi and English
   with no tap after the first.
+
+## Other screenshot files
+`sheet-board360.png`, `sheet-board1280.png`, `sheet-hands360.png`, `sheet-hands1280.png`, `sheet-final360.png`,
+`sheet-final360b.png`, `sheet-final1280b.png` (contact sheets); `final-explain-hi-IN-360.png`,
+`final-readback-en-IN-360.png`, `final-result-en-IN-360.png`, `final-learncard-hi-IN-360.png`.
 
 ## Known limits
 - Rules, not understanding: unusual phrasing can be missed. Known misses include "leaves do not need soil
