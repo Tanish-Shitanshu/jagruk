@@ -26,4 +26,4 @@
 ## Rules for the recording
 - Show only what really works on your device. Speak only languages you have tested with the real microphone.
 - If a line is misheard, let the read-back show and say **no**, or restart the take.
-- Do not say that children, teachers or partners have used or reviewed Jagruk.
+- Say nothing about children beyond the narration above, and do not say that teachers or partners have used or reviewed Jagruk.
