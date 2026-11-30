@@ -46,7 +46,7 @@ Screenshot files are working captures in `tmp/screenshots/` (gitignored, on the 
 | New labelled (used for tuning) | 172 | 170 | 0/329 | 84/84 | 0 | 0/19 |
 
 - Safety stop on the held-out set: 4/4 unsafe sentences caught, 0 false stops in 66.
-- 305 unit tests and 46 browser scenarios pass (speech mocked). Includes full lessons in Hindi and English
+- 305 unit tests and 46 browser scenarios pass (speech mocked), also against the Docker image. Includes full lessons in Hindi and English
   with no tap after the first.
 
 ## Other screenshot files
