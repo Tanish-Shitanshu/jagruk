@@ -124,6 +124,40 @@ for (const [width, height] of [[360, 640], [1280, 800]]) {
 
   if (errors.length) problems.push(`${size} console: ${errors.join(' | ')}`);
   await context.close();
+
+  // Wrong idea and fix, with the app's default hands-free: one tap, then the mic opens by itself.
+  const fix = await open(browser, base, { width, height, speech: { handsFree: true } });
+  const capture = async (name) => {
+    await fix.page.waitForTimeout(2600); // the board's repair animation has finished
+    await fix.page.screenshot({ path: path.join(out, size, `${name}.jpg`), type: 'jpeg', quality: 80 });
+    const mic = await tid(fix.page, 'mic').boundingBox();
+    if (!mic || mic.y + mic.height > height) problems.push(`${size} ${name}: mic hidden`);
+  };
+  // Wait for a fresh listening window on the given lesson step, then speak into it.
+  const turn = (step) =>
+    fix.page.waitForFunction(
+      (s) => window.__rec && !window.__rec.__used && document.querySelector('main.lesson')?.dataset.step === s,
+      step,
+    );
+  const speak = (text) =>
+    fix.page.evaluate((t) => {
+      window.__rec.__used = true;
+      window.__say(t);
+    }, text);
+  await onboard(fix.page, { lang: 'en-IN', cls: 5 });
+  await tid(fix.page, 'house-leaves').click();
+  await micReady(fix.page);
+  await tid(fix.page, 'mic').click();
+  await turn('teach');
+  await speak('plants eat soil');
+  await turn('fix');
+  await capture('28-wrong-idea');
+  await speak('no, plants do not eat soil, leaves make food using sunlight');
+  await turn('followup');
+  await tid(fix.page, 'fixed-reward').waitFor();
+  await capture('29-i-fixed-it');
+  if (fix.errors.length) problems.push(`${size} console: ${fix.errors.join(' | ')}`);
+  await fix.context.close();
   console.log(`tour ${size} done`);
 }
 await browser.close();

@@ -17,7 +17,7 @@ If told "continue": read this file, run `date`, resume from **Next**.
 - **Deploy on Render:** at 12:01 the live link still served the first version.
 - Real-microphone check on a laptop and an Android phone (see docs/DEMO_SCRIPT.md for lines).
 - Native-speaker and teacher review of the new Hindi and English lines.
-- Retake `docs/screenshots/` (still v1) with `npm run screenshots`, then rebuild the deck if wanted.
+- Rebuild the pitch deck if wanted (it still uses the old images until `npm run deck` is run).
 
 ## Blockers
 - None.

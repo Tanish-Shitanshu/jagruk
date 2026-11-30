@@ -49,7 +49,8 @@
 - **Layout:** on phones the board sits above a small Rohan and the speech bubble; from 900 px wide it
   stands beside him. Beta languages keep the old layout.
 - **Working files** (screenshots, throwaway scripts, server logs) live in the gitignored `tmp/` folder, as
-  asked during the build. The committed `docs/screenshots/` therefore still show v1.
+  asked during the build. `docs/screenshots/` were retaken for v2 afterwards, on request; the beta-language
+  shots there are still from v1.
 - **"One tap" is the first mic tap** in a lesson (browsers want a gesture before a microphone). The mission
   report and the beta languages stay tap-to-talk.
 - The tapped turn does not count towards the "fails twice" fallback; only automatic ones do.

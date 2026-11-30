@@ -2,9 +2,9 @@
 
 **A three-minute voice game where a child learns by teaching.** Rohan, a visitor from another planet, knows nothing about Earth. The child explains by speaking, and a dark night village wakes up house by house.
 
-Screenshots below are from the first version.
-
 <p>
+  <img src="docs/screenshots/360x640/28-wrong-idea.jpg" width="240" alt="A wrong idea: Rohan draws roots eating soil and asks a testing question">
+  <img src="docs/screenshots/360x640/29-i-fixed-it.jpg" width="240" alt="I fixed it: the drawing mends after the child's correction">
   <img src="docs/screenshots/360x640/06-listening-bulbs.jpg" width="240" alt="Bulbs glow while the child speaks">
   <img src="docs/screenshots/360x640/12-result-evidence.jpg" width="240" alt="Each star quotes the child">
   <img src="docs/screenshots/360x640/17-home-dawn.jpg" width="240" alt="The village at dawn">
